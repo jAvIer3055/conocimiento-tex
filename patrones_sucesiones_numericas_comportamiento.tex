@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Patrones en sucesiones numéricas y su comportamiento}
+
+\subsection*{Nivel Básico}
+
+Muchas sucesiones siguen un patrón claro que permite predecir los siguientes términos sin necesidad de que alguien los liste todos. Reconocer el patrón (si se suma siempre lo mismo, si se multiplica por el mismo factor, si los términos se repiten, etc.) es el primer paso para entender y describir el comportamiento completo de una sucesión.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Reconocer el patrón de $3,6,9,12,\dots$: cada término aumenta en $3$ respecto al anterior.
+\item Reconocer el patrón de $2,4,8,16,\dots$: cada término se duplica respecto al anterior.
+\item Reconocer el patrón de horarios de un metro que pasa cada 5 minutos exactos: $8{:}00$, $8{:}05$, $8{:}10$, \dots
+\item Reconocer un patrón alternante en el saldo de una cuenta que sube y baja de forma predecible cada semana: $+2.000, -1.000, +2.000, -1.000,\dots$
+\item Predecir el siguiente término de una sucesión de descuentos que aumentan progresivamente en una tienda: $5\%, 10\%, 15\%, 20\%,\dots$
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Una \textbf{sucesión aritmética} tiene un patrón de suma constante (\textbf{diferencia común} $d$): $a_n=a_1+(n-1)d$. Una \textbf{sucesión geométrica} tiene un patrón de multiplicación constante (\textbf{razón común} $r$): $a_n=a_1\cdot r^{n-1}$. El \textbf{comportamiento} de una sucesión se puede describir como \textbf{creciente} (cada término es mayor que el anterior), \textbf{decreciente} (cada término es menor), \textbf{alternante} (cambia de signo o de dirección repetidamente), o \textbf{constante}. Reconocer si una sucesión es aritmética o geométrica permite calcular cualquier término sin necesidad de listar todos los anteriores.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Identificar una sucesión aritmética y calcular un término lejano: para $5,9,13,17,\dots$ (con $d=4$), calcular $a_{20}=5+(20-1)(4)=81$.
+\item Identificar una sucesión geométrica y calcular un término lejano: para $3,6,12,24,\dots$ (con $r=2$), calcular $a_{10}=3\cdot2^{9}=1.536$.
+\item Clasificar el comportamiento de una sucesión decreciente: $a_n=100-5n$ es decreciente, ya que cada término es $5$ unidades menor que el anterior.
+\item Clasificar el comportamiento de una sucesión geométrica decreciente hacia cero: $a_n=1.000\cdot(0{,}5)^n$ es decreciente y sus términos se acercan cada vez más a cero.
+\item Reconocer una sucesión alternante: $a_n=(-1)^n\cdot n$ genera los términos $-1,2,-3,4,-5,\dots$, cambiando de signo en cada paso.
+\item Modelar el ahorro acumulado mes a mes con una sucesión aritmética: si cada mes se ahorran exactamente \$20.000 adicionales, el ahorro total sigue $a_n=20.000n$.
+\item Modelar el crecimiento de una inversión con interés compuesto como sucesión geométrica: $a_n=500.000\cdot(1{,}02)^n$, identificando la razón común $r=1{,}02$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Existen patrones más complejos que no son ni aritméticos ni geométricos puros: las \textbf{sucesiones cuadráticas} tienen diferencias consecutivas que forman, a su vez, una sucesión aritmética (segunda diferencia constante); las \textbf{sucesiones recursivas} (como Fibonacci) definen cada término en función de uno o más términos anteriores, sin una fórmula explícita directa. El comportamiento a largo plazo de una sucesión —si converge a un valor, diverge hacia infinito, es periódica (se repite exactamente), u oscila sin estabilizarse— depende de la estructura de su patrón, y a menudo se puede determinar analizando si la sucesión es monótona y acotada, o buscando la fórmula del término general mediante el patrón identificado.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Identificar una sucesión cuadrática mediante diferencias: para $2,5,10,17,26,\dots$, calcular las diferencias consecutivas ($3,5,7,9$) y notar que estas forman una sucesión aritmética, indicando que el término general es cuadrático: $a_n=n^2+1$.
+\item Analizar el comportamiento de una sucesión recursiva clásica: la sucesión de Fibonacci ($F_1=1,F_2=1,F_{n}=F_{n-1}+F_{n-2}$) no tiene un patrón de suma o multiplicación constante, pero sí un patrón recursivo bien definido, y su comportamiento es creciente sin límite.
+\item Determinar si una sucesión recursiva converge: para $a_1=10$ y $a_{n+1}=\dfrac{a_n+4}{2}$, calcular los primeros términos y observar que se acercan cada vez más a $4$, verificando que la sucesión es monótona decreciente y acotada inferiormente por $4$.
+\item Reconocer una sucesión periódica: para $a_n$ definida por los restos de dividir $n$ entre $3$ ($1,2,0,1,2,0,\dots$), identificar que el patrón se repite exactamente cada 3 términos.
+\item Analizar el comportamiento oscilante y divergente de una sucesión: para $a_n=(-2)^n$, mostrar que los términos alternan de signo y crecen en magnitud sin límite, por lo que la sucesión diverge de forma oscilante.
+\item Deducir el término general de una sucesión a partir de un patrón visual (número de fichas en configuraciones triangulares sucesivas): reconocer que el patrón corresponde a los números triangulares, $a_n=\dfrac{n(n+1)}{2}$, y usar esta fórmula para predecir configuraciones grandes sin construirlas físicamente.
+\item Comparar el comportamiento a largo plazo de una sucesión aritmética y una geométrica que modelan dos estrategias de ahorro distintas, mostrando que aunque la aritmética pueda ser mayor al principio, la geométrica (con razón mayor a $1$) eventualmente la supera y diverge más rápido.
+\end{enumerate}
+
+\end{document}

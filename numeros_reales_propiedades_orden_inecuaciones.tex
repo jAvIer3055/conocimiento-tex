@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Números reales: orden e inecuaciones}
+
+\subsection*{Nivel Básico}
+
+Los números reales se pueden comparar entre sí: uno puede ser mayor, menor o igual que otro, y esta relación se llama \textbf{orden}. Una \textbf{inecuación} es una desigualdad matemática que contiene una incógnita, y resolverla significa encontrar todos los valores que la incógnita puede tomar para que la desigualdad sea verdadera (a diferencia de una ecuación, que suele tener un único valor solución, una inecuación suele tener infinitos valores como solución).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Comparar dos temperaturas: $-3°C$ es menor que $2°C$, lo que se escribe $-3 < 2$.
+\item Comparar precios de dos planes de celular: si un plan cuesta \$8.990 y otro \$7.990, el segundo es menor, $7.990 < 8.990$.
+\item Interpretar una condición de edad: para entrar a una discoteca se debe cumplir "edad mayor o igual a 18 años", una inecuación simple $e \geq 18$.
+\item Interpretar un límite de velocidad: en una zona urbana la velocidad debe ser menor o igual a $50$ km/h, es decir $v \leq 50$.
+\item Interpretar un requisito de nota: para aprobar un ramo se necesita un promedio mayor o igual a $4{,}0$.
+\item Comparar el saldo de dos cuentas RUT: si Camila tiene \$15.000 y Diego tiene \$12.500, Camila tiene más, $15.000 > 12.500$.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+El conjunto de los números reales tiene un orden total: para cualesquiera $a,b \in \mathbb{R}$, se cumple exactamente una de las relaciones $a<b$, $a=b$ o $a>b$ (tricotomía). Las propiedades del orden incluyen: si $a<b$ y $b<c$, entonces $a<c$ (transitividad); si $a<b$, entonces $a+c<b+c$ para cualquier $c$; y si $a<b$ y $c>0$, entonces $ac<bc$, pero si $c<0$, entonces $ac>bc$ (\textbf{el sentido de la desigualdad se invierte al multiplicar o dividir por un número negativo}). Una inecuación lineal como $ax+b<c$ se resuelve de forma similar a una ecuación, despejando la incógnita, pero cuidando invertir el signo de la desigualdad cuando se multiplica o divide por un número negativo. La solución se puede expresar como un intervalo.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver la inecuación $2x+5<17$: se resta $5$ ($2x<12$) y se divide por $2$, obteniendo $x<6$, expresado como el intervalo $(-\infty,6)$.
+\item Resolver una inecuación que requiere invertir el signo: $-3x+6>0$. Se resta $6$: $-3x>-6$; al dividir por $-3$ se invierte el signo: $x<2$.
+\item Resolver un problema de presupuesto: si tienes \$25.000 y cada entrada al cine cuesta \$4.500, la cantidad de entradas $x$ que puedes comprar cumple $4.500x \leq 25.000$, es decir $x \leq 5{,}5$, y como $x$ debe ser entero, puedes comprar hasta $5$ entradas.
+\item Expresar la solución en notación de intervalo: la inecuación $x-3 \geq -1$ tiene solución $x \geq 2$, expresada como $[2,+\infty)$.
+\item Resolver una inecuación doble (acotada por ambos lados): $-2 < 3x+1 \leq 10$ se resuelve restando $1$ en las tres partes ($-3<3x\leq9$) y dividiendo por $3$: $-1<x\leq3$, es decir $(-1,3]$.
+\item Aplicar una inecuación a un contexto de peso máximo permitido: si el equipaje de mano en un vuelo debe pesar menos de $10$ kg, y ya llevas $6{,}5$ kg, la cantidad adicional $x$ que puedes agregar cumple $x<3{,}5$ kg.
+\item Comparar el conjunto solución de una ecuación y una inecuación relacionadas: mientras $2x+3=9$ tiene una única solución ($x=3$), la inecuación $2x+3<9$ tiene infinitas soluciones ($x<3$).
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las inecuaciones no lineales, como las cuadráticas o racionales, requieren un análisis por intervalos: se determinan los puntos críticos (donde la expresión vale cero o no está definida), se dividen los reales en intervalos según esos puntos, y se evalúa el signo de la expresión en cada intervalo. La \textbf{densidad de los reales} implica que entre dos números reales distintos siempre existe otro real, por lo que las soluciones de una inecuación suelen ser intervalos (infinitos puntos) y no valores aislados. La \textbf{recta numérica real} y el \textbf{valor absoluto} también se relacionan con el orden: $|x|<k$ (con $k>0$) equivale a $-k<x<k$, mientras que $|x|>k$ equivale a $x<-k$ o $x>k$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver una inecuación cuadrática: $x^2-5x+6>0$. Factorizando, $(x-2)(x-3)>0$, con puntos críticos $x=2$ y $x=3$; analizando signos en los tres intervalos, la solución es $x<2$ o $x>3$.
+\item Resolver una inecuación racional: $\dfrac{x-1}{x+2}\leq0$. Los puntos críticos son $x=1$ (donde el numerador es cero) y $x=-2$ (donde el denominador es cero, valor excluido); analizando signos, la solución es $-2<x\leq1$.
+\item Resolver una inecuación con valor absoluto en un contexto de control de calidad: si el diámetro de una pieza debe cumplir $|d-50|<0{,}2$ mm (tolerancia de fabricación), la solución es $49{,}8<d<50{,}2$ mm.
+\item Resolver una inecuación con valor absoluto de tipo "mayor que": $|x-10|>3$ describe, por ejemplo, temperaturas que se alejan más de $3°C$ de un valor de referencia de $10°C$, con solución $x<7$ o $x>13$.
+\item Analizar un problema de producción con inecuación cuadrática: si la ganancia de un emprendimiento sigue $G(x)=-x^2+40x-300>0$ (ganancia positiva), resolver la inecuación determina el rango de unidades $x$ que deben venderse para no tener pérdidas.
+\item Justificar por qué la solución de una inecuación estricta excluye los puntos críticos: en $(x-2)(x-3)>0$, los valores $x=2$ y $x=3$ no se incluyen en la solución porque en esos puntos la expresión vale exactamente cero, no es estrictamente mayor que cero.
+\item Combinar una inecuación racional con restricciones de dominio: al resolver $\dfrac{1}{x-4}<0$, se debe excluir explícitamente $x=4$ del dominio antes de determinar que la solución es $x<4$.
+\end{enumerate}
+
+\end{document}

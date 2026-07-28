@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Resolución de sistemas lineales en sus distintas formas}
+
+\subsection*{Nivel Básico}
+
+Un sistema de ecuaciones lineales se puede escribir de más de una manera: como un conjunto de ecuaciones separadas, o de forma más compacta usando matrices. Todas estas formas representan exactamente el mismo problema, y elegir una u otra depende de qué tan grande sea el sistema y qué herramientas se tengan disponibles para resolverlo.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Escribir un sistema de dos ecuaciones sobre el costo de dos productos como una lista de ecuaciones separadas, tal como se hace habitualmente.
+\item Reconocer que ese mismo sistema se puede organizar en una tabla (matriz) de coeficientes, ordenando los números de forma más compacta.
+\item Comparar la dificultad de resolver un sistema de 2 incógnitas a mano versus un sistema de 5 incógnitas, donde una forma organizada en matrices facilita mucho el trabajo.
+\item Reconocer que un problema de mezclas con tres ingredientes y tres condiciones se puede representar como un sistema de tres ecuaciones o como una matriz de $3\times3$.
+\item Interpretar que distintas calculadoras o programas piden el sistema en distintos formatos: algunos piden las ecuaciones tal cual, otros piden directamente la matriz de coeficientes.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Un sistema lineal se puede escribir en \textbf{forma de ecuaciones} (la forma habitual), o en \textbf{forma matricial} $A\vec{x}=\vec{b}$, donde $A$ es la matriz de coeficientes, $\vec{x}$ es el vector de incógnitas, y $\vec{b}$ es el vector de términos independientes. Para resolver un sistema en forma matricial, se construye la \textbf{matriz aumentada} $[A|\vec{b}]$ y se aplica el \textbf{método de Gauss} (eliminación gaussiana): mediante operaciones elementales de fila (intercambiar filas, multiplicar una fila por una constante distinta de cero, sumar un múltiplo de una fila a otra), se lleva la matriz a una \textbf{forma escalonada}, desde la cual se puede despejar cada incógnita mediante sustitución hacia atrás.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Escribir un sistema en forma matricial: para $\begin{cases}2x+y=8\\x-y=1\end{cases}$, la forma matricial es $\begin{pmatrix}2&1\\1&-1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}8\\1\end{pmatrix}$.
+\item Construir la matriz aumentada de un sistema: para el sistema anterior, la matriz aumentada es $\left[\begin{array}{cc|c}2&1&8\\1&-1&1\end{array}\right]$.
+\item Aplicar una operación elemental de fila: intercambiar las filas de la matriz aumentada anterior para tener un $1$ como primer elemento, facilitando los cálculos siguientes.
+\item Reducir una matriz a forma escalonada: usando eliminación gaussiana en $\left[\begin{array}{cc|c}1&-1&1\\2&1&8\end{array}\right]$, restar $2$ veces la primera fila a la segunda, obteniendo $\left[\begin{array}{cc|c}1&-1&1\\0&3&6\end{array}\right]$.
+\item Resolver por sustitución hacia atrás a partir de la forma escalonada: de la segunda fila se obtiene $y=2$, y sustituyendo en la primera, $x-2=1$, por lo que $x=3$.
+\item Resolver un sistema $3\times3$ aplicando Gauss paso a paso, mostrando cómo se elimina primero la variable $x$ de la segunda y tercera fila, y luego la variable $y$ de la tercera fila, hasta llegar a una forma escalonada completa.
+\item Reconocer un sistema incompatible durante la eliminación gaussiana: si en algún paso se llega a una fila del tipo $[0\ 0\ 0\ |\ 5]$ (es decir, $0=5$), el sistema no tiene solución.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Además del método de Gauss, existen otras formas de resolver un sistema lineal: el \textbf{método de Gauss-Jordan} extiende la eliminación hasta obtener la matriz identidad en el lado de los coeficientes, leyendo la solución directamente sin necesidad de sustitución hacia atrás. El \textbf{método de la matriz inversa} resuelve $A\vec{x}=\vec{b}$ como $\vec{x}=A^{-1}\vec{b}$, válido solo cuando $A$ es invertible (su determinante es distinto de cero). La \textbf{regla de Cramer} calcula cada incógnita como un cociente de determinantes: $x_i=\dfrac{\det(A_i)}{\det(A)}$, donde $A_i$ es la matriz $A$ con la columna $i$ reemplazada por $\vec{b}$; es elegante para sistemas pequeños, pero computacionalmente ineficiente para sistemas grandes en comparación con Gauss.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver un sistema con Gauss-Jordan: continuar la reducción de $\left[\begin{array}{cc|c}1&-1&1\\0&3&6\end{array}\right]$ hasta obtener $\left[\begin{array}{cc|c}1&0&3\\0&1&2\end{array}\right]$, leyendo directamente $x=3$, $y=2$.
+\item Resolver un sistema usando la matriz inversa: para $A=\begin{pmatrix}2&1\\1&-1\end{pmatrix}$ con $\det(A)=-3$, calcular $A^{-1}$ y multiplicarla por $\vec{b}=\begin{pmatrix}8\\1\end{pmatrix}$ para obtener $\vec{x}$.
+\item Resolver un sistema $2\times2$ con la regla de Cramer: para $\begin{cases}2x+y=8\\x-y=1\end{cases}$, calcular $\det(A)=-3$, $\det(A_x)=\begin{vmatrix}8&1\\1&-1\end{vmatrix}=-9$, $\det(A_y)=\begin{vmatrix}2&8\\1&1\end{vmatrix}=-6$, obteniendo $x=\dfrac{-9}{-3}=3$ e $y=\dfrac{-6}{-3}=2$.
+\item Comparar la eficiencia de los métodos según el tamaño del sistema: explicar por qué Gauss (o Gauss-Jordan) es preferible para sistemas grandes, mientras que Cramer puede ser conveniente para sistemas $2\times2$ o $3\times3$ resueltos a mano.
+\item Determinar cuándo un sistema no tiene solución única usando determinantes: si $\det(A)=0$, ni el método de la matriz inversa ni la regla de Cramer pueden aplicarse directamente, y se debe recurrir a Gauss para determinar si el sistema es incompatible o tiene infinitas soluciones.
+\item Aplicar el método de Gauss-Jordan a un sistema $3\times3$ de un problema de mezclas químicas, mostrando el proceso completo hasta obtener la matriz identidad y leer las tres concentraciones buscadas directamente.
+\item Modelar un circuito eléctrico simple con las leyes de Kirchhoff como un sistema lineal, y comparar la resolución mediante matriz inversa versus regla de Cramer para encontrar las corrientes en cada rama del circuito.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{array}
+
+\begin{document}
+
+\section*{Lógica proposicional: conectivos, tautologías, negación y equivalencias}
+
+\subsection*{Nivel Básico}
+
+Una proposición es una afirmación que puede ser verdadera o falsa, pero no ambas a la vez (por ejemplo, "Santiago es la capital de Chile" es verdadera). Los conectivos lógicos unen proposiciones para formar otras más complejas: "y" (ambas deben cumplirse), "o" (al menos una debe cumplirse), "no" (invierte el valor de verdad), "si\dots entonces" (una condición implica otra) y "si y solo si" (ambas se cumplen o ninguna se cumple). Una \textbf{tautología} es una proposición que siempre es verdadera, sin importar el valor de sus partes; una \textbf{contradicción} es siempre falsa; y una \textbf{contingencia} a veces es verdadera y a veces falsa, dependiendo del caso.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Proposición simple: "El Metro de Santiago tiene más de 100 estaciones" (es verdadera, se puede verificar).
+\item Conectivo "y": "Voy al cine y llevo palomitas" es verdadera solo si ambas cosas ocurren.
+\item Conectivo "o": "El fin de semana salgo a Valparaíso o me quedo estudiando" es verdadera si ocurre al menos una de las dos.
+\item Negación: "No es cierto que hoy llueva en Santiago" niega la proposición "hoy llueve en Santiago".
+\item Tautología cotidiana: "Mañana lloverá o no lloverá" es siempre verdadera, pase lo que pase.
+\item Contradicción cotidiana: "Estoy en Santiago y no estoy en Santiago al mismo tiempo" es siempre falsa.
+\item Contingencia cotidiana: "El bus llega antes de las 8:00" puede ser verdadera algunos días y falsa otros.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Se usan letras $p, q, r,\dots$ para representar proposiciones y los símbolos $\land$ (conjunción), $\lor$ (disyunción), $\neg$ (negación), $\rightarrow$ (condicional) y $\leftrightarrow$ (bicondicional) para los conectivos. El valor de verdad de una proposición compuesta se determina mediante tablas de verdad. Formalmente, $p$ es \textbf{tautología} si su tabla de verdad arroja $V$ en todas las filas; es \textbf{contradicción} si arroja $F$ en todas las filas; y es \textbf{contingencia} si arroja al menos un $V$ y al menos un $F$. Dos proposiciones $p$ y $q$ son \textbf{lógicamente equivalentes} ($p \equiv q$) si $p \leftrightarrow q$ es una tautología, es decir, si tienen la misma tabla de verdad.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Tabla de verdad del condicional $p \rightarrow q$:
+\[
+\begin{array}{cc|c}
+p & q & p \rightarrow q \\ \hline
+V & V & V \\
+V & F & F \\
+F & V & V \\
+F & F & V \\
+\end{array}
+\]
+\item Verificar que $p \lor \neg p$ es tautología: para $p=V$, $V \lor F = V$; para $p=F$, $F \lor V = V$. Siempre da $V$.
+\item Verificar que $p \land \neg p$ es contradicción: para cualquier valor de $p$, una de las dos partes es $F$, así que la conjunción siempre es $F$.
+\item Clasificar $(p \rightarrow q) \land p$ como contingencia: si $p=V, q=F$, la expresión es $F$; si $p=V, q=V$, es $V$. Depende del caso, luego es contingencia.
+\item Ley de De Morgan: $\neg(p \land q) \equiv \neg p \lor \neg q$. Aplicada a "no es cierto que apruebe matemáticas y lenguaje" equivale a "no apruebo matemáticas o no apruebo lenguaje".
+\item Doble negación: $\neg(\neg p) \equiv p$. "No es cierto que no vaya al concierto" equivale a "voy al concierto".
+\item Simplificar $p \lor (p \land q)$ usando la ley de absorción: $p \lor (p \land q) \equiv p$.
+\item Reescribir el condicional como disyunción: $p \rightarrow q \equiv \neg p \lor q$, usado para simplificar "si estudias, apruebas" como "no estudias o apruebas".
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las equivalencias lógicas forman un sistema algebraico (álgebra de Boole) con leyes análogas a las del álgebra de conjuntos: idempotencia, conmutatividad, asociatividad, distributividad, identidad, complemento, absorción y las leyes de De Morgan. Estas leyes permiten demostrar que una proposición compleja es tautología o simplificarla sin construir la tabla de verdad completa, mediante cadenas de equivalencias. La contrapositiva de $p \rightarrow q$ es $\neg q \rightarrow \neg p$, y ambas son lógicamente equivalentes, lo que sustenta el método de demostración por contrarrecíproco. También se distingue entre equivalencia lógica ($\equiv$) e implicación lógica: $p$ implica lógicamente a $q$ si $p \rightarrow q$ es tautología, aunque $p \not\equiv q$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Demostrar mediante equivalencias que $\neg(p \rightarrow q) \equiv p \land \neg q$: partiendo de $p \rightarrow q \equiv \neg p \lor q$, se niega ambos lados: $\neg(\neg p \lor q) \equiv \neg(\neg p) \land \neg q \equiv p \land \neg q$ (De Morgan y doble negación).
+\item Probar que $(p \rightarrow q) \equiv (\neg q \rightarrow \neg p)$ (contrapositiva) construyendo ambas tablas de verdad y verificando que coinciden en las cuatro filas.
+\item Simplificar algebraicamente $(p \land q) \lor (p \land \neg q)$: por distributividad, $p \land (q \lor \neg q) \equiv p \land V \equiv p$.
+\item Determinar si $[(p \rightarrow q) \land (q \rightarrow r)] \rightarrow (p \rightarrow r)$ es tautología (silogismo hipotético): al simplificar con equivalencias, la expresión se reduce a una tautología, validando este esquema de razonamiento.
+\item Aplicar la ley de De Morgan generalizada a un sistema de tres condiciones para renovar una beca (mantener promedio, asistencia y no tener sanciones): negar "cumplo las tres condiciones" ($p \land q \land r$) da $\neg p \lor \neg q \lor \neg r$, es decir, basta con fallar en una para perder la beca.
+\item Distinguir implicación lógica de equivalencia lógica: mostrar que $p \land q$ implica lógicamente a $p \lor q$ (si $p\land q$ es $V$, siempre $p\lor q$ es $V$), pero no son equivalentes, pues existen casos donde $p\lor q$ es $V$ y $p\land q$ es $F$.
+\item Reducir una expresión con tres variables, $(p \lor q) \land (\neg p \lor q)$, aplicando distributividad: $q \lor (p \land \neg p) \equiv q \lor F \equiv q$.
+\end{enumerate}
+
+\end{document}

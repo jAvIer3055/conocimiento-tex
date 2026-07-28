@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Notación de intervalos en los números reales}
+
+\subsection*{Nivel Básico}
+
+Un intervalo es un conjunto de todos los números reales comprendidos entre dos valores, llamados extremos. Se usa para describir de forma compacta un rango completo de valores, en vez de tener que nombrarlos uno por uno (algo imposible, ya que entre dos reales siempre hay infinitos más). Los intervalos pueden incluir o no a sus extremos, dependiendo de si el valor límite forma parte o no del conjunto.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El rango de edades permitido para un descuento estudiantil, "de 12 a 25 años", describe un intervalo de edades válidas.
+\item El horario de atención de una farmacia, "de 9:00 a 21:00", describe un intervalo de horas del día.
+\item El rango de temperaturas normales del cuerpo humano, aproximadamente entre $36°C$ y $37°C$, describe un intervalo de temperaturas.
+\item El rango de notas que califican para el cuadro de honor de un colegio, "de 6,0 a 7,0", describe un intervalo de notas.
+\item El rango de precios de una promoción "todo bajo \$5.000" describe un intervalo de precios desde $0$ (sin incluir, o según el contexto) hasta \$5.000.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Existen cuatro tipos principales de intervalos acotados, según si incluyen o no sus extremos $a$ y $b$ (con $a<b$):
+\begin{itemize}[leftmargin=2cm]
+\item \textbf{Abierto}: $(a,b) = \{x\in\mathbb{R}: a<x<b\}$, no incluye ninguno de los extremos.
+\item \textbf{Cerrado}: $[a,b] = \{x\in\mathbb{R}: a\leq x\leq b\}$, incluye ambos extremos.
+\item \textbf{Semiabierto por la izquierda}: $(a,b] = \{x\in\mathbb{R}: a<x\leq b\}$, incluye solo $b$.
+\item \textbf{Semiabierto por la derecha}: $[a,b) = \{x\in\mathbb{R}: a\leq x<b\}$, incluye solo $a$.
+\end{itemize}
+También existen intervalos \textbf{no acotados}, usando el símbolo de infinito (que nunca se incluye, por no ser un número real): $(a,+\infty)$, $[a,+\infty)$, $(-\infty,b)$, $(-\infty,b]$, y $(-\infty,+\infty)=\mathbb{R}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (-0.5,0) -- (7,0);
+\draw[thick] (1,0) -- (5,0);
+\filldraw[fill=white] (1,0) circle (2pt);
+\filldraw (5,0) circle (2pt);
+\node at (1,-0.4) {$a$};
+\node at (5,-0.4) {$b$};
+\node at (3,0.4) {$(a,b]$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Traducir una desigualdad a notación de intervalo: $2\leq x<9$ se escribe como $[2,9)$.
+\item Traducir un intervalo a desigualdad: $(-4,10]$ se traduce como $-4<x\leq10$.
+\item Expresar el resultado de una inecuación de primer grado como intervalo: la solución de $3x+1>10$ es $x>3$, que se escribe $(3,+\infty)$.
+\item Representar en la recta numérica un intervalo semiabierto: para $[1,6)$, dibujar un punto relleno en $1$ (incluido) y un punto vacío en $6$ (excluido), con una línea continua entre ambos.
+\item Expresar una restricción de dominio como intervalo: si una expresión requiere $x\neq3$, su dominio se escribe como $(-\infty,3)\cup(3,+\infty)$.
+\item Interpretar un intervalo cerrado en un contexto de temperatura: el rango seguro de funcionamiento de un motor, "entre $60°C$ y $90°C$ inclusive", se escribe $[60,90]$.
+\item Comparar dos intervalos con el mismo rango pero distinto tipo: $(0,10)$ y $[0,10]$ representan casi el mismo conjunto de números, pero difieren en si incluyen los extremos $0$ y $10$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las operaciones de conjuntos (unión, intersección y complemento) se aplican también a los intervalos. La \textbf{unión} de dos intervalos combina todos los elementos de ambos, y puede resultar en un solo intervalo (si se superponen o son consecutivos) o en una unión de intervalos disjuntos (si hay un espacio entre ellos). La \textbf{intersección} contiene solo los elementos comunes a ambos intervalos, y puede resultar en un intervalo más pequeño o en el conjunto vacío si no comparten elementos. El \textbf{complemento} de un intervalo respecto a $\mathbb{R}$ está formado por todos los reales que no pertenecen a él. Estas operaciones son fundamentales al combinar las soluciones de varias inecuaciones o restricciones de dominio dentro de un mismo problema.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular la unión de dos intervalos que se superponen: $(1,5)\cup(3,8) = (1,8)$, ya que ambos comparten la zona entre $3$ y $5$.
+\item Calcular la unión de dos intervalos disjuntos: $(1,3)\cup(6,9)$ no se puede simplificar a un solo intervalo, ya que no hay superposición ni continuidad entre ellos.
+\item Calcular la intersección de dos intervalos: $[2,8]\cap[5,12] = [5,8]$, el rango común a ambos.
+\item Calcular una intersección vacía: $(1,3)\cap(5,7) = \emptyset$, porque no comparten ningún elemento.
+\item Calcular el complemento de un intervalo cerrado: el complemento de $[2,7]$ respecto a $\mathbb{R}$ es $(-\infty,2)\cup(7,+\infty)$.
+\item Combinar las soluciones de dos inecuaciones distintas con la palabra "y" (intersección): si $x>2$ (de una condición) y $x<10$ (de otra), la solución conjunta es la intersección $(2,10)$.
+\item Combinar las soluciones de dos inecuaciones distintas con la palabra "o" (unión): al resolver una inecuación cuadrática como $x^2-9>0$, la solución completa es la unión de dos intervalos, $(-\infty,-3)\cup(3,+\infty)$, no la intersección.
+\item Modelar el dominio de una expresión con dos restricciones combinadas: para $\sqrt{x-2}+\dfrac{1}{x-5}$, el dominio requiere $x\geq2$ (para la raíz) y $x\neq5$ (para la fracción), lo que se expresa como $[2,5)\cup(5,+\infty)$.
+\end{enumerate}
+
+\end{document}

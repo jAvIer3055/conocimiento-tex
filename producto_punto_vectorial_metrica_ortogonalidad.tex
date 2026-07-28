@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Producto punto y vectorial: métrica y ortogonalidad}
+
+\subsection*{Nivel Básico}
+
+El producto punto entre dos vectores es una operación que entrega un número (no un vector), y sirve para saber qué tan "alineados" están dos vectores entre sí: si apuntan en direcciones parecidas, el resultado es un número grande y positivo; si son perpendiculares, el resultado es cero; si apuntan en direcciones opuestas, el resultado es negativo. El producto vectorial (o producto cruz), en cambio, entrega un nuevo vector que es perpendicular a los dos vectores originales, y solo se define en el espacio tridimensional.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Dos autos que avanzan en la misma dirección por la Costanera Norte tienen vectores de velocidad "alineados", lo que se relaciona con un producto punto positivo y grande.
+\item Un dron que vuela perpendicular a la dirección del viento tiene un producto punto igual a cero entre su vector de movimiento y el vector del viento.
+\item Dos ciclistas que avanzan en direcciones opuestas en una ciclovía tienen vectores de velocidad con producto punto negativo.
+\item El eje de rotación de una turbina eólica, perpendicular tanto a la dirección del viento como al plano de las aspas, se puede pensar como resultado de un producto vectorial entre esos dos vectores.
+\item Al inclinar el teléfono para tomar una foto panorámica, el eje alrededor del cual rota la cámara es perpendicular a la dirección de barrido, ilustrando la idea intuitiva detrás del producto vectorial.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+El \textbf{producto punto} (o producto escalar) entre $\vec{u}=(u_1,u_2,u_3)$ y $\vec{v}=(v_1,v_2,v_3)$ se define como $\vec{u}\cdot\vec{v}=u_1v_1+u_2v_2+u_3v_3$, y también se relaciona con el ángulo $\theta$ entre ambos vectores mediante $\vec{u}\cdot\vec{v}=\|\vec{u}\|\|\vec{v}\|\cos\theta$. A partir de esta relación, la norma de un vector se puede expresar como $\|\vec{v}\|=\sqrt{\vec{v}\cdot\vec{v}}$, lo que conecta el producto punto con la métrica (medida de longitudes y distancias) del espacio. Dos vectores son \textbf{ortogonales} (perpendiculares) si y solo si $\vec{u}\cdot\vec{v}=0$. El \textbf{producto vectorial} (o producto cruz) entre $\vec{u}$ y $\vec{v}$ en $\mathbb{R}^3$ se calcula como
+\[
+\vec{u}\times\vec{v} = \left(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1\right),
+\]
+y da como resultado un vector perpendicular tanto a $\vec{u}$ como a $\vec{v}$, cuya magnitud es igual al área del paralelogramo formado por ambos vectores.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular un producto punto: para $\vec{u}=(2,3,1)$ y $\vec{v}=(4,-1,2)$, $\vec{u}\cdot\vec{v}=2(4)+3(-1)+1(2)=8-3+2=7$.
+\item Verificar ortogonalidad entre dos direcciones de una cancha de tenis: comprobar que $\vec{u}=(1,0)$ (línea de fondo) y $\vec{v}=(0,1)$ (línea lateral) cumplen $\vec{u}\cdot\vec{v}=0$, confirmando que son perpendiculares.
+\item Calcular la norma de un vector usando el producto punto: para $\vec{v}=(3,4)$, $\|\vec{v}\|=\sqrt{\vec{v}\cdot\vec{v}}=\sqrt{9+16}=5$.
+\item Calcular el ángulo entre dos vectores de fuerza aplicadas sobre una estructura: para $\vec{u}=(1,0)$ y $\vec{v}=(1,1)$, usando $\cos\theta=\dfrac{\vec{u}\cdot\vec{v}}{\|\vec{u}\|\|\vec{v}\|}=\dfrac{1}{\sqrt{2}}$, se obtiene $\theta=45°$.
+\item Calcular un producto vectorial: para $\vec{u}=(1,0,0)$ y $\vec{v}=(0,1,0)$, $\vec{u}\times\vec{v}=(0\cdot0-0\cdot1,\ 0\cdot0-1\cdot0,\ 1\cdot1-0\cdot0)=(0,0,1)$.
+\item Calcular el área de un panel solar con forma de paralelogramo usando el producto vectorial: si dos lados del panel están dados por $\vec{a}=(3,0,0)$ y $\vec{b}=(1,2,0)$, el área es $\|\vec{a}\times\vec{b}\|=\|(0,0,6)\|=6\ \text{m}^2$.
+\item Determinar si dos rutas de un dron son perpendiculares usando el producto punto: para $\vec{u}=(2,-1,3)$ y $\vec{v}=(1,5,1)$, calcular $\vec{u}\cdot\vec{v}=2-5+3=0$, confirmando que las rutas son ortogonales.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+El producto punto define una \textbf{métrica} en el espacio vectorial: a partir de él se derivan la norma de un vector, la distancia entre dos puntos ($d(\vec{u},\vec{v})=\|\vec{u}-\vec{v}\|$), y el concepto de ángulo entre vectores, lo que da estructura geométrica a $\mathbb{R}^n$ (espacio euclidiano). La \textbf{proyección ortogonal} de $\vec{u}$ sobre $\vec{v}$ se calcula como $\text{proy}_{\vec{v}}\vec{u} = \dfrac{\vec{u}\cdot\vec{v}}{\|\vec{v}\|^2}\vec{v}$, y descompone un vector en una componente paralela y otra perpendicular a una dirección dada. El producto vectorial, además de dar ortogonalidad, permite calcular volúmenes mediante el \textbf{producto mixto} o triple escalar, $\vec{u}\cdot(\vec{v}\times\vec{w})$, que corresponde al volumen del paralelepípedo formado por los tres vectores (y es cero si y solo si los tres vectores son coplanares).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular la proyección de una fuerza sobre una dirección de movimiento: si sobre un carro de supermercado se aplica una fuerza $\vec{u}=(5,3)$ y este se mueve en dirección $\vec{v}=(1,0)$, la componente útil de la fuerza es $\text{proy}_{\vec{v}}\vec{u}=\dfrac{5}{1}(1,0)=(5,0)$, mostrando que solo la componente horizontal contribuye al movimiento.
+\item Calcular el volumen de un contenedor con forma de paralelepípedo definido por tres vectores arista $\vec{u}=(2,0,0)$, $\vec{v}=(0,3,0)$, $\vec{w}=(0,0,4)$, usando el producto mixto: $\vec{u}\cdot(\vec{v}\times\vec{w})=24\ \text{m}^3$.
+\item Determinar si tres puntos y un vector de referencia son coplanares usando el producto mixto: si $\vec{u}\cdot(\vec{v}\times\vec{w})=0$ para los vectores que definen las posiciones relativas de cuatro drones en formación, significa que los cuatro están en un mismo plano.
+\item Definir la distancia entre dos puntos en el espacio a partir de la norma derivada del producto punto: para $A(1,2,3)$ y $B(4,6,3)$, $d(A,B)=\|B-A\|=\sqrt{(3)^2+(4)^2+0^2}=5$.
+\item Descomponer un vector de velocidad de viento en componentes paralela y perpendicular a la dirección de vuelo de un avión, usando la proyección ortogonal, para calcular cuánto afecta el viento a favor y cuánto como viento cruzado.
+\item Calcular el torque (momento de fuerza) aplicado a una llave de tuercas usando el producto vectorial $\vec{\tau}=\vec{r}\times\vec{F}$, donde $\vec{r}$ es el vector desde el punto de giro hasta donde se aplica la fuerza $\vec{F}$, mostrando que el torque es perpendicular al plano formado por ambos vectores.
+\item Analizar la relación entre el producto mixto y el determinante de una matriz $3\times3$: mostrar que $\vec{u}\cdot(\vec{v}\times\vec{w})$ es equivalente al determinante de la matriz formada por las componentes de $\vec{u}$, $\vec{v}$ y $\vec{w}$ como filas, conectando álgebra vectorial con álgebra matricial.
+\end{enumerate}
+
+\end{document}

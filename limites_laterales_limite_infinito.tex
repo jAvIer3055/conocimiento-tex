@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Límites laterales y límite al infinito}
+
+\subsection*{Nivel Básico}
+
+Un \textbf{límite lateral} describe hacia qué valor se acerca una función cuando la variable se aproxima a un punto solo desde un lado: desde la izquierda (valores menores) o desde la derecha (valores mayores). Un \textbf{límite al infinito} describe qué le pasa a una función cuando la variable crece o decrece sin parar, es decir, el comportamiento "a largo plazo" de la función.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El precio de un pasaje aéreo justo antes y justo después de una fecha límite de promoción puede ser muy distinto, ilustrando dos límites laterales diferentes.
+\item La velocidad de un auto justo antes de frenar completamente y justo después de partir desde detenido son límites laterales distintos alrededor del instante de detención.
+\item El costo promedio por unidad de un producto, a medida que se fabrican más y más unidades (cantidad que crece indefinidamente), se acerca a un valor estable, ilustrando un límite al infinito.
+\item La cantidad de batería restante de un celular, mientras más tiempo pasa sin cargarlo, se acerca a cero sin llegar nunca a ser negativa.
+\item El precio de una acción justo antes de un anuncio importante de la empresa y justo después pueden diferir bruscamente, un ejemplo de límites laterales distintos.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+El \textbf{límite por la izquierda} se escribe $\displaystyle\lim_{x\to a^-}f(x)$, y considera solo valores de $x$ menores que $a$, acercándose a $a$. El \textbf{límite por la derecha} se escribe $\displaystyle\lim_{x\to a^+}f(x)$, considerando valores mayores que $a$. El límite bilateral $\displaystyle\lim_{x\to a}f(x)$ existe si y solo si ambos límites laterales existen y son iguales. Para los \textbf{límites al infinito}, $\displaystyle\lim_{x\to+\infty}f(x)=L$ significa que $f(x)$ se acerca a $L$ a medida que $x$ crece sin límite (y de forma análoga para $x\to-\infty$); si $L$ es un número finito, esto indica una \textbf{asíntota horizontal} en $y=L$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular límites laterales en una función por tramos: para $f(x)=\begin{cases}x+2 & x<1\\3x & x\geq1\end{cases}$, calcular $\displaystyle\lim_{x\to1^-}f(x)=3$ y $\displaystyle\lim_{x\to1^+}f(x)=3$, coincidiendo, por lo que el límite bilateral existe y vale $3$.
+\item Calcular límites laterales que difieren: para la tarifa de un estacionamiento con salto en el minuto 30, $\displaystyle\lim_{t\to30^-}C(t)=1.000$ y $\displaystyle\lim_{t\to30^+}C(t)=2.000$, confirmando que el límite bilateral no existe en ese punto.
+\item Calcular un límite al infinito de una función racional: $\displaystyle\lim_{x\to+\infty}\dfrac{2x+3}{x-1}=2$, indicando una asíntota horizontal en $y=2$.
+\item Interpretar un límite al infinito en un modelo de costo promedio: si $\bar{C}(x)=\dfrac{2.000+300x}{x}$ (costo fijo repartido más costo variable), calcular $\displaystyle\lim_{x\to+\infty}\bar{C}(x)=300$, mostrando que el costo promedio se acerca a \$300 cuando se producen muchas unidades.
+\item Calcular un límite lateral en una función racional cerca de una asíntota vertical: para $f(x)=\dfrac{1}{x-2}$, analizar $\displaystyle\lim_{x\to2^-}f(x)=-\infty$ y $\displaystyle\lim_{x\to2^+}f(x)=+\infty$, mostrando comportamientos opuestos a cada lado.
+\item Determinar si existe un límite bilateral usando ambos laterales: para $f(x)=\dfrac{|x-3|}{x-3}$, calcular que el límite por la izquierda en $x=3$ es $-1$ y por la derecha es $1$, concluyendo que el límite bilateral no existe.
+\item Interpretar el límite al infinito de una función exponencial de decaimiento: para $N(t)=N_0e^{-0{,}05t}$ (desintegración radiactiva), calcular $\displaystyle\lim_{t\to+\infty}N(t)=0$, indicando que la cantidad de sustancia se acerca a cero a largo plazo.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Cuando $\displaystyle\lim_{x\to a}f(x)=+\infty$ o $-\infty$ (el valor de la función crece o decrece sin límite cerca de un punto finito $a$), se dice que hay un \textbf{límite infinito}, asociado a una asíntota vertical en $x=a$; este tipo de límite no "existe" en el sentido estricto (no converge a un número real), pero describe un comportamiento específico y útil. Para funciones racionales, el comportamiento en el infinito se determina comparando los grados del numerador y denominador; para funciones exponenciales, el crecimiento supera a cualquier polinomio cuando $x\to+\infty$; y para funciones logarítmicas, el crecimiento es más lento que cualquier potencia positiva de $x$. Combinar el análisis de límites laterales cerca de puntos críticos con el análisis de límites al infinito permite construir una descripción completa del comportamiento global de una función, sin necesidad de graficarla punto por punto.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar el comportamiento asintótico completo de una función racional: para $f(x)=\dfrac{2x^2-3}{x^2-4}$, analizar los límites laterales cerca de las asíntotas verticales $x=2$ y $x=-2$, y el límite al infinito ($y=2$, asíntota horizontal), combinando toda la información para describir la gráfica.
+\item Comparar el crecimiento de una función exponencial y una polinomial al infinito: mostrar que $\displaystyle\lim_{x\to+\infty}\dfrac{e^x}{x^{100}}=+\infty$, ilustrando que la exponencial siempre termina superando a cualquier potencia de $x$, sin importar cuán grande sea el exponente.
+\item Comparar el crecimiento de una función logarítmica con una raíz: mostrar que $\displaystyle\lim_{x\to+\infty}\dfrac{\ln(x)}{\sqrt{x}}=0$, ilustrando que el logaritmo crece mucho más lento que cualquier potencia positiva de $x$, aunque ambas tiendan a infinito.
+\item Analizar un límite al infinito con signo negativo: $\displaystyle\lim_{x\to-\infty}\dfrac{3x+1}{x^2+1}=0$, mostrando que la función se acerca a cero tanto por valores positivos como negativos de $x$ grandes en magnitud.
+\item Modelar la saturación de un mercado usando límites laterales e infinitos combinados: la cantidad de suscriptores de un servicio de streaming sigue un modelo con asíntota horizontal (saturación del mercado) y posiblemente un comportamiento distinto cerca del lanzamiento (límite lateral en $t=0$).
+\item Determinar si una función tiene límite al infinito o diverge de forma oscilante: mostrar que $\displaystyle\lim_{x\to+\infty}\text{sen}(x)$ no existe (ni siquiera como límite infinito), porque la función oscila entre $-1$ y $1$ indefinidamente sin acercarse a ningún valor específico.
+\item Analizar un problema de ingeniería con límites laterales infinitos: la resistencia eléctrica de un componente que se modela con $R(T)=\dfrac{k}{T-T_0}$ presenta comportamientos opuestos justo antes y justo después de la temperatura crítica $T_0$, relevante para el diseño de sistemas de protección térmica.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Elementos fundamentales de la trigonometría}
+
+\subsection*{Nivel Básico}
+
+La trigonometría estudia la relación entre los ángulos y los lados de un triángulo, especialmente del triángulo rectángulo. En un triángulo rectángulo, el lado más largo (opuesto al ángulo recto) se llama \textbf{hipotenusa}, y los otros dos lados se llaman \textbf{catetos}. Según el ángulo que se esté analizando, un cateto es el "opuesto" (el que está enfrente del ángulo) y el otro es el "adyacente" (el que está pegado al ángulo).
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) -- (4,0) -- (0,3) -- cycle;
+\draw (0.3,0) -- (0.3,0.3) -- (0,0.3);
+\node at (2,-0.35) {cateto adyacente};
+\node[rotate=90] at (-0.55,1.5) {cateto opuesto};
+\node at (2.3,1.8) {hipotenusa};
+\node at (3.6,0.3) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Identificar la hipotenusa en la rampa de acceso de un edificio: es el tramo inclinado más largo, no la altura ni la base horizontal.
+\item Identificar catetos en una escalera apoyada en una muralla: la altura que alcanza en la muralla es un cateto, y la distancia de la base al pie de la muralla es el otro.
+\item Reconocer un ángulo de elevación: el ángulo que forma la línea de visión de una persona al mirar la punta de la Torre Entel desde el suelo.
+\item Reconocer un ángulo de depresión: el ángulo que forma la línea de visión de un dron al mirar hacia un punto en el suelo desde el aire.
+\item Convertir grados a una noción intuitiva: un giro completo corresponde a $360°$, medio giro a $180°$, y un cuarto de giro (como girar una esquina en ángulo recto) a $90°$.
+\item Ubicar un triángulo rectángulo en un contexto real: el techo de una casa con inclinación forma un triángulo rectángulo con la pared y el suelo imaginario.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Para un ángulo agudo $\theta$ de un triángulo rectángulo, se definen las razones trigonométricas básicas: $\text{sen}(\theta)=\dfrac{\text{cateto opuesto}}{\text{hipotenusa}}$, $\cos(\theta)=\dfrac{\text{cateto adyacente}}{\text{hipotenusa}}$, y $\tan(\theta)=\dfrac{\text{cateto opuesto}}{\text{cateto adyacente}}=\dfrac{\text{sen}(\theta)}{\cos(\theta)}$. Los ángulos también se pueden medir en \textbf{radianes}, donde $180°$ equivalen a $\pi$ radianes, siendo la conversión $\text{rad} = \dfrac{\pi}{180°}\times\text{grados}$. Existen ángulos notables cuyos valores trigonométricos se conocen exactamente: $30°$, $45°$ y $60°$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular la altura de un poste de alumbrado usando el ángulo de elevación: si un observador está a $20$ m del poste y mide un ángulo de elevación de $30°$ hacia la punta, la altura es $h=20\tan(30°)\approx11{,}5$ m.
+\item Convertir un ángulo de grados a radianes: convertir $60°$ a radianes: $60\times\dfrac{\pi}{180}=\dfrac{\pi}{3}$.
+\item Calcular la longitud de una rampa de acceso para sillas de ruedas: si la rampa debe salvar una altura de $0{,}5$ m con un ángulo máximo permitido de $6°$, la longitud es $L=\dfrac{0{,}5}{\text{sen}(6°)}\approx4{,}78$ m.
+\item Usar un ángulo notable: calcular el lado opuesto de un triángulo rectángulo con hipotenusa $10$ cm y ángulo $30°$: cateto opuesto $=10\times\text{sen}(30°)=10\times0{,}5=5$ cm.
+\item Calcular la distancia horizontal recorrida por un teleférico: si el cable mide $200$ m y forma un ángulo de $25°$ con la horizontal, la distancia horizontal es $200\cos(25°)\approx181{,}3$ m.
+\item Determinar un ángulo a partir de una razón conocida: si la tangente de un ángulo de inclinación de un techo es $0{,}577$, el ángulo corresponde aproximadamente a $30°$ (un ángulo notable).
+\item Calcular la sombra proyectada por un árbol: si el árbol mide $8$ m de altura y el sol forma un ángulo de elevación de $50°$, la sombra mide $\dfrac{8}{\tan(50°)}\approx6{,}7$ m.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las razones trigonométricas recíprocas se definen como: $\csc(\theta)=\dfrac{1}{\text{sen}(\theta)}$, $\sec(\theta)=\dfrac{1}{\cos(\theta)}$ y $\cot(\theta)=\dfrac{1}{\tan(\theta)}$. Además de los ángulos notables de $30°$, $45°$ y $60°$, se pueden calcular razones trigonométricas de ángulos compuestos combinando geometría (por ejemplo, dividiendo un triángulo equilátero o un cuadrado por la mitad para deducir los valores exactos). El uso combinado de varias razones trigonométricas y ecuaciones auxiliares permite resolver problemas donde no se conoce directamente un lado o un ángulo, sino una relación entre varias magnitudes desconocidas.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Deducir el valor exacto de $\text{sen}(45°)$ dividiendo un cuadrado de lado $1$ por su diagonal, obteniendo un triángulo rectángulo isósceles con hipotenusa $\sqrt{2}$, de donde $\text{sen}(45°)=\dfrac{1}{\sqrt{2}}=\dfrac{\sqrt{2}}{2}$.
+\item Deducir el valor exacto de $\text{sen}(30°)$ y $\cos(60°)$ dividiendo un triángulo equilátero de lado $2$ por su altura, obteniendo un triángulo rectángulo con hipotenusa $2$ y cateto menor $1$.
+\item Resolver un problema con dos triángulos rectángulos combinados: determinar la altura de un cerro observado desde dos puntos a distinta distancia, usando dos ángulos de elevación distintos y planteando un sistema con las razones trigonométricas de cada triángulo.
+\item Calcular la secante de un ángulo en un problema de óptica: si $\cos(\theta)=0{,}6$ para el ángulo de incidencia de un rayo de luz, entonces $\sec(\theta)=\dfrac{1}{0{,}6}\approx1{,}67$.
+\item Determinar la pendiente de una calle empinada de Valparaíso en términos de ángulo: si la pendiente (razón entre altura y distancia horizontal) es $0{,}25$, el ángulo de inclinación es $\theta=\arctan(0{,}25)\approx14°$.
+\item Resolver un problema de navegación con triangulación: un barco observa un faro con un ángulo de $40°$ desde un punto, avanza $500$ m en línea recta y vuelve a medir un ángulo de $70°$ hacia el mismo faro, permitiendo calcular la distancia perpendicular al faro combinando dos triángulos rectángulos.
+\item Verificar la relación entre razones recíprocas con un ejemplo numérico: si $\text{sen}(\theta)=0{,}8$, calcular $\csc(\theta)=1{,}25$ y comprobar que $\text{sen}(\theta)\times\csc(\theta)=1$.
+\end{enumerate}
+
+\end{document}

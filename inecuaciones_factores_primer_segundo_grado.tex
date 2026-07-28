@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Inecuaciones con factores de primer y segundo grado}
+
+\subsection*{Nivel Básico}
+
+Cuando una desigualdad involucra un producto de factores, como $(x-2)(x+3)>0$, el signo del resultado depende de los signos de cada factor: si ambos factores son positivos o ambos negativos, el producto es positivo; si tienen signos distintos, el producto es negativo. Esta idea es la base para resolver inecuaciones que ya vienen factorizadas o que se pueden factorizar.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Analizar el signo de un producto simple: $(2)(-3)=-6$ es negativo porque los factores tienen signos distintos, mientras que $(-2)(-3)=6$ es positivo porque ambos son negativos.
+\item Reconocer que una ganancia neta positiva requiere que ingreso y costo tengan cierta relación: si $(I-C)>0$ y se sabe que $I$ es positivo, se puede analizar el signo de $C$ según el resultado.
+\item Verificar un valor particular en una inecuación factorizada: comprobar si $x=5$ cumple $(x-2)(x-8)<0$, evaluando $(5-2)(5-8)=(3)(-3)=-9<0$, por lo que sí cumple.
+\item Reconocer que un factor al cuadrado nunca es negativo: en $(x-4)^2\geq0$, la desigualdad se cumple para cualquier valor real de $x$.
+\item Interpretar una condición de negocio con dos factores: la ganancia de un emprendimiento de poleras depende de dos factores, la cantidad vendida y el margen por unidad; si ambos son positivos, la ganancia es positiva.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Para resolver una inecuación con un factor de primer grado, como $ax+b>0$, se despeja directamente la incógnita, cuidando de invertir el signo si se multiplica o divide por un número negativo. Para inecuaciones con factores de segundo grado (cuadráticas), se sigue este procedimiento: (1) llevar todo a un lado de la desigualdad e igualar a cero para encontrar los \textbf{puntos críticos} (raíces); (2) ubicar esos puntos en la recta numérica, dividiéndola en intervalos; (3) evaluar el signo de la expresión en un valor representativo de cada intervalo; (4) seleccionar los intervalos que cumplen la desigualdad pedida, incluyendo o excluyendo los puntos críticos según si la desigualdad es estricta o no.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver una inecuación de primer grado: $3x-6>0$ da $x>2$, como el número mínimo de entradas que se deben vender para cubrir un costo fijo.
+\item Resolver una inecuación cuadrática factorizada: $(x-2)(x-5)<0$ tiene puntos críticos $x=2$ y $x=5$; evaluando los tres intervalos, la solución es $2<x<5$.
+\item Resolver una inecuación cuadrática sin factorizar directamente: $x^2-9>0$ se factoriza como $(x-3)(x+3)>0$, con puntos críticos $-3$ y $3$; la solución es $x<-3$ o $x>3$.
+\item Resolver un problema de altura de un dron: la altura sigue $h(t)=-t^2+6t$; determinar cuándo $h(t)>5$ implica resolver $-t^2+6t-5>0$, o equivalentemente $t^2-6t+5<0$, factorizando $(t-1)(t-5)<0$, con solución $1<t<5$ segundos.
+\item Construir una tabla de signos completa para $(x+1)(x-4)$: evaluando en $x=-2$ (positivo), $x=0$ (negativo) y $x=5$ (positivo), y concluyendo el signo en cada intervalo definido por los puntos críticos $-1$ y $4$.
+\item Resolver una inecuación con desigualdad no estricta: $(x-3)(x+2)\leq0$ tiene solución $-2\leq x\leq3$, incluyendo los puntos críticos porque la desigualdad permite la igualdad.
+\item Analizar una inecuación de primer grado con coeficiente negativo: $-4x+8\leq0$ se resuelve dividiendo por $-4$ e invirtiendo el signo, dando $x\geq2$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Cuando la inecuación cuadrática tiene discriminante negativo, la expresión $ax^2+bx+c$ no tiene raíces reales y mantiene el mismo signo para todo $x\in\mathbb{R}$ (el signo del coeficiente $a$), por lo que la inecuación se cumple para todos los reales o para ninguno, sin necesidad de tabla de signos. Cuando un factor aparece con multiplicidad par (como $(x-k)^2$), su signo nunca cambia al pasar por $x=k$ (siempre es no negativo), lo que afecta el análisis de la tabla de signos: el signo total de la expresión no cambia al cruzar ese punto crítico. En inecuaciones con tres o más factores (grado 3 o superior), el mismo método de puntos críticos y tabla de signos se extiende, pero requiere más cuidado al determinar el signo en cada uno de los intervalos generados.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar que una inecuación cuadrática no tiene solución real: analizar $x^2+2x+5<0$, cuyo discriminante es $4-20=-16<0$; como el coeficiente principal es positivo, la expresión siempre es positiva, por lo que la inecuación no tiene solución.
+\item Determinar que una inecuación cuadrática se cumple para todo $\mathbb{R}$: analizar $-x^2+4x-10<0$, con discriminante $16-40=-24<0$ y coeficiente principal negativo, por lo que la expresión siempre es negativa y la solución es todo $\mathbb{R}$.
+\item Resolver una inecuación con un factor de multiplicidad par: $(x-2)^2(x+1)>0$. Como $(x-2)^2\geq0$ siempre, el signo depende principalmente de $(x+1)$, salvo en $x=2$ donde el producto vale $0$ (no cumple la desigualdad estricta); la solución es $x>-1$ y $x\neq2$.
+\item Resolver una inecuación de grado tres factorizada: $(x+1)(x-2)(x-4)>0$, con puntos críticos $-1$, $2$ y $4$; construir la tabla de signos en los cuatro intervalos generados para determinar la solución $-1<x<2$ o $x>4$.
+\item Modelar un problema de diseño estructural con una inecuación cúbica: la resistencia de una viga en función de su espesor $x$ sigue una expresión factorizada de grado 3, y determinar el rango de espesores seguros requiere aplicar el método de puntos críticos con tres factores.
+\item Analizar el efecto de un coeficiente principal negativo en una inecuación cuadrática ya factorizada: en $-(x-1)(x-6)>0$, reescribir como $(x-1)(x-6)<0$ (multiplicando por $-1$ e invirtiendo el signo) antes de aplicar la tabla de signos, obteniendo $1<x<6$.
+\item Resolver una inecuación combinando un factor lineal y uno cuadrático sin raíces reales: $(x+3)(x^2+1)\geq0$; como $x^2+1>0$ siempre, el signo de todo el producto depende únicamente de $(x+3)$, dando la solución $x\geq-3$.
+\end{enumerate}
+
+\end{document}

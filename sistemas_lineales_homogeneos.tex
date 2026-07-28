@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Sistemas lineales homogéneos}
+
+\subsection*{Nivel Básico}
+
+Un sistema lineal es \textbf{homogéneo} cuando todos los términos independientes (los números al lado derecho de cada ecuación) son cero. Este tipo de sistema siempre tiene al menos una solución evidente: que todas las incógnitas valgan cero, llamada \textbf{solución trivial}. La pregunta interesante no es si el sistema tiene solución (siempre la tiene), sino si tiene únicamente esa solución trivial o si existen además otras soluciones distintas de cero.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El sistema $\begin{cases}x+y=0\\2x-y=0\end{cases}$ es homogéneo, y $x=0,y=0$ siempre lo satisface.
+\item Un problema de mezclas donde la cantidad neta de cada ingrediente debe ser exactamente cero (ni sobra ni falta) se modela con un sistema homogéneo.
+\item Un circuito eléctrico en reposo, sin ninguna fuente de voltaje externa, se describe con un sistema homogéneo, donde la solución trivial representa que no circula corriente.
+\item Si un sistema de tres ecuaciones sobre el equilibrio de fuerzas en una estructura da como resultado que todas las fuerzas deben ser exactamente cero, se reconoce la solución trivial de un sistema homogéneo.
+\item Reconocer que $\begin{cases}3x-2y=0\\x+4y=0\end{cases}$ es homogéneo simplemente por tener ceros en el lado derecho de ambas ecuaciones.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Para un sistema homogéneo $A\vec{x}=\vec{0}$ con $n$ incógnitas, se cumple siempre $\text{rg}(A)=\text{rg}([A|\vec{0}])$ (agregar una columna de ceros nunca aumenta el rango), por lo que el sistema \textbf{siempre es compatible}. La clasificación se reduce a comparar $\text{rg}(A)$ con $n$: si $\text{rg}(A)=n$, la \textbf{única solución es la trivial}; si $\text{rg}(A)<n$, existen \textbf{infinitas soluciones no triviales}, parametrizables con $n-\text{rg}(A)$ variables libres, igual que en el caso general de sistemas compatibles indeterminados.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Verificar que un sistema homogéneo tiene solo la solución trivial: para $\begin{cases}x+y=0\\2x-y=0\end{cases}$, escalonar la matriz de coeficientes muestra $\text{rg}(A)=2=n$, por lo que $x=0,y=0$ es la única solución.
+\item Encontrar soluciones no triviales de un sistema homogéneo: para $\begin{cases}x+2y=0\\2x+4y=0\end{cases}$, verificar que $\text{rg}(A)=1<2$, por lo que existen infinitas soluciones, parametrizadas como $x=-2t$, $y=t$ para cualquier $t\in\mathbb{R}$.
+\item Determinar si un sistema homogéneo $3\times3$ tiene solo la solución trivial: escalonar la matriz de coeficientes y contar las filas no nulas resultantes, comparando con las tres incógnitas.
+\item Interpretar geométricamente un sistema homogéneo $2\times2$ con infinitas soluciones: reconocer que ambas ecuaciones representan la misma recta que pasa por el origen, por lo que cualquier punto de esa recta (incluyendo el origen) es solución.
+\item Relacionar el determinante con la existencia de soluciones no triviales en un sistema cuadrado: para un sistema $3\times3$ homogéneo, si $\det(A)\neq0$, la única solución es la trivial; si $\det(A)=0$, existen infinitas soluciones no triviales.
+\item Aplicar un sistema homogéneo a un problema de equilibrio de fuerzas en un puente simple, determinando si la única configuración de fuerzas internas compatible es la nula (estructura estáticamente determinada) o si existen configuraciones adicionales (indeterminación estática).
+\item Parametrizar la solución de un sistema homogéneo $3\times3$ con una variable libre: a partir de una matriz escalonada con $\text{rg}(A)=2$, expresar dos de las incógnitas en función de la tercera (el parámetro libre).
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+El conjunto de todas las soluciones de un sistema homogéneo $A\vec{x}=\vec{0}$ forma un \textbf{espacio vectorial}, llamado \textbf{espacio nulo} (o kernel) de $A$: si $\vec{x_1}$ y $\vec{x_2}$ son soluciones, entonces $\vec{x_1}+\vec{x_2}$ también lo es, y $k\vec{x_1}$ también lo es para cualquier escalar $k$ (propiedades que no se cumplen para sistemas no homogéneos). La dimensión de este espacio nulo es exactamente $n-\text{rg}(A)$. Además, existe una relación fundamental entre un sistema no homogéneo $A\vec{x}=\vec{b}$ y su \textbf{sistema homogéneo asociado} $A\vec{x}=\vec{0}$: si $\vec{x_p}$ es una solución particular del sistema no homogéneo, entonces la \textbf{solución general} del sistema no homogéneo es $\vec{x_p}+\vec{x_h}$, donde $\vec{x_h}$ recorre todas las soluciones del sistema homogéneo asociado.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Verificar que la suma de dos soluciones de un sistema homogéneo es también solución: para $\begin{cases}x+2y=0\\2x+4y=0\end{cases}$ con soluciones $\vec{x_1}=(-2,1)$ y $\vec{x_2}=(-4,2)$, comprobar que $\vec{x_1}+\vec{x_2}=(-6,3)$ también satisface el sistema.
+\item Verificar que un múltiplo escalar de una solución también es solución: para el mismo sistema, comprobar que $3\vec{x_1}=(-6,3)$ satisface ambas ecuaciones.
+\item Determinar la dimensión del espacio nulo de una matriz $3\times3$: si $\text{rg}(A)=1$, la dimensión del espacio nulo es $3-1=2$, por lo que las soluciones no triviales se describen con dos parámetros libres.
+\item Construir la solución general de un sistema no homogéneo a partir de una solución particular y el sistema homogéneo asociado: para $A\vec{x}=\vec{b}$ con solución particular $\vec{x_p}=(1,2)$ y sistema homogéneo asociado con soluciones $\vec{x_h}=t(-2,1)$, la solución general es $\vec{x}=(1,2)+t(-2,1)$.
+\item Aplicar la estructura del espacio nulo al análisis de circuitos eléctricos: mostrar que las corrientes de malla en un circuito sin fuentes de voltaje (sistema homogéneo) forman un espacio vectorial, y que la superposición de dos configuraciones válidas de corriente también es una configuración válida.
+\item Relacionar el sistema homogéneo asociado con la búsqueda de vectores propios de una matriz: explicar que encontrar los vectores $\vec{v}$ tales que $(A-\lambda I)\vec{v}=\vec{0}$ (para un valor propio $\lambda$) es precisamente resolver un sistema homogéneo, cuya existencia de soluciones no triviales depende de que $\det(A-\lambda I)=0$.
+\item Analizar un sistema homogéneo con parámetro para determinar cuándo tiene soluciones no triviales: para $\begin{cases}x+ky=0\\2x+4y=0\end{cases}$, determinar el valor de $k$ para el cual $\text{rg}(A)<2$ (haciendo que el sistema tenga infinitas soluciones en vez de solo la trivial).
+\end{enumerate}
+
+\end{document}

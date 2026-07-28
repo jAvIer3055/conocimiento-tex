@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Teoría de conjuntos: axiomas, funciones proposicionales y cuantificadores}
+
+\subsection*{Nivel Básico}
+
+Un conjunto es una colección de objetos llamados elementos (por ejemplo, el conjunto de las regiones de Chile). Decimos que un elemento "pertenece" a un conjunto si está en esa colección. Dos conjuntos son iguales si tienen exactamente los mismos elementos, sin importar el orden. Existe un conjunto especial, el conjunto vacío, que no tiene ningún elemento. A partir de dos conjuntos se pueden formar otros nuevos: la unión (todos los elementos de ambos), la intersección (solo los elementos comunes) y el complemento (los elementos que no están en el conjunto, dentro de un universo dado). Los cuantificadores "para todo" y "existe" permiten decir si una propiedad se cumple para todos los elementos o solo para algunos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El conjunto de aplicaciones instaladas en tu celular: cada app es un elemento que "pertenece" a ese conjunto.
+\item Igualdad de conjuntos: el conjunto de vocales $\{a,e,i,o,u\}$ es igual a $\{u,o,i,e,a\}$, porque el orden no importa.
+\item Conjunto vacío: el conjunto de estudiantes de tu curso que miden más de 3 metros no tiene elementos.
+\item Unión: si $A$ son tus amigos que juegan fútbol y $B$ tus amigos que juegan básquetbol, $A \cup B$ son todos los que juegan al menos uno de los dos deportes.
+\item Intersección: de ese mismo ejemplo, $A \cap B$ son los amigos que juegan ambos deportes.
+\item Complemento: si $A$ son las canciones de tu playlist que duran menos de 3 minutos, el complemento son las canciones de la playlist que duran 3 minutos o más.
+\item Cuantificador "para todo": "todos los alumnos de mi curso rindieron la PAES" (se cumple para cada elemento del conjunto curso).
+\item Cuantificador "existe": "existe al menos un compañero que vive en Puente Alto" (se cumple para al menos un elemento).
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Una \textbf{función proposicional} $p(x)$ es una expresión que depende de una variable $x$ y que se convierte en una proposición (verdadera o falsa) al reemplazar $x$ por un elemento específico de un conjunto universo $U$ (por ejemplo, $p(x): x > 5$). El \textbf{axioma de extensión} establece que dos conjuntos $A$ y $B$ son iguales si y solo si tienen los mismos elementos: $A = B \iff \forall x\,(x \in A \leftrightarrow x \in B)$. El \textbf{axioma de existencia} garantiza que existe al menos un conjunto, en particular el conjunto vacío $\varnothing$. El \textbf{axioma de comprensión} (o especificación) permite construir un conjunto a partir de una función proposicional dentro de un universo: $A = \{x \in U : p(x)\}$. Con esto, las operaciones de conjuntos se definen mediante funciones proposicionales: $A \cup B = \{x : p(x) \lor q(x)\}$, $A \cap B = \{x : p(x) \land q(x)\}$, $A^c = \{x \in U : \neg p(x)\}$. Los cuantificadores se escriben $\forall x\, p(x)$ ("para todo $x$, se cumple $p(x)$") y $\exists x\, p(x)$ ("existe un $x$ tal que se cumple $p(x)$").
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Construir un conjunto por comprensión: si $U$ son las comunas de la Región Metropolitana y $p(x): x$ tiene más de 500.000 habitantes, entonces $A = \{x \in U : p(x)\}$ agrupa a las comunas más pobladas.
+\item Aplicar el axioma de extensión: demostrar que $\{x \in \mathbb{N} : x^2 = 4\}$ y $\{2\}$ son el mismo conjunto, pues ambos contienen exactamente al elemento $2$.
+\item Definir unión mediante funciones proposicionales: si $p(x): x$ es alumno de la asignatura de Física y $q(x): x$ es alumno de la asignatura de Química, $A \cup B = \{x : p(x) \lor q(x)\}$ son los alumnos inscritos en al menos una de las dos.
+\item Definir intersección: con las mismas funciones, $A \cap B = \{x : p(x) \land q(x)\}$ son los alumnos inscritos en ambas asignaturas.
+\item Definir complemento respecto a un universo: si $U$ son todos los estudiantes del colegio y $p(x): x$ rindió la prueba de admisión, $A^c = \{x \in U : \neg p(x)\}$ son quienes no la rindieron.
+\item Expresar con cuantificador universal: "todo número par es divisible por 2" se escribe $\forall x \in \mathbb{Z}\,(x \text{ es par} \rightarrow 2 \mid x)$.
+\item Expresar con cuantificador existencial: "existe un estudiante del liceo que representó a Chile en una olimpiada de matemática" se escribe $\exists x \in U\, (p(x))$, con $p(x): x$ representó a Chile.
+\item Mostrar que el conjunto vacío es único usando el axioma de extensión: si $\varnothing_1$ y $\varnothing_2$ son ambos vacíos, entonces $\forall x\,(x \in \varnothing_1 \leftrightarrow x \in \varnothing_2)$ se cumple trivialmente (ambos lados siempre falsos), luego $\varnothing_1 = \varnothing_2$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+El axioma de comprensión no puede aplicarse sin restricción a "todo predicado define un conjunto", pues eso genera la \textbf{paradoja de Russell}: si se permitiera formar $R = \{x : x \notin x\}$ sin restringir $x$ a un universo previamente dado, se llega a la contradicción $R \in R \leftrightarrow R \notin R$. Por eso, en teoría axiomática de conjuntos (como Zermelo-Fraenkel), el axioma se formula como \textbf{esquema de separación}: dado un conjunto $U$ ya existente y una función proposicional $p(x)$, se puede formar $\{x \in U : p(x)\}$, pero no $\{x : p(x)\}$ sobre todos los objetos posibles. La negación de proposiciones cuantificadas sigue las leyes de De Morgan generalizadas: $\neg \forall x\, p(x) \equiv \exists x\, \neg p(x)$ y $\neg \exists x\, p(x) \equiv \forall x\, \neg p(x)$. El álgebra de conjuntos (unión, intersección, complemento, diferencia) forma un álgebra de Boole, con leyes estructuralmente idénticas a las de la lógica proposicional, y se pueden usar cuantificadores anidados y el cuantificador de unicidad $\exists!$ para expresar propiedades más finas.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Explicar la paradoja de Russell con un ejemplo cotidiano análogo: un bibliotecario que cataloga "el conjunto de todos los catálogos que no se listan a sí mismos" cae en la misma contradicción si se pregunta si ese catálogo debe listarse a sí mismo.
+\item Aplicar el esquema de separación correctamente: en vez de definir "el conjunto de todos los conjuntos que cumplen $p(x)$", se define $\{x \in U : p(x)\}$ para un universo fijo $U$, como el conjunto de alumnos matriculados (universo) que aprobaron con distinción (propiedad).
+\item Negar una proposición universal: la afirmación "todos los buses del Transantiago cumplen el horario" se niega como "existe al menos un bus que no cumple el horario", formalmente $\neg \forall x\, p(x) \equiv \exists x\, \neg p(x)$.
+\item Negar una proposición existencial: "existe una vacante disponible en la sección" se niega como "no existe ninguna vacante disponible", es decir, "para toda vacante, no está disponible": $\neg \exists x\, p(x) \equiv \forall x\, \neg p(x)$.
+\item Trabajar con cuantificadores anidados: "para todo estudiante, existe un ramo que aprobó" se escribe $\forall x \exists y\, p(x,y)$, y es lógicamente distinto de "existe un ramo que todos los estudiantes aprobaron", $\exists y \forall x\, p(x,y)$; el orden de los cuantificadores cambia el significado.
+\item Usar el cuantificador de unicidad: "existe un único director del colegio" se expresa $\exists! x\, p(x)$, equivalente a $\exists x\,(p(x) \land \forall y\,(p(y) \rightarrow y = x))$.
+\item Demostrar una ley de De Morgan para conjuntos usando funciones proposicionales: $(A \cup B)^c = A^c \cap B^c$ se prueba porque $x \in (A\cup B)^c \leftrightarrow \neg(p(x)\lor q(x)) \leftrightarrow \neg p(x) \land \neg q(x) \leftrightarrow x \in A^c \cap B^c$.
+\end{enumerate}
+
+\end{document}

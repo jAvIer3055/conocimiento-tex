@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Teorema del seno y del coseno: resolución de triángulos}
+
+\subsection*{Nivel Básico}
+
+Las razones trigonométricas básicas (seno, coseno, tangente) solo se aplican directamente a triángulos rectángulos. Sin embargo, muchas situaciones reales involucran triángulos que no tienen un ángulo recto, llamados \textbf{triángulos oblicuángulos}. Para resolver esos triángulos (encontrar todos sus lados y ángulos) se usan dos herramientas especiales: el teorema del seno y el teorema del coseno, que generalizan las relaciones trigonométricas a cualquier triángulo.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5,0);
+\coordinate (C) at (1.5,3);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node at (2.5,-0.35) {$c$};
+\node at (3.5,1.7) {$a$};
+\node at (0.4,1.7) {$b$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El terreno triangular de un sitio irregular, sin ningún ángulo de $90°$, es un ejemplo de triángulo oblicuángulo.
+\item La forma de una porción de una pizza cortada de manera desigual puede formar un triángulo sin ángulo recto.
+\item La triangulación usada por un GPS para ubicar un punto entre tres antenas forma triángulos que no necesariamente tienen ángulos rectos.
+\item El techo de una casa con dos aguas de distinta inclinación forma un triángulo oblicuángulo al mirarlo de frente.
+\item Un velero que navega en zigzag entre tres puntos forma un triángulo cuyos ángulos dependen del rumbo tomado en cada tramo.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Para un triángulo con lados $a$, $b$, $c$ y ángulos opuestos $A$, $B$, $C$ respectivamente, el \textbf{teorema del seno} establece que
+\[
+\dfrac{a}{\text{sen}(A)} = \dfrac{b}{\text{sen}(B)} = \dfrac{c}{\text{sen}(C)},
+\]
+y se usa principalmente cuando se conocen dos ángulos y un lado, o dos lados y un ángulo opuesto a uno de ellos. El \textbf{teorema del coseno} generaliza el teorema de Pitágoras:
+\[
+a^2 = b^2+c^2-2bc\cos(A),
+\]
+y se usa principalmente cuando se conocen los tres lados, o dos lados y el ángulo comprendido entre ellos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Aplicar el teorema del seno para encontrar un lado: en un triángulo con $A=40°$, $B=60°$ y lado $a=8$ m, calcular $c$ usando que $C=180°-40°-60°=80°$: $\dfrac{c}{\text{sen}(80°)}=\dfrac{8}{\text{sen}(40°)}$, obteniendo $c\approx12{,}25$ m.
+\item Aplicar el teorema del coseno para encontrar un lado: un terreno triangular tiene lados de $30$ m y $40$ m con un ángulo de $70°$ entre ellos; el tercer lado es $c=\sqrt{30^2+40^2-2(30)(40)\cos(70°)}\approx41{,}0$ m.
+\item Aplicar el teorema del coseno para encontrar un ángulo (conociendo los tres lados): un triángulo tiene lados $a=7$, $b=9$, $c=5$; despejando, $\cos(A)=\dfrac{b^2+c^2-a^2}{2bc}=\dfrac{81+25-49}{90}\approx0{,}63$, dando $A\approx50{,}9°$.
+\item Resolver un problema de triangulación de una torre: para calcular la altura de una torre de comunicaciones sin poder medir directamente su base, se mide un ángulo desde dos puntos distintos y la distancia entre ellos, formando un triángulo resoluble con el teorema del seno.
+\item Determinar la distancia entre dos embarcaciones usando el teorema del coseno: si desde un faro se observan dos barcos a $5$ km y $8$ km de distancia, separados por un ángulo de $45°$ entre las dos líneas de visión, la distancia entre los barcos es $\sqrt{5^2+8^2-2(5)(8)\cos(45°)}\approx5{,}68$ km.
+\item Elegir el teorema adecuado según los datos disponibles: si se conocen dos ángulos y un lado, conviene usar el teorema del seno; si se conocen los tres lados o dos lados y el ángulo entre ellos, conviene usar el teorema del coseno.
+\item Resolver completamente un triángulo dado dos lados y el ángulo entre ellos: con $b=6$, $c=9$ y $A=50°$, primero se calcula $a$ con el teorema del coseno, y luego los ángulos restantes con el teorema del seno.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+El teorema del seno permite identificar el llamado \textbf{caso ambiguo}: cuando se conocen dos lados y un ángulo opuesto a uno de ellos, puede existir una, dos o ninguna solución para el triángulo, dependiendo de la relación entre los datos. El teorema del coseno, al ser una generalización del teorema de Pitágoras, permite además clasificar un triángulo como acutángulo, rectángulo u obtusángulo según el signo del término $2bc\cos(A)$ comparado con $b^2+c^2$. Estos dos teoremas, junto con el área de un triángulo mediante $\text{Área}=\dfrac{1}{2}ab\,\text{sen}(C)$, forman la base para resolver cualquier triángulo, sin importar si es rectángulo o no.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Analizar el caso ambiguo en un problema de navegación: dado un lado $a=10$, un lado $b=14$ y un ángulo $A=30°$ (opuesto a $a$), verificar si existen una, dos o ninguna solución para el ángulo $B$, calculando $\text{sen}(B)=\dfrac{b\,\text{sen}(A)}{a}$ y analizando si el resultado permite uno o dos ángulos posibles menores a $180°$.
+\item Clasificar un triángulo como obtusángulo usando el teorema del coseno: para lados $a=10$, $b=6$, $c=7$, verificar que $\cos(A)=\dfrac{b^2+c^2-a^2}{2bc}$ resulta negativo, lo que indica que el ángulo $A$ es obtuso.
+\item Calcular el área de un terreno triangular irregular usando la fórmula trigonométrica del área: para un terreno con lados $a=50$ m, $b=65$ m y ángulo $C=80°$ entre ellos, el área es $\dfrac{1}{2}(50)(65)\text{sen}(80°)\approx1.599{,}6\ \text{m}^2$.
+\item Resolver un problema de agrimensura con múltiples triángulos: dividir un terreno de forma irregular con más de tres lados en varios triángulos, aplicando el teorema del coseno y del seno en cada uno para calcular el área total.
+\item Determinar si un triángulo formado por tres antenas de telecomunicaciones es acutángulo, rectángulo u obtusángulo, comparando $a^2$ con $b^2+c^2$ directamente (relación derivada del teorema del coseno cuando $\cos(A)=0$, $\cos(A)>0$ o $\cos(A)<0$).
+\item Resolver un problema de resolución de triángulos con datos incompletos: dado solo un lado y dos ángulos de un triángulo de topografía, determinar si el triángulo queda completamente determinado (criterio ALA) y resolverlo con el teorema del seno.
+\item Aplicar el teorema del coseno en un contexto de ingeniería mecánica: calcular la fuerza resultante de dos fuerzas no perpendiculares aplicadas sobre un punto, tratando el problema como un triángulo de fuerzas donde se conocen las magnitudes de dos fuerzas y el ángulo entre ellas.
+\end{enumerate}
+
+\end{document}

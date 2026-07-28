@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Funciones trigonométricas y sus identidades}
+
+\subsection*{Nivel Básico}
+
+Las funciones trigonométricas (seno, coseno, tangente, entre otras) no solo se aplican a ángulos de un triángulo, sino que se pueden definir para cualquier ángulo, incluso mayores a $90°$ o negativos, usando una circunferencia de radio $1$ (circunferencia unitaria) centrada en el origen. Al girar un punto sobre esa circunferencia, su posición horizontal corresponde al coseno del ángulo girado, y su posición vertical al seno. Esto permite que las funciones trigonométricas describan fenómenos que se repiten, como el movimiento de un péndulo o las olas del mar.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[->] (-1.4,0) -- (1.4,0) node[right] {$x$};
+\draw[->] (0,-1.4) -- (0,1.4) node[above] {$y$};
+\draw[thick] (0,0) circle (1);
+\draw[thick,->] (0,0) -- (0.6,0.8);
+\draw[dashed] (0.6,0.8) -- (0.6,0);
+\draw[dashed] (0.6,0.8) -- (0,0.8);
+\node at (0.3,-0.15) {$\cos\theta$};
+\node at (-0.35,0.55) {$\text{sen}\,\theta$};
+\node at (0.35,0.55) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El movimiento de vaivén de un columpio se puede describir con una función tipo seno, ya que se repite de forma periódica.
+\item El nivel del mar en una caleta pesquera, que sube y baja con las mareas, sigue un patrón parecido a una función coseno a lo largo del día.
+\item El brillo percibido de un faro giratorio que apunta hacia un observador de forma periódica se relaciona con una función trigonométrica del ángulo de rotación.
+\item La altura de una persona en una vuelta de la rueda de la fortuna en una fonda dieciochera varía siguiendo un patrón similar a una función seno a medida que gira.
+\item El sonido de una nota musical se puede representar como una onda que sigue el patrón de una función seno, repitiéndose en el tiempo.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Formalmente, para un ángulo $\theta$ medido desde el eje $x$ positivo en la circunferencia unitaria, se define $\cos(\theta)$ como la coordenada $x$ del punto y $\text{sen}(\theta)$ como la coordenada $y$, con $\tan(\theta)=\dfrac{\text{sen}(\theta)}{\cos(\theta)}$. Estas funciones son \textbf{periódicas}: $\text{sen}(\theta+360°)=\text{sen}(\theta)$ y $\cos(\theta+360°)=\cos(\theta)$. La \textbf{identidad pitagórica} fundamental es $\text{sen}^2(\theta)+\cos^2(\theta)=1$, que se deduce directamente del teorema de Pitágoras aplicado al radio $1$ de la circunferencia. A partir de ella se derivan otras identidades: $1+\tan^2(\theta)=\sec^2(\theta)$ y $1+\cot^2(\theta)=\csc^2(\theta)$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Verificar la identidad pitagórica con un valor conocido: para $\theta=30°$, $\text{sen}(30°)=0{,}5$ y $\cos(30°)\approx0{,}866$, comprobando $0{,}5^2+0{,}866^2\approx0{,}25+0{,}75=1$.
+\item Determinar el signo de las funciones según el cuadrante: para un ángulo de $150°$ (segundo cuadrante), $\text{sen}(150°)$ es positivo pero $\cos(150°)$ es negativo, relevante al modelar la posición de un objeto en un simulador de órbita.
+\item Usar la periodicidad para simplificar un ángulo grande: calcular $\text{sen}(390°)$ usando que $390°=360°+30°$, por lo que $\text{sen}(390°)=\text{sen}(30°)=0{,}5$.
+\item Aplicar la identidad pitagórica para encontrar un valor faltante: si $\text{sen}(\theta)=0{,}6$ y $\theta$ está en el primer cuadrante, calcular $\cos(\theta)=\sqrt{1-0{,}6^2}=0{,}8$.
+\item Modelar la altura de una cabina en una noria (rueda de la fortuna) de radio $15$ m en función del ángulo girado: $h(\theta)=15+15\,\text{sen}(\theta)$, usando la relación entre el seno y la coordenada vertical.
+\item Comparar el comportamiento de seno y coseno en $\theta=0°$: $\text{sen}(0°)=0$ mientras que $\cos(0°)=1$, mostrando que ambas funciones parten en valores distintos aunque están desfasadas por $90°$.
+\item Aplicar la identidad $1+\tan^2(\theta)=\sec^2(\theta)$ para simplificar una expresión: si $\tan(\theta)=\dfrac{3}{4}$, calcular $\sec^2(\theta)=1+\dfrac{9}{16}=\dfrac{25}{16}$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las funciones trigonométricas se relacionan entre sí mediante identidades adicionales: las \textbf{identidades de suma y diferencia de ángulos}, $\text{sen}(a\pm b)=\text{sen}(a)\cos(b)\pm\cos(a)\text{sen}(b)$ y $\cos(a\pm b)=\cos(a)\cos(b)\mp\text{sen}(a)\text{sen}(b)$; las \textbf{identidades de ángulo doble}, $\text{sen}(2\theta)=2\,\text{sen}(\theta)\cos(\theta)$ y $\cos(2\theta)=\cos^2(\theta)-\text{sen}^2(\theta)$; y las \textbf{identidades de cofunción}, como $\text{sen}(90°-\theta)=\cos(\theta)$. Estas identidades permiten simplificar expresiones trigonométricas complejas, demostrar otras identidades, y resolver ecuaciones trigonométricas que no involucran directamente ángulos notables.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular $\text{sen}(75°)$ usando la identidad de suma, escribiendo $75°=45°+30°$: $\text{sen}(75°)=\text{sen}(45°)\cos(30°)+\cos(45°)\text{sen}(30°)$, obteniendo un valor exacto en términos de raíces.
+\item Aplicar la identidad de ángulo doble en un problema de óptica: si el ángulo de un espejo respecto a un rayo incidente es $\theta$, el ángulo del rayo reflejado respecto al original es $2\theta$, y se puede expresar $\text{sen}(2\theta)$ en términos de $\text{sen}(\theta)$ y $\cos(\theta)$ para calcular la trayectoria resultante.
+\item Demostrar la identidad de cofunción con un ejemplo numérico: verificar que $\text{sen}(90°-40°)=\text{sen}(50°)$ es igual a $\cos(40°)$, ambos aproximadamente $0{,}643$.
+\item Simplificar una expresión trigonométrica combinando identidades: simplificar $\dfrac{\text{sen}(2\theta)}{2\cos(\theta)}$ usando la identidad de ángulo doble, obteniendo directamente $\text{sen}(\theta)$.
+\item Modelar la intensidad de luz solar recibida por un panel según la hora del día usando una combinación de funciones seno y coseno desfasadas, mostrando cómo la identidad de suma de ángulos permite combinar ambas en una sola expresión equivalente.
+\item Demostrar una identidad trigonométrica completa: probar que $\dfrac{1-\cos(2\theta)}{\text{sen}(2\theta)}=\tan(\theta)$, usando las identidades de ángulo doble en numerador y denominador y simplificando.
+\item Aplicar identidades para resolver un problema de acústica: la superposición de dos ondas sonoras de la misma frecuencia pero distinta fase se modela sumando dos funciones seno desfasadas, y la identidad de suma de ángulos permite escribir el resultado como una sola onda seno con nueva amplitud y fase.
+\end{enumerate}
+
+\end{document}

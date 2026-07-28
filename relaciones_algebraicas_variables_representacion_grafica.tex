@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Relaciones algebraicas entre variables y su representación gráfica}
+
+\subsection*{Nivel Básico}
+
+Una relación algebraica describe cómo el valor de una variable depende o se conecta con el de otra. Por ejemplo, el costo total de una compra depende de la cantidad de productos comprados. Estas relaciones se pueden mostrar de varias formas: con una fórmula, con una tabla de valores, o con un gráfico en el plano cartesiano, donde cada punto representa un par de valores relacionados.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El costo de un viaje en aplicación de transporte depende de los kilómetros recorridos: a más kilómetros, mayor costo.
+\item La cantidad de batería que le queda al celular depende de las horas de uso: a más horas, menos batería.
+\item El tiempo que demora en llenarse un estanque depende de la cantidad de llaves de agua abiertas.
+\item El precio de una entrada al cine depende del día de la semana (relación no necesariamente numérica continua, sino por categorías).
+\item La velocidad de descarga de un archivo depende de la cantidad de dispositivos conectados a la misma red wifi.
+\item Graficar en el plano cartesiano el ahorro semanal de un estudiante que guarta \$2.000 cada semana, mostrando puntos como $(1,2.000)$, $(2,4.000)$, $(3,6.000)$.
+\item El tiempo de viaje en micro entre dos comunas depende de la hora del día (mayor en horario punta).
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Formalmente, una relación entre dos variables $x$ e $y$ es un conjunto de pares ordenados $(x,y)$. Cuando a cada valor de $x$ le corresponde un único valor de $y$, la relación es una \textbf{función}, y se escribe $y=f(x)$. Existen distintos tipos de relaciones según su comportamiento: \textbf{lineales} ($y=mx+n$, gráfico una recta), \textbf{cuadráticas} ($y=ax^2+bx+c$, gráfico una parábola), de \textbf{proporcionalidad inversa} ($y=\dfrac{k}{x}$, gráfico una hipérbola) y \textbf{exponenciales} ($y=a\cdot b^x$, gráfico con crecimiento o decaimiento acelerado). Cada tipo de relación tiene una forma característica al graficarse, lo que permite reconocer el tipo de fenómeno que describe a partir de su gráfico.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw[->] (-0.3,0) -- (6.3,0) node[right] {$x$};
+\draw[->] (0,-0.3) -- (0,5.3) node[above] {$y$};
+\draw[domain=0.2:5.8,smooth,variable=\x,thick] plot ({\x},{0.15*\x*\x});
+\node at (5.5,4.9) {$y=ax^2$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Relación lineal: el costo de un plan de celular con cargo fijo \$5.000 más \$300 por GB adicional se modela como $C(x)=300x+5.000$, cuyo gráfico es una recta con pendiente $300$.
+\item Relación cuadrática: la altura de un dron lanzado hacia arriba sigue $h(t)=-5t^2+20t$, cuyo gráfico es una parábola que sube y luego baja.
+\item Proporcionalidad inversa: el tiempo que tarda un grupo de voluntarios en pintar un mural depende inversamente de la cantidad de personas, $t(n)=\dfrac{k}{n}$, cuyo gráfico se acerca a los ejes sin tocarlos.
+\item Relación exponencial: el número de personas que ven una historia viral en redes sociales puede modelarse como $P(t)=P_0\cdot2^t$, cuyo gráfico crece cada vez más rápido.
+\item Distinguir función de relación no funcional: la ecuación $x^2+y^2=25$ (una circunferencia) no es función, porque para un mismo valor de $x$ existen dos valores de $y$.
+\item Comparar representaciones de una misma relación: mostrar la misma relación de ahorro semanal como fórmula ($S(n)=2.000n$), como tabla de valores, y como gráfico de puntos alineados.
+\item Interpretar la pendiente en un contexto real: en $C(x)=300x+5.000$, la pendiente $300$ indica cuánto aumenta el costo por cada GB adicional contratado.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Al analizar una relación algebraica y su gráfico, se estudian propiedades como el \textbf{dominio} (valores posibles de $x$) y el \textbf{recorrido} (valores posibles de $y$), que a menudo están restringidos por el contexto del problema, no solo por la expresión algebraica. También se analizan comportamientos como \textbf{asíntotas} (valores que la relación se aproxima sin alcanzar), \textbf{simetrías} del gráfico, e \textbf{intersecciones} con los ejes. Comparar representaciones (algebraica, tabular, gráfica) permite decidir cuál es más útil según el objetivo: la forma algebraica facilita cálculos exactos, la tabla facilita evaluar casos puntuales, y el gráfico facilita interpretar tendencias y comportamiento global de forma visual.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar dominio restringido por contexto: en $t(n)=\dfrac{120}{n}$ (horas para completar un proyecto según el número de trabajadores), aunque algebraicamente $n\neq0$, el contexto exige además que $n$ sea un entero positivo.
+\item Identificar una asíntota en un contexto real: en el modelo de saturación de una red social, $U(t)=\dfrac{500.000}{1+e^{-0{,}5t}}$, el número de usuarios se acerca a $500.000$ sin superarlo nunca, una asíntota horizontal.
+\item Analizar simetría de un gráfico: la relación $y=x^2$ es simétrica respecto al eje $y$, lo que se puede verificar algebraicamente comprobando que $f(-x)=f(x)$.
+\item Comparar tres representaciones de la depreciación de un notebook: como fórmula $V(t)=800.000(0{,}85)^t$, como tabla mostrando el valor cada año, y como gráfico que muestra la curva de caída de valor, discutiendo cuál representación es más útil para negociar una venta.
+\item Determinar intersecciones con los ejes en un contexto de ingresos: para $I(p)=-10p^2+400p$ (ingreso según precio), calcular en qué valores de $p$ el ingreso es cero ($p=0$ y $p=40$), interpretando qué significan esos puntos en el contexto.
+\item Analizar el recorrido de una relación con restricción física: en el modelo de temperatura de un termo, $T(t)=20+60e^{-0{,}1t}$, el recorrido está acotado entre $20°C$ (temperatura ambiente) y la temperatura inicial, nunca bajo los $20°C$.
+\item Comparar el comportamiento de dos modelos de crecimiento (lineal versus exponencial) para la propagación de una noticia en redes, mostrando gráficamente cómo el modelo exponencial supera rápidamente al lineal, aunque ambos partan de valores similares.
+\end{enumerate}
+
+\end{document}

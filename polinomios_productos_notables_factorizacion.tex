@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Polinomios: propiedades, productos notables y factorización}
+
+\subsection*{Nivel Básico}
+
+Un polinomio es una expresión algebraica formada por la suma de términos, cada uno con un número (coeficiente) multiplicado por una letra (variable) elevada a un exponente natural, como $3x^2 + 5x - 7$. Los productos notables son multiplicaciones de expresiones algebraicas que siguen un patrón fijo y se pueden calcular directamente sin desarrollar todo el producto, como el cuadrado de un binomio. Factorizar es el proceso inverso: escribir un polinomio como el producto de expresiones más simples.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Identificar un polinomio: el costo total de un plan de streaming con $x$ meses contratados y un cargo único de instalación se modela como $C(x) = 6.000x + 15.000$.
+\item Reconocer los términos de un polinomio: en $4x^3 - 2x + 9$, los coeficientes son $4$, $-2$ y $9$, y el grado del polinomio es $3$.
+\item Producto notable simple: calcular $(x+5)^2$ directamente como $x^2+10x+25$, sin desarrollar término a término.
+\item Producto notable "suma por diferencia": calcular $(x+3)(x-3) = x^2-9$, usado para simplificar cálculos mentales como $27\times33 = (30-3)(30+3)=900-9=891$.
+\item Factorización por factor común: el área total de dos patios rectangulares de lados $3x$ y $3y$ se puede escribir como $3x+3y = 3(x+y)$.
+\item Factorización simple: expresar $x^2-16$ (diferencia de cuadrados) como $(x-4)(x+4)$.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Un polinomio en una variable se escribe como $P(x) = a_nx^n + a_{n-1}x^{n-1} + \cdots + a_1x + a_0$, con $a_n \neq 0$ y grado $n$. Los productos notables más usados son: cuadrado de binomio $(a\pm b)^2 = a^2 \pm 2ab + b^2$; suma por diferencia $(a+b)(a-b) = a^2-b^2$; cubo de binomio $(a\pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$; y binomios con término común $(x+a)(x+b) = x^2+(a+b)x+ab$. Las técnicas de factorización principales son: factor común, agrupación de términos, trinomio cuadrado perfecto, diferencia de cuadrados y trinomio de la forma $x^2+bx+c$ (buscando dos números que sumen $b$ y multipliquen $c$).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Aplicar cuadrado de binomio a un contexto de crecimiento: si el lado de una sala cuadrada aumenta en $2$ metros, la nueva área es $(x+2)^2 = x^2+4x+4$.
+\item Aplicar cubo de binomio: calcular $(x-1)^3 = x^3-3x^2+3x-1$, usado al modelar el volumen de un cubo cuya arista disminuye en $1$ unidad.
+\item Factorizar por agrupación: factorizar $x^3+2x^2+3x+6$ agrupando $(x^3+2x^2)+(3x+6) = x^2(x+2)+3(x+2) = (x+2)(x^2+3)$.
+\item Factorizar un trinomio cuadrado perfecto: reconocer que $9x^2-12x+4$ corresponde a $(3x-2)^2$, verificando que el término central sea el doble producto.
+\item Factorizar un trinomio de la forma $x^2+bx+c$: factorizar $x^2+7x+12$ buscando dos números que sumen $7$ y multipliquen $12$ ($3$ y $4$): $(x+3)(x+4)$.
+\item Aplicar diferencia de cuadrados a un contexto financiero: simplificar la diferencia entre dos inversiones cuadráticas, $(1{,}05)^2 - (0{,}95)^2 = (1{,}05-0{,}95)(1{,}05+0{,}95) = 0{,}1\times2 = 0{,}2$.
+\item Determinar el grado de un producto de polinomios: si $P(x)$ tiene grado $2$ y $Q(x)$ tiene grado $3$, el producto $P(x)\cdot Q(x)$ tiene grado $5$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Además de las técnicas básicas, existen factorizaciones para suma y diferencia de cubos: $a^3+b^3=(a+b)(a^2-ab+b^2)$ y $a^3-b^3=(a-b)(a^2+ab+b^2)$. Para trinomios generales $ax^2+bx+c$ con $a\neq1$, se puede usar el método de descomposición (aspa simple) o relacionar la factorización con las raíces del polinomio mediante el teorema del factor: si $r$ es raíz de $P(x)$ (es decir, $P(r)=0$), entonces $(x-r)$ es un factor de $P(x)$. La división sintética (regla de Ruffini) permite dividir un polinomio por $(x-r)$ de forma eficiente para verificar raíces y factorizar polinomios de grado mayor.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Factorizar una suma de cubos: factorizar $x^3+8$ como $(x+2)(x^2-2x+4)$, aplicando la fórmula $a^3+b^3$ con $a=x$, $b=2$.
+\item Factorizar un trinomio con coeficiente principal distinto de 1: factorizar $2x^2+7x+3$ mediante descomposición, buscando factores de $2\times3=6$ que sumen $7$ ($6$ y $1$): $2x^2+6x+x+3 = 2x(x+3)+1(x+3) = (2x+1)(x+3)$.
+\item Aplicar el teorema del factor: verificar que $x=2$ es raíz de $P(x)=x^3-3x^2-4x+12$ evaluando $P(2)=8-12-8+12=0$, y concluir que $(x-2)$ es un factor.
+\item Usar división sintética (Ruffini) para factorizar completamente $P(x)=x^3-3x^2-4x+12$ dividiendo por $(x-2)$, obteniendo $x^2-x-6$, que se factoriza como $(x-3)(x+2)$, dando $P(x)=(x-2)(x-3)(x+2)$.
+\item Factorizar un polinomio de grado 4 reconociendo una diferencia de cuadrados iterada: $x^4-16 = (x^2-4)(x^2+4) = (x-2)(x+2)(x^2+4)$, donde el último factor no se puede factorizar más en $\mathbb{R}$.
+\item Modelar y factorizar el volumen de una caja construida a partir de una lámina cuadrada de lado $L$, recortando cuadrados de lado $x$ en las esquinas: $V(x) = x(L-2x)^2$, un polinomio de grado 3 en $x$ ya factorizado.
+\item Determinar todas las raíces racionales posibles de un polinomio usando el teorema de la raíz racional: para $P(x)=2x^3-3x^2-8x+12$, las raíces racionales candidatas son $\pm\{1,2,3,4,6,12,\frac{1}{2},\frac{3}{2}\}$ (divisores del término libre sobre divisores del coeficiente principal), y se prueba cada una para factorizar completamente.
+\end{enumerate}
+
+\end{document}

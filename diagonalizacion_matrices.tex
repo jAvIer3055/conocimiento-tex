@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Diagonalización de matrices}
+
+\subsection*{Nivel Básico}
+
+Una matriz diagonal es aquella que solo tiene números distintos de cero en su diagonal principal, y ceros en el resto. Trabajar con matrices diagonales es mucho más simple que con matrices generales, especialmente al multiplicarlas varias veces seguidas. \textbf{Diagonalizar} una matriz significa encontrar una forma equivalente, más simple, que se comporte como una matriz diagonal.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Una matriz diagonal simple: $D=\begin{pmatrix}3&0\\0&5\end{pmatrix}$, donde solo la diagonal principal tiene valores distintos de cero.
+\item Elevar una matriz diagonal a una potencia es mucho más fácil que elevar una matriz general: $D^2=\begin{pmatrix}9&0\\0&25\end{pmatrix}$, elevando simplemente cada elemento de la diagonal.
+\item Un modelo de crecimiento poblacional de dos especies que no interactúan entre sí se puede representar con una matriz diagonal, ya que cada población crece de forma independiente.
+\item Reconocer que una matriz identidad es un caso particular de matriz diagonal, donde todos los elementos de la diagonal son $1$.
+\item Intuir que diagonalizar una matriz de transición de un sistema (como un modelo de tráfico entre comunas) simplifica enormemente predecir su comportamiento a largo plazo.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Dado un vector $\vec{v}\neq\vec{0}$ y una matriz cuadrada $A$, si $A\vec{v}=\lambda\vec{v}$ para algún escalar $\lambda$, se dice que $\vec{v}$ es un \textbf{vector propio} (eigenvector) de $A$, y $\lambda$ es su \textbf{valor propio} (eigenvalue) asociado. Los valores propios se calculan resolviendo la ecuación $\det(A-\lambda I)=0$, llamada \textbf{ecuación característica}. Una vez conocido $\lambda$, el vector propio asociado se obtiene resolviendo el sistema homogéneo $(A-\lambda I)\vec{v}=\vec{0}$. Si $A$ es una matriz $n\times n$ que tiene $n$ vectores propios linealmente independientes, es \textbf{diagonalizable}: existe una matriz $P$ (formada por los vectores propios como columnas) tal que $A=PDP^{-1}$, donde $D$ es una matriz diagonal con los valores propios correspondientes.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular los valores propios de una matriz $2\times2$: para $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$, resolver $\det(A-\lambda I)=(4-\lambda)(3-\lambda)-2=0$, obteniendo $\lambda_1=5$ y $\lambda_2=2$.
+\item Calcular el vector propio asociado a un valor propio: para $\lambda_1=5$ del ejemplo anterior, resolver $(A-5I)\vec{v}=\vec{0}$, obteniendo el vector propio $\vec{v_1}=(1,1)$ (o cualquier múltiplo de él).
+\item Construir la matriz $P$ y la matriz diagonal $D$: usando los vectores propios $(1,1)$ y $(1,-2)$ como columnas de $P$, y los valores propios $5$ y $2$ en la diagonal de $D$.
+\item Verificar la diagonalización: comprobar que $A\cdot P=P\cdot D$ multiplicando ambos lados con las matrices calculadas.
+\item Determinar los valores propios de una matriz diagonal por inspección directa: para $D=\begin{pmatrix}7&0\\0&-2\end{pmatrix}$, los valores propios son directamente $7$ y $-2$, con vectores propios los vectores canónicos.
+\item Calcular los valores propios de una matriz triangular: para $A=\begin{pmatrix}3&5\\0&-1\end{pmatrix}$, reconocer que los valores propios son los elementos de la diagonal, $3$ y $-1$, sin necesidad de resolver la ecuación característica completa.
+\item Aplicar la diagonalización a un modelo simple de dos poblaciones interactuantes, verificando que la matriz de interacción tiene dos valores propios reales distintos y calculando los vectores propios correspondientes.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+No toda matriz cuadrada es diagonalizable: si un valor propio tiene \textbf{multiplicidad algebraica} (veces que aparece como raíz del polinomio característico) mayor que su \textbf{multiplicidad geométrica} (dimensión del espacio de vectores propios asociado), la matriz no es diagonalizable (se dice que es "defectuosa"). Una condición suficiente (aunque no necesaria) para la diagonalizabilidad es que la matriz tenga $n$ valores propios distintos. La diagonalización es especialmente útil para calcular potencias grandes de una matriz de forma eficiente: $A^k=PD^kP^{-1}$, donde $D^k$ se calcula elevando cada elemento de la diagonal por separado, evitando multiplicar $A$ por sí misma $k$ veces. Esto tiene aplicaciones directas en la resolución de sistemas de ecuaciones en diferencias (recursivos) y en el análisis de cadenas de Markov.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Detectar una matriz no diagonalizable: para $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$, el único valor propio es $\lambda=2$ (multiplicidad algebraica $2$), pero al resolver $(A-2I)\vec{v}=\vec{0}$ se obtiene solo una dirección de vectores propios (multiplicidad geométrica $1$), por lo que $A$ no es diagonalizable.
+\item Calcular una potencia grande de una matriz usando diagonalización: para $A=PDP^{-1}$ con $D=\begin{pmatrix}5&0\\0&2\end{pmatrix}$, calcular $A^{10}=PD^{10}P^{-1}$, evitando multiplicar $A$ diez veces.
+\item Aplicar la diagonalización para resolver una relación de recurrencia: expresar la sucesión de Fibonacci mediante una matriz de transición $2\times2$, diagonalizarla, y usar $A^n$ para obtener una fórmula cerrada del término general (fórmula de Binet).
+\item Modelar una cadena de Markov simple (por ejemplo, la probabilidad de que un cliente cambie entre dos planes de celular cada mes) con una matriz de transición, y usar la diagonalización para predecir la distribución de clientes a largo plazo.
+\item Verificar la condición suficiente de diagonalizabilidad con valores propios distintos: para una matriz $3\times3$ con tres valores propios distintos obtenidos del polinomio característico, concluir directamente que es diagonalizable sin verificar las multiplicidades geométricas.
+\item Comparar la multiplicidad algebraica y geométrica en un caso diagonalizable: para una matriz $3\times3$ con un valor propio repetido dos veces, verificar que el espacio de vectores propios asociado tiene efectivamente dimensión $2$ (coincidiendo con la multiplicidad algebraica), confirmando que sí es diagonalizable pese a tener un valor propio repetido.
+\item Aplicar la diagonalización a un sistema de ecuaciones diferenciales lineales simple (introducción a modelos dinámicos continuos), mostrando cómo desacoplar un sistema de dos variables que evolucionan en el tiempo usando el cambio de base dado por los vectores propios.
+\end{enumerate}
+
+\end{document}

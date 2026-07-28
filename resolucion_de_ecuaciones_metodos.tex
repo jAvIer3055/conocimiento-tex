@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Resolución de ecuaciones: selección del método adecuado}
+
+\subsection*{Nivel Básico}
+
+Una ecuación es una igualdad entre dos expresiones que contiene una incógnita, y resolverla significa encontrar el valor (o valores) que hacen que la igualdad sea verdadera. Para resolverla se despeja la incógnita realizando la misma operación en ambos lados de la ecuación, hasta dejarla sola en un lado. El método más simple consiste en "deshacer" las operaciones en orden inverso al que aparecen.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver $x + 12 = 30$: se resta $12$ a ambos lados, obteniendo $x=18$ (por ejemplo, cuántas entradas faltan por vender si ya se vendieron 12 de 30).
+\item Resolver $5x = 45$: se divide por $5$ a ambos lados, obteniendo $x=9$, como calcular cuántas horas trabajaste si ganaste \$45.000 a \$5.000 la hora.
+\item Resolver $\dfrac{x}{4} = 7$: se multiplica por $4$ a ambos lados, obteniendo $x=28$.
+\item Resolver $2x + 6 = 20$: se resta $6$ ($2x=14$) y luego se divide por $2$, obteniendo $x=7$.
+\item Resolver $x - 15 = -3$: se suma $15$ a ambos lados, obteniendo $x=12$, como calcular el saldo inicial de una tarjeta de bip! antes de un descuento.
+\item Resolver un problema de reparto: si $3$ amigos deben juntar \$36.000 en partes iguales para un regalo, cada uno aporta $x$ tal que $3x=36.000$, luego $x=12.000$.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Una ecuación de primer grado con una incógnita tiene la forma general $ax+b=c$, con $a\neq0$, y su solución es $x=\dfrac{c-b}{a}$. Cuando la ecuación tiene paréntesis, se debe aplicar primero la propiedad distributiva; cuando tiene fracciones, conviene multiplicar toda la ecuación por el mínimo común múltiplo de los denominadores para eliminarlas antes de despejar. Las ecuaciones literales (con más de una letra) se resuelven despejando la incógnita solicitada en función de las demás. Es importante verificar la solución reemplazándola en la ecuación original, especialmente si se multiplicó o dividió por expresiones que podrían anularse.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver una ecuación con paréntesis: $3(x-2) + 4 = 2x + 5$. Se distribuye: $3x-6+4=2x+5$, es decir $3x-2=2x+5$, de donde $x=7$.
+\item Resolver una ecuación con fracciones: $\dfrac{x}{2} + \dfrac{x}{3} = 10$. Multiplicando por $6$ (m.c.m. de $2$ y $3$): $3x+2x=60$, luego $x=12$.
+\item Resolver una ecuación con incógnita en ambos lados: $5x - 3 = 2x + 12$. Se agrupan términos: $3x=15$, luego $x=5$.
+\item Despejar una ecuación literal de física: en $v = v_0 + at$, despejar el tiempo $t$: $t = \dfrac{v-v_0}{a}$.
+\item Despejar una ecuación literal financiera: en el interés simple $I = C\cdot r\cdot t$, despejar la tasa $r$: $r = \dfrac{I}{Ct}$.
+\item Resolver una ecuación proveniente de un contexto de tarifas: un plan de celular cuesta $\$8.000$ fijos más $\$50$ por minuto adicional; si la boleta fue de $\$12.500$, resolver $8.000+50x=12.500$, obteniendo $x=90$ minutos adicionales.
+\item Verificar una solución: al resolver $4x+1=13$, se obtiene $x=3$; se comprueba reemplazando: $4(3)+1=13$, correcto.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+La elección del método depende de la naturaleza de la ecuación. Las \textbf{ecuaciones fraccionarias} (con la incógnita en el denominador) requieren multiplicar por el m.c.m. de los denominadores y luego verificar que las soluciones no anulen ningún denominador original (para descartar soluciones extrañas). Las \textbf{ecuaciones con valor absoluto} $|f(x)|=k$ (con $k\geq0$) se resuelven separando en dos casos: $f(x)=k$ o $f(x)=-k$. Las \textbf{ecuaciones con radicales} se resuelven aislando la raíz y elevando ambos lados a la potencia correspondiente, verificando siempre las soluciones en la ecuación original. Cuando una ecuación no es lineal ni tiene una forma estándar reconocible, puede requerir métodos numéricos de aproximación en lugar de un despeje algebraico directo.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver una ecuación fraccionaria: $\dfrac{2}{x} + \dfrac{1}{x-1} = \dfrac{3}{x(x-1)}$. Multiplicando por $x(x-1)$: $2(x-1)+x=3$, de donde $3x-2=3$, $x=\dfrac{5}{3}$, verificando que no anula ningún denominador.
+\item Resolver una ecuación con valor absoluto: $|2x-4|=10$. Se separa en $2x-4=10$ (da $x=7$) o $2x-4=-10$ (da $x=-3$); ambas soluciones son válidas.
+\item Resolver una ecuación con radical: $\sqrt{3x+1}=4$. Se eleva al cuadrado: $3x+1=16$, luego $x=5$; se verifica reemplazando en la ecuación original.
+\item Detectar una solución extraña al elevar al cuadrado: en $\sqrt{x+2}=x-4$, elevar al cuadrado da $x+2=x^2-8x+16$, es decir $x^2-9x+14=0$, cuyas soluciones son $x=2$ y $x=7$; al verificar, $x=2$ no cumple la ecuación original (la raíz no puede dar negativo), por lo que la única solución válida es $x=7$.
+\item Elegir el método según la estructura: para $\dfrac{x}{x-3}=2$, en vez de intentar despejar directamente, se multiplica por $(x-3)$ y se resuelve la ecuación lineal resultante $x=2x-6$, obteniendo $x=6$.
+\item Resolver una ecuación literal más compleja de física (despeje con la incógnita en más de un término): en $E = \dfrac{1}{2}mv^2 + mgh$, despejar $m$: $m = \dfrac{E}{\frac{1}{2}v^2+gh}$, factorizando $m$ como factor común antes de dividir.
+\item Reconocer cuándo una ecuación requiere un método numérico: la ecuación $x = \cos(x)$ no puede despejarse algebraicamente de forma directa, por lo que se recurre a métodos de aproximación como el método de Newton-Raphson para encontrar su solución.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Supremo, ínfimo, máximo y mínimo en conjuntos acotados}
+
+\subsection*{Nivel Básico}
+
+Un conjunto de números está \textbf{acotado} si todos sus elementos están contenidos entre dos valores fijos, sin extenderse indefinidamente. El \textbf{máximo} de un conjunto es su elemento más grande, y el \textbf{mínimo} es su elemento más pequeño, cuando existen. No todos los conjuntos tienen máximo o mínimo, especialmente cuando se acercan a un valor límite sin llegar a alcanzarlo nunca.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El conjunto de las notas obtenidas por un estudiante en el semestre está acotado: ninguna nota es menor a $1{,}0$ ni mayor a $7{,}0$.
+\item El máximo de las temperaturas registradas en Santiago durante enero es la temperatura más alta del mes, un valor concreto y alcanzado.
+\item El mínimo de los precios de un mismo producto en distintas tiendas de una comuna es el precio más bajo encontrado.
+\item El conjunto de alturas de los estudiantes de un curso está acotado, ya que ninguna altura es negativa ni mayor a, por ejemplo, $2{,}5$ metros.
+\item El conjunto de los tiempos de espera en una fila del banco, si nunca supera los $30$ minutos según la política del local, está acotado superiormente por ese valor.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Un conjunto $A\subseteq\mathbb{R}$ está \textbf{acotado superiormente} si existe un número $M$ tal que $x\leq M$ para todo $x\in A$ (a $M$ se le llama \textbf{cota superior}); está \textbf{acotado inferiormente} si existe $m$ tal que $x\geq m$ para todo $x\in A$ (\textbf{cota inferior}); y está \textbf{acotado} si cumple ambas condiciones. El \textbf{máximo} de $A$ es una cota superior que además pertenece a $A$; el \textbf{mínimo} es una cota inferior que pertenece a $A$. El \textbf{supremo} es la menor de todas las cotas superiores (exista o no un máximo), y el \textbf{ínfimo} es la mayor de todas las cotas inferiores. Todo conjunto acotado superiormente en $\mathbb{R}$ tiene supremo (axioma del supremo), aunque no siempre tiene máximo.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar máximo y mínimo de un intervalo cerrado: para $A=[2,7]$, el máximo es $7$ y el mínimo es $2$, porque ambos pertenecen al conjunto.
+\item Determinar supremo e ínfimo de un intervalo abierto: para $A=(2,7)$, el supremo es $7$ y el ínfimo es $2$, pero ninguno de los dos pertenece al conjunto, por lo que $A$ no tiene máximo ni mínimo.
+\item Analizar el conjunto de descuentos posibles en una tienda: si los descuentos van de $0\%$ (sin incluir) a $50\%$ (incluyendo el tope), el conjunto tiene supremo $50$ que además es máximo, pero el ínfimo $0$ no es mínimo (no se aplica un descuento de exactamente $0\%$ como "descuento").
+\item Determinar el supremo de un conjunto definido por una sucesión que se acerca a un valor: el conjunto $\left\{1-\dfrac{1}{n} : n\in\mathbb{N}\right\}=\left\{0,\dfrac{1}{2},\dfrac{2}{3},\dfrac{3}{4},\dots\right\}$ tiene supremo $1$, pero ningún término del conjunto llega exactamente a $1$, por lo que no tiene máximo.
+\item Identificar una cota superior que no es supremo: para $A=[2,7]$, el número $10$ es una cota superior válida, pero no es el supremo, porque existe una cota superior menor ($7$).
+\item Determinar si un conjunto está acotado inferiormente pero no superiormente: el conjunto de los números naturales $\mathbb{N}$ tiene ínfimo (y mínimo) igual a $1$, pero no está acotado superiormente, por lo que no tiene supremo en $\mathbb{R}$.
+\item Aplicar estos conceptos a un contexto de inventario: si el stock de un producto en una bodega nunca baja de $0$ unidades ni sube de $500$ (capacidad máxima), el conjunto de niveles de stock posibles está acotado, con mínimo $0$ y máximo $500$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Formalmente, $s$ es el \textbf{supremo} de $A$ si cumple dos condiciones: (1) $s$ es cota superior de $A$; y (2) para todo $\varepsilon>0$, existe algún $x\in A$ tal que $x>s-\varepsilon$ (es decir, ninguna cota superior menor que $s$ puede serlo, porque siempre hay elementos de $A$ arbitrariamente cerca de $s$ por debajo). Esta caracterización con $\varepsilon$ es la herramienta estándar para \textbf{demostrar} que un valor propuesto es efectivamente el supremo de un conjunto, en vez de solo verificar que es una cota superior. El axioma del supremo (completitud de $\mathbb{R}$) garantiza la existencia del supremo para cualquier conjunto no vacío acotado superiormente, y es la propiedad que distingue estructuralmente a $\mathbb{R}$ de $\mathbb{Q}$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Demostrar formalmente que $1$ es el supremo de $\left\{1-\dfrac{1}{n}:n\in\mathbb{N}\right\}$: primero verificar que $1-\frac{1}{n}<1$ para todo $n$ (cota superior), y luego, dado $\varepsilon>0$, encontrar un $n$ tal que $1-\frac{1}{n}>1-\varepsilon$, lo cual se logra tomando $n>\frac{1}{\varepsilon}$.
+\item Demostrar que $\sqrt{2}$ es el supremo de $\{x\in\mathbb{Q}:x^2<2\}$ en $\mathbb{R}$, mostrando que es cota superior y que para cualquier $\varepsilon>0$ existe un racional en el conjunto mayor que $\sqrt{2}-\varepsilon$ (usando la densidad de $\mathbb{Q}$ en $\mathbb{R}$).
+\item Determinar el ínfimo de un conjunto definido por comprensión con dos condiciones: para $A=\{x\in\mathbb{R}: x>0 \text{ y } x^2>3\}$, demostrar que el ínfimo es $\sqrt{3}$, aunque $\sqrt{3}\notin A$ (la desigualdad es estricta), por lo que no hay mínimo.
+\item Aplicar el concepto de supremo al análisis de una sucesión acotada en un modelo de crecimiento poblacional con capacidad de carga: mostrar que la población, aunque crece indefinidamente en el tiempo, está acotada superiormente por la capacidad de carga del ecosistema, que actúa como supremo del conjunto de valores posibles de la población.
+\item Analizar un conjunto sin supremo por no estar acotado: demostrar que el conjunto $\{x\in\mathbb{R}: x^2>4\}$ no tiene supremo, ya que no está acotado superiormente (contiene valores arbitrariamente grandes).
+\item Relacionar supremo e ínfimo con máximos y mínimos locales en optimización: en un problema de maximizar la ganancia de una empresa sujeta a restricciones de producción, el supremo del conjunto de ganancias posibles corresponde al valor óptimo, que puede o no alcanzarse dependiendo de si el conjunto de decisiones factibles es cerrado.
+\item Demostrar la propiedad "si $A\subseteq B$ y ambos están acotados superiormente, entonces $\sup(A)\leq\sup(B)$", usando la definición formal de supremo y la relación de contención entre los conjuntos.
+\end{enumerate}
+
+\end{document}

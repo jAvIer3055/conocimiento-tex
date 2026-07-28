@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Números complejos: soluciones y sus distintas formas de escritura}
+
+\subsection*{Nivel Básico}
+
+Algunas ecuaciones, como $x^2+1=0$, no tienen solución dentro de los números reales, porque ningún número real al cuadrado da un resultado negativo. Los números complejos extienden el sistema numérico agregando la \textbf{unidad imaginaria} $i$, definida como $i=\sqrt{-1}$, lo que permite resolver este tipo de ecuaciones. Un número complejo combina una parte real y una parte imaginaria.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Reconocer que $x^2=-4$ no tiene solución real, pero sí tiene solución compleja: $x=2i$ o $x=-2i$.
+\item Identificar la parte real e imaginaria de $3+5i$: la parte real es $3$ y la parte imaginaria es $5$.
+\item Reconocer un número complejo puramente imaginario: $7i$ tiene parte real $0$.
+\item Reconocer que todo número real es también un número complejo (con parte imaginaria cero): el número $4$ se puede escribir como $4+0i$.
+\item Interpretar que los números complejos se usan en el análisis de circuitos eléctricos de corriente alterna, donde la "parte imaginaria" representa un desfase, no algo literalmente irreal.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+La \textbf{forma binomial} (o rectangular) de un número complejo es $z=a+bi$, con $a,b\in\mathbb{R}$. Se puede representar gráficamente en el \textbf{plano complejo}, donde el eje horizontal representa la parte real y el eje vertical la parte imaginaria. El \textbf{módulo} de $z=a+bi$ es $|z|=\sqrt{a^2+b^2}$ (la distancia al origen), y el \textbf{argumento} $\theta$ es el ángulo que forma con el eje real positivo, con $\tan(\theta)=\dfrac{b}{a}$. A partir de esto, se obtiene la \textbf{forma polar (o trigonométrica)}: $z=|z|(\cos\theta+i\,\text{sen}\,\theta)$, útil especialmente para multiplicar, dividir y potenciar números complejos.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-0.3,0) -- (4.3,0) node[right] {$\text{Re}$};
+\draw[->] (0,-0.3) -- (0,3.3) node[above] {$\text{Im}$};
+\draw[->,thick] (0,0) -- (3,2);
+\draw[dashed] (3,0) -- (3,2);
+\node at (3,-0.3) {$a$};
+\node[left] at (0,2) {$b$};
+\node at (1.5,0.5) {$\theta$};
+\node at (2.5,2.2) {$z=a+bi$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular el módulo de un número complejo: para $z=3+4i$, $|z|=\sqrt{9+16}=5$.
+\item Calcular el argumento de un número complejo: para $z=1+i$, $\theta=\arctan(1)=45°$.
+\item Convertir de forma binomial a forma polar: para $z=3+4i$, $|z|=5$ y $\theta=\arctan\left(\dfrac{4}{3}\right)\approx53{,}1°$, por lo que $z=5(\cos53{,}1°+i\,\text{sen}\,53{,}1°)$.
+\item Convertir de forma polar a forma binomial: para $z=2(\cos60°+i\,\text{sen}\,60°)$, calcular $z=2(0{,}5)+2\left(\dfrac{\sqrt{3}}{2}\right)i=1+\sqrt{3}i$.
+\item Resolver una ecuación cuadrática con discriminante negativo: para $x^2+4x+13=0$, aplicar la fórmula general da $x=\dfrac{-4\pm\sqrt{-36}}{2}=-2\pm3i$.
+\item Sumar dos números complejos en forma binomial: $(3+2i)+(1-5i)=4-3i$, sumando partes reales e imaginarias por separado.
+\item Multiplicar dos números complejos en forma binomial: $(2+3i)(1-i)=2-2i+3i-3i^2=2+i+3=5+i$ (usando $i^2=-1$).
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+La \textbf{forma exponencial} de un número complejo, basada en la fórmula de Euler $e^{i\theta}=\cos\theta+i\,\text{sen}\,\theta$, se escribe $z=|z|e^{i\theta}$, y simplifica enormemente la multiplicación, división y potenciación de complejos. El \textbf{teorema de De Moivre} establece que $z^n=|z|^n(\cos(n\theta)+i\,\text{sen}(n\theta))$, útil para calcular potencias grandes sin multiplicar repetidamente. Para encontrar las $n$ \textbf{raíces $n$-ésimas} de un número complejo, se usa $\sqrt[n]{z}=\sqrt[n]{|z|}\left(\cos\dfrac{\theta+360°k}{n}+i\,\text{sen}\dfrac{\theta+360°k}{n}\right)$, con $k=0,1,\dots,n-1$, obteniendo $n$ raíces distintas distribuidas uniformemente en un círculo del plano complejo.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Escribir un número complejo en forma exponencial: para $z=5(\cos53{,}1°+i\,\text{sen}\,53{,}1°)$, se escribe $z=5e^{i(53{,}1°)}$ (convirtiendo el ángulo a radianes si se requiere formalidad completa).
+\item Aplicar el teorema de De Moivre para calcular una potencia: calcular $(1+i)^{8}$ convirtiendo primero a forma polar ($\sqrt{2}$, $45°$), y aplicando $(\sqrt{2})^8(\cos(360°)+i\,\text{sen}(360°))=16$.
+\item Calcular las raíces cuadradas de un número complejo: encontrar las dos raíces cuadradas de $z=4i$ (con $|z|=4$, $\theta=90°$), obteniendo $\sqrt{4}\left(\cos\dfrac{90°+360°k}{2}+i\,\text{sen}\dfrac{90°+360°k}{2}\right)$ para $k=0,1$.
+\item Calcular las raíces cúbicas de la unidad: resolver $z^3=1$ usando la fórmula de raíces $n$-ésimas con $|z|=1$, $\theta=0°$, obteniendo tres raíces separadas por $120°$ en el plano complejo.
+\item Aplicar la forma exponencial para simplificar una división de complejos: dividir $\dfrac{6e^{i(80°)}}{2e^{i(20°)}}=3e^{i(60°)}$, restando directamente los ángulos y dividiendo los módulos.
+\item Modelar una señal de corriente alterna usando números complejos en forma exponencial, donde la magnitud representa la amplitud de la señal y el argumento representa la fase, facilitando el cálculo de la suma de señales desfasadas.
+\item Resolver una ecuación de grado superior con soluciones complejas conjugadas: para $x^4-1=0$, encontrar las cuatro raíces usando la fórmula de raíces $n$-ésimas de la unidad, verificando que las raíces no reales aparecen en pares conjugados ($a+bi$ y $a-bi$).
+\end{enumerate}
+
+\end{document}

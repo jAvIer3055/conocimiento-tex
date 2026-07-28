@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Factores fraccionarios en inecuaciones}
+
+\subsection*{Nivel Básico}
+
+Una inecuación fraccionaria (o racional) es aquella donde la incógnita aparece en el denominador de una fracción, como $\dfrac{x-2}{x+1}>0$. El signo de una fracción depende del signo del numerador y del denominador, igual que en la multiplicación: si ambos tienen el mismo signo, la fracción es positiva; si tienen signos distintos, es negativa. Un cuidado especial es que el denominador nunca puede valer cero, por lo que ese valor siempre queda excluido de la solución.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Analizar el signo de una fracción simple: $\dfrac{6}{-2}=-3$ es negativa porque numerador y denominador tienen signos distintos.
+\item Reconocer una restricción de dominio: en $\dfrac{5}{x-3}$, el valor $x=3$ nunca puede ser parte de la solución, sin importar la desigualdad.
+\item Interpretar el signo de una razón costo-beneficio: si el beneficio neto de un proyecto se calcula como $\dfrac{\text{ingreso}-\text{costo}}{\text{inversión}}$, el resultado es positivo solo si numerador y denominador tienen el mismo signo.
+\item Evaluar un valor en una inecuación fraccionaria: comprobar si $x=5$ cumple $\dfrac{x-2}{x+1}>0$, evaluando $\dfrac{3}{6}=0{,}5>0$, por lo que sí cumple.
+\item Reconocer que una fracción con denominador siempre positivo simplifica el análisis: en $\dfrac{x-4}{x^2+1}$, como el denominador nunca es cero ni negativo, el signo de toda la expresión depende únicamente del numerador.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Para resolver una inecuación racional $\dfrac{p(x)}{q(x)}>0$ (o con otro símbolo de desigualdad), \textbf{nunca se debe multiplicar cruzado por el denominador} sin conocer su signo, ya que eso podría invertir la desigualdad incorrectamente. En su lugar, se sigue el método de puntos críticos: se encuentran los valores que anulan el numerador (posibles soluciones) y los que anulan el denominador (siempre excluidos del dominio), se ordenan todos en la recta numérica, y se construye una tabla de signos evaluando cada intervalo, igual que en una inecuación con factores. Es importante recordar que, aunque la desigualdad no sea estricta ($\geq$ o $\leq$), los valores que anulan el denominador siempre quedan excluidos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver $\dfrac{x-2}{x+1}>0$: puntos críticos $x=2$ (numerador) y $x=-1$ (denominador, excluido); la tabla de signos da como solución $x<-1$ o $x>2$.
+\item Resolver $\dfrac{x+3}{x-5}\leq0$: puntos críticos $x=-3$ (incluido, pues anula el numerador y la desigualdad no es estricta) y $x=5$ (excluido siempre); la solución es $-3\leq x<5$.
+\item Modelar la rentabilidad de una inversión con una expresión racional: si la rentabilidad neta sigue $\dfrac{500x-3.000}{x}$ (con $x$ los meses transcurridos), determinar cuándo es positiva requiere resolver una inecuación racional, excluyendo $x=0$.
+\item Resolver una inecuación fraccionaria con ambos factores lineales negativos en el numerador y denominador: $\dfrac{-x+4}{-x-2}\geq0$, reescribiendo primero (multiplicando numerador y denominador por $-1$, lo que no cambia el signo de la fracción) como $\dfrac{x-4}{x+2}\geq0$, y aplicando el método de puntos críticos.
+\item Analizar por qué no se puede multiplicar directamente por $(x+1)$ en $\dfrac{x-2}{x+1}>0$: mostrar que si $x+1$ fuera negativo, multiplicar ambos lados por él invertiría la desigualdad, por lo que se necesita el análisis por signos en vez de un despeje directo.
+\item Resolver un problema de costo promedio decreciente: si el costo promedio por unidad de un taller de reparación de bicicletas es $\dfrac{2.000+300x}{x}$, determinar para qué cantidad de reparaciones $x$ el costo promedio es menor a \$500 requiere resolver una inecuación racional.
+\item Determinar el dominio antes de resolver: en $\dfrac{x}{x^2-9}<1$, identificar primero que $x\neq3$ y $x\neq-3$ antes de continuar con el análisis de signos.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+En inecuaciones racionales más complejas, el numerador y el denominador pueden tener varios factores, incluyendo factores de multiplicidad par (que no cambian el signo total al cruzar esa raíz) o factores cuadráticos sin raíces reales (que no aportan puntos críticos, ya que nunca cambian de signo). El modelado de fenómenos reales con factores fraccionarios es común en problemas de razones, tasas, concentraciones o rendimientos, donde el denominador suele representar una cantidad que no puede ser cero por razones físicas del contexto (como una cantidad de tiempo, de personas, o de recursos), lo que refuerza la importancia de las restricciones del dominio.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver una inecuación racional con múltiples factores: $\dfrac{(x-1)(x+2)}{(x-4)}\geq0$, determinando los puntos críticos $x=1$, $x=-2$ (incluidos) y $x=4$ (excluido siempre), y construyendo la tabla de signos en los cuatro intervalos resultantes.
+\item Resolver una inecuación racional con un factor de multiplicidad par en el numerador: $\dfrac{(x-3)^2}{x+5}>0$; como $(x-3)^2\geq0$ siempre (y es cero solo en $x=3$, que no cumple la desigualdad estricta), el signo depende únicamente de $(x+5)$, salvo excluir $x=3$; la solución es $x>-5$ y $x\neq3$.
+\item Resolver una inecuación racional con un factor cuadrático sin raíces reales en el denominador: $\dfrac{x-2}{x^2+4}\leq0$; como $x^2+4>0$ siempre, el signo de toda la expresión depende únicamente del numerador, dando la solución $x\leq2$.
+\item Modelar la concentración de un medicamento en el torrente sanguíneo con una expresión racional en función del tiempo, y determinar el intervalo de tiempo en que la concentración supera un umbral seguro, resolviendo una inecuación racional con restricciones físicas de dominio ($t\geq0$).
+\item Analizar un problema de eficiencia energética con una razón entre dos polinomios: la eficiencia de un panel solar en función de la temperatura ambiente se modela como una fracción con numerador lineal y denominador cuadrático, y determinar el rango de temperaturas donde la eficiencia supera cierto valor requiere resolver la inecuación racional resultante.
+\item Simplificar antes de resolver, evitando una simplificación indebida: en $\dfrac{(x-2)(x+3)}{x+3}>0$, no se debe simplificar cancelando $(x+3)$ sin antes registrar que $x\neq-3$ queda excluido del dominio, incluso después de simplificar a $x-2>0$.
+\item Resolver una inecuación racional aplicada a la dilución de una solución química en un laboratorio escolar: determinar el rango de volumen de agua añadido $x$ para que la concentración final $\dfrac{50}{100+x}$ sea menor a un porcentaje de seguridad, respetando la restricción física $x\geq0$.
+\end{enumerate}
+
+\end{document}

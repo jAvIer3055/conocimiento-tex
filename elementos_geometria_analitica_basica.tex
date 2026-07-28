@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Elementos principales de la geometría analítica básica}
+
+\subsection*{Nivel Básico}
+
+La geometría analítica estudia las figuras geométricas usando coordenadas en un plano, llamado plano cartesiano, formado por dos rectas perpendiculares (el eje horizontal $x$ y el eje vertical $y$) que se cruzan en el origen. Cada punto del plano se ubica con un par ordenado $(x,y)$, que indica cuánto avanzar horizontal y verticalmente desde el origen. El plano queda dividido en cuatro cuadrantes, y la pendiente de una recta indica qué tan inclinada está.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (-3.2,0) -- (3.2,0) node[right] {$x$};
+\draw[->] (0,-3.2) -- (0,3.2) node[above] {$y$};
+\foreach \x in {-3,-2,-1,1,2,3} \draw (\x,0.05) -- (\x,-0.05);
+\foreach \y in {-3,-2,-1,1,2,3} \draw (0.05,\y) -- (-0.05,\y);
+\filldraw (2,1.5) circle (1.5pt) node[above right] {$(2,1{,}5)$};
+\filldraw (-2,-1) circle (1.5pt) node[below left] {$(-2,-1)$};
+\node at (1.6,1.6) {I};
+\node at (-1.6,1.6) {II};
+\node at (-1.6,-1.6) {III};
+\node at (1.6,-1.6) {IV};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Ubicar un punto en el plano: la posición de un jugador en la cancha de un videojuego de estrategia se describe con coordenadas como $(4,3)$.
+\item Identificar cuadrantes: un punto como $(-5,2)$ se ubica en el segundo cuadrante, porque tiene coordenada $x$ negativa e $y$ positiva.
+\item Interpretar coordenadas en un mapa cuadriculado: en una app de geolocalización simplificada de un campus universitario, la biblioteca podría estar en la posición $(3,5)$ respecto a la entrada principal (origen).
+\item Reconocer el origen: el punto $(0,0)$ representa la intersección de los dos ejes, el punto de referencia desde donde se miden todas las coordenadas.
+\item Comparar dos puntos con igual coordenada $x$: los puntos $(2,1)$ y $(2,7)$ están sobre la misma línea vertical.
+\item Comparar dos puntos con igual coordenada $y$: los puntos $(-3,4)$ y $(5,4)$ están sobre la misma línea horizontal.
+\item Describir el movimiento de un personaje en una app o videojuego: moverse de $(1,1)$ a $(1,6)$ representa un desplazamiento vertical de 5 unidades, sin cambio horizontal.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Dados dos puntos $A(x_1,y_1)$ y $B(x_2,y_2)$, la distancia entre ellos se calcula con $d(A,B) = \sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$, aplicando el teorema de Pitágoras al triángulo formado por las diferencias de coordenadas. El punto medio del segmento $\overline{AB}$ es $M = \left(\dfrac{x_1+x_2}{2}, \dfrac{y_1+y_2}{2}\right)$. La pendiente de la recta que pasa por $A$ y $B$ se define como $m = \dfrac{y_2-y_1}{x_2-x_1}$ (con $x_1\neq x_2$), e indica cuánto sube o baja la recta por cada unidad que avanza horizontalmente. La ecuación de una recta se puede escribir en forma punto-pendiente, $y-y_1=m(x-x_1)$, o en forma pendiente-intercepto, $y=mx+n$, donde $n$ es el valor donde la recta corta al eje $y$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular la distancia entre dos paraderos representados como puntos en un plano de coordenadas: $A(1,2)$ y $B(4,6)$, obteniendo $d=\sqrt{(4-1)^2+(6-2)^2}=\sqrt{9+16}=5$.
+\item Calcular el punto medio entre dos ubicaciones de reparto para definir un punto de encuentro: $A(2,3)$ y $B(8,7)$, obteniendo $M=\left(\dfrac{2+8}{2},\dfrac{3+7}{2}\right)=(5,5)$.
+\item Calcular la pendiente de una calle representada en un plano de coordenadas: entre los puntos $(0,0)$ y $(6,3)$, la pendiente es $m=\dfrac{3-0}{6-0}=0{,}5$, indicando una subida moderada.
+\item Determinar la ecuación de una recta en forma pendiente-intercepto: si una recta pasa por $(0,4)$ y tiene pendiente $m=2$, su ecuación es $y=2x+4$.
+\item Determinar la ecuación de una recta usando dos puntos: si el costo de un plan de datos móviles crece linealmente y pasa por $(0,3.000)$ y $(5,8.000)$ (GB, costo), la pendiente es $m=1.000$ y la ecuación es $C(x)=1.000x+3.000$.
+\item Interpretar el signo de la pendiente: una pendiente positiva indica que a medida que $x$ aumenta, $y$ también aumenta (como el ahorro acumulado mes a mes), mientras que una pendiente negativa indica que $y$ disminuye (como el saldo de datos móviles a medida que pasan los días).
+\item Calcular la pendiente de una recta vertical y una horizontal: una recta vertical no tiene pendiente definida (división por cero), mientras que una recta horizontal tiene pendiente $m=0$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+La ecuación general de una recta se escribe como $Ax+By+C=0$, con $A$ y $B$ no simultáneamente nulos. Dos rectas son \textbf{paralelas} si tienen la misma pendiente ($m_1=m_2$), y son \textbf{perpendiculares} si el producto de sus pendientes es $-1$ ($m_1 \cdot m_2 = -1$). La distancia de un punto $P(x_0,y_0)$ a una recta $Ax+By+C=0$ se calcula con $d = \dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$. Además, la geometría analítica básica incluye la ecuación de la circunferencia con centro $(h,k)$ y radio $r$: $(x-h)^2+(y-k)^2=r^2$, que se obtiene aplicando directamente la fórmula de distancia a todos los puntos que están a distancia $r$ del centro.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar si dos calles (representadas como rectas) son paralelas: la calle 1 tiene ecuación $y=3x+2$ y la calle 2 tiene ecuación $y=3x-5$; como ambas tienen pendiente $3$, son paralelas y nunca se cruzan.
+\item Determinar si dos trayectorias son perpendiculares: la trayectoria de un dron sigue $y=2x+1$ y la de otro sigue $y=-0{,}5x+4$; como $2\times(-0{,}5)=-1$, las trayectorias son perpendiculares.
+\item Calcular la distancia de un punto a una recta: determinar qué tan lejos está una antena ubicada en $(3,4)$ de una línea de transmisión definida por $3x+4y-12=0$: $d = \dfrac{|3(3)+4(4)-12|}{\sqrt{3^2+4^2}} = \dfrac{13}{5}=2{,}6$.
+\item Escribir la ecuación de la circunferencia que representa el área de cobertura de una antena de wifi centrada en $(0,0)$ con un alcance de $50$ metros: $x^2+y^2=2.500$.
+\item Determinar el centro y el radio de una circunferencia a partir de su ecuación: dado $(x-2)^2+(y+3)^2=16$, el centro es $(2,-3)$ y el radio es $4$.
+\item Encontrar la ecuación de la recta perpendicular a otra que pasa por un punto dado: hallar la recta perpendicular a $y=2x-1$ que pasa por $(4,3)$, usando pendiente $m=-\dfrac{1}{2}$ y la forma punto-pendiente: $y-3=-\dfrac{1}{2}(x-4)$.
+\item Aplicar geometría analítica a un problema de triangulación simplificada: verificar si tres antenas ubicadas en $(0,0)$, $(10,0)$ y $(5,8)$ forman un triángulo isósceles, calculando las distancias entre cada par de puntos con la fórmula de distancia.
+\end{enumerate}
+
+\end{document}

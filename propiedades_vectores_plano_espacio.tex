@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Propiedades de los vectores en el plano y en el espacio}
+
+\subsection*{Nivel Básico}
+
+Un vector es una cantidad que tiene magnitud (tamaño) y dirección, a diferencia de un escalar, que solo tiene magnitud. Se representa gráficamente como una flecha: su largo indica la magnitud y hacia dónde apunta indica la dirección. Muchas cantidades físicas y cotidianas se describen mejor con vectores que con simples números, porque no basta con saber "cuánto", sino también "hacia dónde".
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (-0.3,0) -- (4.3,0) node[right] {$x$};
+\draw[->] (0,-0.3) -- (0,3.3) node[above] {$y$};
+\draw[->,thick] (0,0) -- (3,2) node[midway,above left] {$\vec{v}$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El desplazamiento de un ciclista que se mueve 3 km hacia el norte es un vector, porque importa tanto la distancia como la dirección.
+\item La velocidad de un avión que despega desde Santiago hacia Punta Arenas es un vector, distinto de la rapidez (que solo indica magnitud).
+\item La fuerza que se aplica al empujar un carro de supermercado es un vector, con una magnitud (qué tan fuerte) y una dirección (hacia dónde se empuja).
+\item El viento en un pronóstico meteorológico se describe con un vector: su velocidad (magnitud) y la dirección desde la que sopla.
+\item El movimiento de un personaje en un videojuego 3D se describe con un vector que indica hacia dónde y qué tan rápido se mueve en el espacio del juego.
+\item Comparar un escalar y un vector: la temperatura de una habitación (20°C) es un escalar, mientras que la corriente de aire de un ventilador es un vector.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+En el plano, un vector se representa como un par ordenado $\vec{v}=(v_1,v_2)$, y en el espacio como una terna $\vec{v}=(v_1,v_2,v_3)$. Su \textbf{magnitud} o norma se calcula con $\|\vec{v}\|=\sqrt{v_1^2+v_2^2}$ (en el plano) o $\|\vec{v}\|=\sqrt{v_1^2+v_2^2+v_3^2}$ (en el espacio). Las operaciones básicas son: suma $\vec{u}+\vec{v}=(u_1+v_1,u_2+v_2)$, resta $\vec{u}-\vec{v}=(u_1-v_1,u_2-v_2)$, y multiplicación por escalar $k\vec{v}=(kv_1,kv_2)$. Estas operaciones cumplen propiedades como la conmutatividad de la suma ($\vec{u}+\vec{v}=\vec{v}+\vec{u}$) y la distributividad del escalar sobre la suma ($k(\vec{u}+\vec{v})=k\vec{u}+k\vec{v}$). Un \textbf{vector unitario} tiene magnitud $1$, y se obtiene dividiendo un vector por su propia norma.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular la magnitud de un vector de desplazamiento: si un dron se mueve según $\vec{v}=(3,4)$ metros, su magnitud es $\|\vec{v}\|=\sqrt{3^2+4^2}=5$ metros.
+\item Sumar dos vectores de movimiento sucesivo: si un repartidor se mueve $\vec{u}=(2,5)$ cuadras y luego $\vec{v}=(4,-1)$ cuadras, su desplazamiento total es $\vec{u}+\vec{v}=(6,4)$.
+\item Multiplicar un vector por un escalar: si $\vec{v}=(1,2)$ representa la dirección del viento y su intensidad se triplica, el nuevo vector es $3\vec{v}=(3,6)$.
+\item Calcular la magnitud de un vector en el espacio: la posición de un objeto en un videojuego 3D dado por $\vec{p}=(2,-3,6)$ tiene magnitud $\|\vec{p}\|=\sqrt{4+9+36}=7$.
+\item Obtener un vector unitario: normalizar $\vec{v}=(3,4)$ dividiendo por su norma ($5$), obteniendo el vector unitario $\left(\dfrac{3}{5},\dfrac{4}{5}\right)$.
+\item Restar vectores para encontrar un desplazamiento relativo: si dos ciclistas parten de posiciones $\vec{a}=(5,2)$ y $\vec{b}=(1,7)$, el vector que va de uno a otro es $\vec{b}-\vec{a}=(-4,5)$.
+\item Verificar la propiedad distributiva con un ejemplo numérico: para $\vec{u}=(1,3)$, $\vec{v}=(2,1)$ y $k=2$, comprobar que $2(\vec{u}+\vec{v})=2(3,4)=(6,8)$ es igual a $2\vec{u}+2\vec{v}=(2,6)+(4,2)=(6,8)$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+El conjunto de vectores en el plano ($\mathbb{R}^2$) o en el espacio ($\mathbb{R}^3$), junto con las operaciones de suma y multiplicación por escalar, forma un \textbf{espacio vectorial}: cumple axiomas de cerradura, asociatividad, existencia de un vector nulo y de inversos aditivos, y compatibilidad con la multiplicación escalar. Una \textbf{combinación lineal} de vectores $\vec{v_1},\dots,\vec{v_n}$ es una expresión $c_1\vec{v_1}+\cdots+c_n\vec{v_n}$. Un conjunto de vectores es \textbf{linealmente independiente} si la única combinación lineal que da el vector nulo es aquella con todos los coeficientes iguales a cero; en caso contrario, son linealmente dependientes. La \textbf{base canónica} de $\mathbb{R}^3$ está formada por $\vec{i}=(1,0,0)$, $\vec{j}=(0,1,0)$, $\vec{k}=(0,0,1)$, y cualquier vector del espacio se puede escribir como combinación lineal única de esta base.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Expresar un vector como combinación lineal de la base canónica: escribir $\vec{v}=(4,-2,7)$ como $4\vec{i}-2\vec{j}+7\vec{k}$.
+\item Determinar si dos vectores del plano son linealmente independientes: verificar que $\vec{u}=(2,3)$ y $\vec{v}=(4,6)$ son linealmente dependientes, pues $\vec{v}=2\vec{u}$, por lo que ambos apuntan en la misma dirección (o su opuesta).
+\item Determinar si tres vectores en el espacio forman una base: comprobar si $\vec{a}=(1,0,0)$, $\vec{b}=(0,1,0)$ y $\vec{c}=(1,1,0)$ son linealmente independientes; como $\vec{c}=\vec{a}+\vec{b}$, no lo son, y por lo tanto no forman una base de $\mathbb{R}^3$.
+\item Verificar los axiomas de espacio vectorial con un caso concreto: comprobar que existe un vector nulo $\vec{0}=(0,0)$ tal que $\vec{v}+\vec{0}=\vec{v}$ para cualquier $\vec{v}$, y que cada vector tiene un inverso aditivo $-\vec{v}$ tal que $\vec{v}+(-\vec{v})=\vec{0}$.
+\item Modelar una fuerza resultante como combinación lineal en un problema de ingeniería estructural: si sobre un nodo de una pasarela peatonal actúan tres fuerzas representadas por vectores, la fuerza resultante es la combinación lineal (suma) de esos tres vectores, y el equilibrio se logra cuando esa suma es el vector nulo.
+\item Analizar la dependencia lineal en un contexto de navegación GPS: si la trayectoria registrada por un vehículo autónomo entre tres puntos consecutivos genera vectores linealmente dependientes, esto indica que los tres puntos están alineados en una misma trayectoria recta.
+\item Generalizar el concepto de base a un espacio de mayor dimensión: explicar por qué en $\mathbb{R}^n$ se necesitan exactamente $n$ vectores linealmente independientes para formar una base, relacionando esto con los grados de libertad de un sistema (por ejemplo, un brazo robótico con $n$ articulaciones independientes).
+\end{enumerate}
+
+\end{document}

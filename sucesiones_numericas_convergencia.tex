@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Sucesiones numéricas: definición y convergencia}
+
+\subsection*{Nivel Básico}
+
+Una sucesión es una lista ordenada e infinita de números, uno para cada posición $1,2,3,\dots$. Cada número de la lista se llama término, y suele seguir un patrón que permite calcular cualquier término sin tener que escribir todos los anteriores. Algunas sucesiones se acercan cada vez más a un valor fijo a medida que se avanza en la lista, mientras que otras crecen sin límite o no siguen ningún patrón de acercamiento.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El saldo de una cuenta de ahorro medido cada mes forma una sucesión: primer mes, segundo mes, tercer mes, etc.
+\item La cantidad de seguidores de una cuenta de redes sociales, registrada cada semana, forma una sucesión.
+\item Los términos $2,4,6,8,10,\dots$ forman una sucesión donde cada término es el doble de su posición.
+\item La cantidad de agua restante en un estanque que se vacía a la mitad cada hora forma una sucesión que se acerca cada vez más a cero.
+\item El puntaje acumulado de un jugador en cada nivel superado de un videojuego forma una sucesión creciente.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Una sucesión se denota $\{a_n\}_{n=1}^{\infty}$ o simplemente $a_n$, donde $n$ indica la posición del término. Se dice que una sucesión es \textbf{acotada} si todos sus términos están contenidos entre dos valores fijos, y es \textbf{monótona} si siempre crece (o siempre decrece) de un término al siguiente. Una sucesión \textbf{converge} a un valor $L$ si sus términos se acercan cada vez más a $L$ a medida que $n$ crece, lo que se escribe $\displaystyle\lim_{n\to\infty}a_n=L$; si no se acerca a ningún valor específico, la sucesión \textbf{diverge}.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar el término general de una sucesión: para $2,4,6,8,\dots$, el término general es $a_n=2n$.
+\item Calcular términos específicos a partir del término general: para $a_n=\dfrac{n}{n+1}$, calcular $a_1=0{,}5$, $a_2\approx0{,}67$, $a_3=0{,}75$, mostrando que los términos aumentan.
+\item Determinar la convergencia de una sucesión simple: $a_n=\dfrac{1}{n}$ converge a $0$, ya que sus términos ($1$, $0{,}5$, $0{,}33$, $0{,}25$, \dots) se acercan cada vez más a cero.
+\item Determinar que una sucesión diverge por crecer sin límite: $a_n=n^2$ diverge, ya que sus términos crecen indefinidamente sin acercarse a ningún valor fijo.
+\item Determinar que una sucesión diverge por oscilar: $a_n=(-1)^n$ genera los términos $-1,1,-1,1,\dots$, que nunca se estabilizan cerca de un solo valor, por lo que diverge.
+\item Analizar una sucesión acotada y monótona en un contexto de depreciación: el valor de un vehículo, $a_n=15.000.000(0{,}9)^n$, es una sucesión decreciente y acotada inferiormente por cero, que converge a $0$.
+\item Modelar el crecimiento de una inversión como una sucesión: $a_n=500.000(1{,}02)^n$ representa el saldo después de $n$ meses con una tasa mensual de $2\%$, una sucesión creciente que diverge (crece sin límite).
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Toda \textbf{sucesión monótona y acotada converge} (teorema de convergencia monótona), un resultado que es consecuencia directa del axioma del supremo de los números reales: si una sucesión creciente está acotada superiormente, su límite es exactamente el supremo del conjunto de sus términos. La convergencia de una sucesión $a_n$ a $L$ se relaciona formalmente con el límite de una función al infinito: si $f(x)\to L$ cuando $x\to\infty$, entonces la sucesión $a_n=f(n)$ también converge a $L$ (aunque el recíproco no siempre es cierto, ya que una sucesión puede converger sin que exista un límite continuo asociado). Las \textbf{sucesiones recursivas}, donde cada término se define en función del anterior ($a_{n+1}=g(a_n)$), requieren técnicas distintas para analizar su convergencia, a menudo verificando primero que son monótonas y acotadas.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Demostrar que una sucesión es monótona y acotada para concluir su convergencia sin calcular el límite directamente: para $a_n=\dfrac{n}{n+1}$, mostrar que es creciente ($a_{n+1}>a_n$) y acotada superiormente por $1$, concluyendo por el teorema de convergencia monótona que converge (y su límite es el supremo, $1$).
+\item Relacionar la convergencia de una sucesión con el límite de una función al infinito: para $a_n=\dfrac{2n+1}{n-3}$, usar que $\displaystyle\lim_{x\to\infty}\dfrac{2x+1}{x-3}=2$ para concluir que $a_n\to2$.
+\item Analizar la convergencia de una sucesión recursiva: para $a_1=2$ y $a_{n+1}=\dfrac{a_n+6}{2}$ (promedio ponderado), verificar que la sucesión es creciente y acotada superiormente por $6$, y determinar su límite resolviendo $L=\dfrac{L+6}{2}$, obteniendo $L=6$.
+\item Modelar y analizar la convergencia de una sucesión asociada al método de Newton-Raphson: mostrar que las iteraciones sucesivas de aproximación a una raíz forman una sucesión que, bajo condiciones adecuadas, converge rápidamente al valor real de la raíz.
+\item Demostrar que la definición de $e$ como límite de sucesión es coherente con su definición como límite de función: verificar numéricamente que $a_n=\left(1+\dfrac{1}{n}\right)^n$ se acerca a $e\approx2{,}71828$ a medida que $n$ crece, consistente con el límite continuo equivalente.
+\item Analizar una sucesión acotada pero no monótona que aun así converge: para $a_n=\dfrac{(-1)^n}{n}$, mostrar que, aunque oscila en signo, su magnitud se acerca a cero, por lo que la sucesión converge a $0$ pese a no ser monótona.
+\item Aplicar el concepto de convergencia de sucesiones a un modelo poblacional con capacidad de carga (modelo logístico discreto): analizar bajo qué condiciones la sucesión de poblaciones año a año converge a un valor de equilibrio, y bajo cuáles oscila o diverge, dependiendo de la tasa de crecimiento utilizada.
+\end{enumerate}
+
+\end{document}

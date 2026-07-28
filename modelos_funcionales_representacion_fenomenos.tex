@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Modelos funcionales en la representación de fenómenos}
+
+\subsection*{Nivel Básico}
+
+Un modelo funcional usa una función matemática para representar cómo se relacionan dos cantidades de una situación real, permitiendo predecir, analizar o comparar comportamientos sin tener que medir cada caso por separado. Elegir el tipo de función correcto (afín, cuadrática, exponencial, entre otras) depende de cómo cambia realmente la cantidad que se está modelando.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El costo de un plan de celular según los GB contratados se modela con una función afín, porque el costo aumenta en una cantidad fija por cada GB adicional.
+\item La altura de una pelota lanzada al aire se modela con una función cuadrática, porque sube, alcanza un máximo, y luego baja.
+\item El número de contagios en un brote inicial de una enfermedad se puede modelar con una función exponencial, porque crece cada vez más rápido al principio.
+\item El tiempo de espera en una fila de un banco según la cantidad de personas atendidas se puede modelar con una función racional o por tramos, dependiendo de la situación.
+\item El nivel de batería de un celular que se descarga de forma constante con el uso se modela con una función afín decreciente.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Construir un modelo funcional implica: (1) identificar las variables relevantes y qué representa cada una; (2) determinar qué tipo de función describe mejor la relación observada, a partir de datos o de la naturaleza del fenómeno (crecimiento constante, aceleración, tope máximo, periodicidad, etc.); (3) ajustar los parámetros de la función (pendiente, coeficientes, tasas) usando información conocida del problema; y (4) validar el modelo comparando sus predicciones con casos conocidos, y reconociendo sus limitaciones (rango de validez, supuestos simplificadores). Ningún modelo es perfecto: siempre representa una simplificación de la realidad, útil dentro de un rango razonable de valores.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Construir un modelo afín a partir de dos datos conocidos: si un plan de datos cuesta \$5.000 con 2 GB y \$9.000 con 6 GB, se ajustan los parámetros de $C(x)=mx+n$ usando ambos puntos para obtener la pendiente y el intercepto.
+\item Construir un modelo cuadrático para la trayectoria de un balón de fútbol a partir de tres mediciones de altura en distintos tiempos, ajustando los coeficientes de $h(t)=at^2+bt+c$.
+\item Construir un modelo exponencial de crecimiento poblacional de una comuna, usando la tasa de crecimiento anual observada para ajustar el parámetro de la base en $P(t)=P_0(1+r)^t$.
+\item Validar un modelo comparándolo con datos reales: verificar si el modelo de depreciación de un vehículo predice razonablemente bien el precio de reventa observado en el mercado usado después de 3 años.
+\item Reconocer las limitaciones de un modelo lineal simple: un modelo afín de gastos familiares mensuales puede no capturar gastos estacionales (como en septiembre o diciembre), por lo que su precisión es limitada fuera de meses "normales".
+\item Elegir entre dos modelos posibles para un mismo fenómeno: al modelar la propagación de una noticia en redes sociales, comparar si un modelo exponencial simple o un modelo logístico (con un límite superior de alcance) describe mejor el comportamiento observado a largo plazo.
+\item Ajustar un modelo por tramos a partir de un cambio de comportamiento observado: el consumo eléctrico de un hogar puede modelarse con una función afín hasta cierto umbral de consumo, y con otra pendiente distinta (tarifa más cara) después de ese umbral.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Los modelos funcionales más completos combinan varios tipos de funciones o incorporan restricciones de dominio realistas para reflejar mejor un fenómeno complejo. El \textbf{modelo logístico}, $P(t)=\dfrac{K}{1+Ae^{-rt}}$, combina crecimiento inicialmente exponencial con una capacidad de carga máxima $K$, y es más realista que un modelo exponencial puro para fenómenos con recursos limitados (poblaciones, propagación de enfermedades, adopción de tecnologías). Evaluar la calidad de un modelo implica analizar su error respecto a los datos reales, identificar el rango de valores donde el modelo es confiable, y entender qué supuestos simplificadores se están haciendo (por ejemplo, ignorar fricción, competencia, o variabilidad individual). La elección entre modelos alternativos (lineal, cuadrático, exponencial, logístico, por tramos) es en sí misma una decisión importante que depende del propósito del análisis y de la evidencia disponible.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Comparar un modelo exponencial simple con uno logístico para el crecimiento de usuarios de una nueva red social: mostrar cómo el modelo exponencial sobreestima el crecimiento a largo plazo, mientras que el logístico se estabiliza cerca de un valor máximo de mercado potencial $K$.
+\item Ajustar un modelo logístico a partir de datos de contagios de una enfermedad en las primeras semanas de un brote, estimando los parámetros $K$ (número total posible de contagiados), $A$ y $r$ a partir del comportamiento observado.
+\item Analizar el rango de validez de un modelo físico simplificado: el modelo $h(t)=-5t^2+v_0t$ para la altura de un proyectil ignora la resistencia del aire, por lo que su precisión disminuye para objetos livianos o de gran superficie, y es válido solo dentro de cierto rango de velocidades y tiempos.
+\item Comparar el ajuste de un modelo afín y uno cuadrático a un mismo conjunto de datos de ventas mensuales, evaluando cuál captura mejor una posible aceleración en el crecimiento de las ventas hacia fin de año.
+\item Incorporar restricciones de dominio realistas a un modelo económico: al modelar la producción óptima de una fábrica con una función cuadrática de ganancia, restringir el dominio a valores de producción físicamente posibles según la capacidad instalada de la planta.
+\item Evaluar la sensibilidad de un modelo a sus parámetros: mostrar cómo pequeños cambios en la tasa de crecimiento $r$ de un modelo exponencial de inversión producen diferencias muy grandes en las proyecciones a 20 o 30 años, ilustrando la importancia de estimar $r$ con precisión.
+\item Justificar la elección de un modelo por tramos frente a un modelo continuo único para representar una política de precios escalonada (como los tramos del impuesto a la renta), donde la tasa marginal cambia en puntos específicos de ingreso.
+\end{enumerate}
+
+\end{document}

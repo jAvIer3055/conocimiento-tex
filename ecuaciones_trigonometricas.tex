@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Ecuaciones trigonométricas}
+
+\subsection*{Nivel Básico}
+
+Una ecuación trigonométrica es una igualdad que involucra funciones como seno, coseno o tangente de una incógnita, y resolverla significa encontrar el o los ángulos que la hacen verdadera. A diferencia de una ecuación algebraica común, una ecuación trigonométrica suele tener más de una solución dentro de una vuelta completa ($0°$ a $360°$), porque la misma razón trigonométrica se repite en distintos ángulos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Encontrar un ángulo cuyo seno es $0{,}5$: reconocer que $\text{sen}(30°)=0{,}5$, uno de los ángulos que resuelve $\text{sen}(x)=0{,}5$.
+\item Encontrar un ángulo cuyo coseno es $1$: reconocer que $\cos(0°)=1$, correspondiente a un ángulo nulo, como el instante inicial de un péndulo en reposo.
+\item Reconocer que existe más de una solución: tanto $30°$ como $150°$ tienen el mismo valor de seno ($0{,}5$), por lo que la ecuación $\text{sen}(x)=0{,}5$ tiene al menos dos soluciones en una vuelta completa.
+\item Relacionar una ecuación trigonométrica con un fenómeno periódico: determinar en qué momentos del día la altura de la marea (modelada con una función trigonométrica) alcanza un valor específico corresponde a resolver una ecuación trigonométrica.
+\item Interpretar una ecuación trigonométrica en el contexto de una noria: determinar en qué ángulo de giro una cabina alcanza una altura determinada equivale a resolver una ecuación con la función seno.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Para resolver ecuaciones trigonométricas simples, se despeja la función trigonométrica y luego se determina el ángulo usando el valor conocido (ángulos notables) o la función inversa (arcoseno, arcocoseno, arcotangente), considerando todas las soluciones dentro del intervalo pedido, generalmente $[0°,360°)$. Debido a la periodicidad, si $x_0$ es una solución de $\text{sen}(x)=k$, entonces $180°-x_0$ también lo es (dentro de una vuelta), y se pueden generar infinitas soluciones adicionales sumando múltiplos de $360°$: $x=x_0+360°n$, con $n\in\mathbb{Z}$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver $\text{sen}(x)=0{,}5$ en $[0°,360°)$: las soluciones son $x=30°$ y $x=150°$ (usando la relación $180°-30°=150°$).
+\item Resolver $\cos(x)=-\dfrac{1}{2}$ en $[0°,360°)$: las soluciones son $x=120°$ y $x=240°$, correspondientes al segundo y tercer cuadrante donde el coseno es negativo.
+\item Resolver $\tan(x)=1$ en $[0°,360°)$: las soluciones son $x=45°$ y $x=225°$, ya que la tangente se repite cada $180°$.
+\item Encontrar la solución general de una ecuación trigonométrica: para $\text{sen}(x)=0{,}5$, la solución general se escribe como $x=30°+360°n$ o $x=150°+360°n$, con $n\in\mathbb{Z}$, útil para modelar un fenómeno que se repite indefinidamente, como las mareas.
+\item Resolver una ecuación trigonométrica en un contexto de iluminación: determinar en qué ángulos de rotación un panel solar recibe una intensidad de luz proporcional a $\cos(x)=0{,}707$, obteniendo $x=45°$ y $x=315°$.
+\item Resolver una ecuación con coeficiente antes de la función: $2\,\text{sen}(x)-1=0$ se reescribe como $\text{sen}(x)=0{,}5$, con las mismas soluciones $x=30°$ y $x=150°$.
+\item Determinar en qué instante una cabina de la noria del ejemplo anterior alcanza una altura específica, planteando y resolviendo $15+15\,\text{sen}(\theta)=22{,}5$, es decir $\text{sen}(\theta)=0{,}5$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las ecuaciones trigonométricas más complejas requieren usar identidades para reescribir la ecuación en términos de una sola función trigonométrica antes de resolverla, o factorizar expresiones que involucran productos de funciones trigonométricas. Es fundamental verificar que las soluciones encontradas sean válidas dentro del dominio de las funciones involucradas (por ejemplo, la tangente no está definida en $90°$ y $270°$) y considerar todas las soluciones dentro del intervalo pedido, sin omitir ni repetir casos, especialmente cuando la ecuación involucra ángulos múltiples como $\text{sen}(2x)$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver una ecuación cuadrática en seno: $2\,\text{sen}^2(x)-\text{sen}(x)-1=0$. Sustituyendo $u=\text{sen}(x)$, se factoriza $(2u+1)(u-1)=0$, dando $u=-0{,}5$ o $u=1$, y luego se resuelven las ecuaciones trigonométricas correspondientes para cada valor.
+\item Resolver una ecuación con ángulo doble: $\text{sen}(2x)=\text{sen}(x)$ para $x\in[0°,360°)$. Usando la identidad $\text{sen}(2x)=2\,\text{sen}(x)\cos(x)$, se reescribe como $\text{sen}(x)(2\cos(x)-1)=0$, obteniendo las soluciones de $\text{sen}(x)=0$ y de $\cos(x)=0{,}5$ por separado.
+\item Resolver una ecuación usando la identidad pitagórica: $2\cos^2(x)+\text{sen}(x)-1=0$ se reescribe usando $\cos^2(x)=1-\text{sen}^2(x)$, transformándose en una ecuación cuadrática en $\text{sen}(x)$.
+\item Modelar y resolver un problema de acústica con ecuación trigonométrica múltiple: determinar los instantes en que dos ondas sonoras desfasadas se cancelan mutuamente, lo que equivale a resolver $\text{sen}(x)+\text{sen}(x+90°)=0$ usando identidades de suma de ángulos.
+\item Resolver una ecuación trigonométrica con restricción de dominio: en $\tan(x)=\sqrt{3}$, encontrar todas las soluciones en $[0°,360°)$ excluyendo explícitamente los valores donde la tangente no está definida, obteniendo $x=60°$ y $x=240°$.
+\item Analizar el número de soluciones según el rango pedido: mostrar que $\cos(x)=0{,}3$ tiene exactamente dos soluciones en $[0°,360°)$, pero infinitas soluciones si se pide la solución general sin restricción de intervalo.
+\item Resolver un problema de mecánica con ecuación trigonométrica de ángulo doble: determinar el ángulo de lanzamiento de un proyectil que maximiza su alcance horizontal, partiendo de la fórmula del alcance $R=\dfrac{v^2\,\text{sen}(2\theta)}{g}$ y resolviendo para qué valor de $\theta$ se obtiene $\text{sen}(2\theta)=1$ (el valor máximo).
+\end{enumerate}
+
+\end{document}

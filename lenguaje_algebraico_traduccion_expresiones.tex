@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Lenguaje algebraico: traducción de enunciados a expresiones algebraicas}
+
+\subsection*{Nivel Básico}
+
+El lenguaje algebraico traduce frases o situaciones de la vida diaria a símbolos matemáticos, usando letras (variables) para representar cantidades desconocidas o que pueden cambiar. Ciertas palabras se asocian directamente a operaciones: "el doble de", "la suma de", "aumentado en" indican multiplicación o suma; "la mitad de", "menos", "disminuido en" indican división o resta. Aprender a traducir permite pasar de un enunciado en palabras a una expresión que se puede calcular.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item "El doble de la cantidad de likes que tiene una publicación" se traduce como $2x$, donde $x$ es la cantidad de likes.
+\item "Un número aumentado en 7" se traduce como $x+7$, por ejemplo el saldo de una recarga de bip! después de agregar \$7.000 más de lo que ya tenía.
+\item "La mitad del sueldo mensual" se traduce como $\dfrac{x}{2}$, donde $x$ representa el sueldo.
+\item "Un número disminuido en 15" se traduce como $x-15$, como la cantidad de entradas disponibles para un concierto después de vender 15.
+\item "El triple de la cantidad de seguidores de una cuenta de Instagram" se traduce como $3x$.
+\item "La cantidad de datos móviles que quedan después de usar 2 GB" se traduce como $x-2$, donde $x$ es el plan de datos contratado.
+\item "Cinco más que el precio de un helado" se traduce como $x+5$ (en cientos o miles de pesos, según el contexto).
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Una expresión algebraica combina números, variables y operaciones, y puede tener varios términos (partes separadas por $+$ o $-$), cada uno con un coeficiente (el número que multiplica a la variable). Es importante distinguir una \textbf{expresión algebraica} (no tiene signo igual, como $3x+5$) de una \textbf{ecuación} (sí tiene signo igual y plantea una igualdad a resolver, como $3x+5=20$). Al traducir enunciados más complejos, se deben identificar varias operaciones combinadas y el orden en que ocurren, así como reconocer cuándo el enunciado involucra más de una variable relacionada entre sí.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Traducir "el costo de un plan de streaming es un cargo fijo de \$4.990 más \$500 por cada perfil adicional" como $C(n) = 4.990 + 500n$, donde $n$ es el número de perfiles adicionales.
+\item Distinguir expresión de ecuación: "el triple de un número más 4" es una expresión ($3x+4$), mientras que "el triple de un número más 4 es igual a 19" es una ecuación ($3x+4=19$).
+\item Traducir un enunciado con dos operaciones: "la mitad de la suma entre la edad de Camila y 6 años" se traduce como $\dfrac{x+6}{2}$, distinguiendo el orden de las operaciones según los paréntesis del enunciado.
+\item Traducir un enunciado con dos variables relacionadas: "el ancho de una cancha de fútbol rápido es 20 metros menos que el largo" se traduce como $a = l - 20$, donde $l$ es el largo y $a$ es el ancho.
+\item Traducir un problema de reparto de gastos: "el costo total de una micro a la playa se reparte en partes iguales entre los $n$ estudiantes que van" se traduce como $\dfrac{C}{n}$, donde $C$ es el costo total.
+\item Traducir un enunciado que combina porcentaje y variable: "el 15\% de las propinas recibidas en un turno de delivery" se traduce como $0{,}15x$, donde $x$ es el total de propinas.
+\item Identificar el coeficiente y la variable en una expresión ya dada: en $250x$ (el costo de imprimir $x$ fotocopias a \$250 cada una), el coeficiente es $250$ y la variable es $x$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Modelar un problema completo implica traducir todo el enunciado a una o más expresiones o ecuaciones, definiendo explícitamente qué representa cada variable, incluyendo unidades y restricciones del contexto (por ejemplo, una variable que cuenta personas debe ser un número entero no negativo). Cuando el enunciado relaciona dos cantidades que cambian juntas, el modelo suele tomar la forma de una función, como $f(x)=ax+b$ para relaciones lineales. Un modelo bien planteado también debe identificar el dominio razonable de la variable según el contexto real del problema, y distinguir cuándo se requiere una sola expresión, un sistema de más de una ecuación, o una función a evaluar en distintos puntos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Modelar el costo de un viaje en aplicación de transporte: "la tarifa es \$1.200 de cargo base más \$450 por kilómetro recorrido, con un mínimo de 2 kilómetros"; se define $C(k) = 1.200+450k$, con dominio $k \geq 2$ (kilómetros recorridos), ya que la tarifa mínima exige al menos esa distancia.
+\item Modelar la relación entre dos variables con restricción de dominio: "un vendedor de completos en la playa gana \$800 por unidad vendida, pero solo puede preparar hasta 150 al día"; se modela $G(x)=800x$, con $x \in \{0,1,2,\dots,150\}$, restringiendo la variable a valores enteros dentro de ese rango.
+\item Modelar un problema con dos cantidades desconocidas que requieren un sistema: "la suma de las entradas vendidas para un show en dos días fue 480, y el segundo día se vendieron 60 más que el primero"; se define $x+y=480$ y $y=x+60$, donde $x$ e $y$ son las entradas vendidas cada día.
+\item Definir explícitamente variables y unidades en un problema de consumo eléctrico: "una familia paga \$120 por kWh consumido, más un cargo fijo de \$3.500 mensuales"; se modela $P(k) = 3.500 + 120k$, donde $k$ representa los kWh consumidos en el mes (número real no negativo).
+\item Traducir un enunciado que requiere una función evaluada en distintos puntos: "el saldo de una cuenta de ahorro que parte en \$50.000 y crece \$15.000 cada mes" se modela como $S(m) = 50.000+15.000m$, y se evalúa en $m=3$, $m=6$, etc., para conocer el saldo en distintos meses.
+\item Reconocer una restricción de dominio no evidente en el enunciado: al modelar "el número de buses necesarios para trasladar a $n$ estudiantes si cada bus lleva 45 personas" como $b(n) = \dfrac{n}{45}$, se debe redondear hacia arriba al entero más cercano, ya que no se puede usar una fracción de bus.
+\item Modelar un problema con una relación no lineal a partir de un enunciado verbal: "el área de un jardín cuadrado que se quiere ampliar aumentando cada lado en 3 metros" se traduce como $A(x)=(x+3)^2$, donde $x$ es el lado original del jardín, reconociendo que la relación entre el lado y el área no es lineal.
+\end{enumerate}
+
+\end{document}

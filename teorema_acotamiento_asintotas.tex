@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Teorema del acotamiento y asíntotas}
+
+\subsection*{Nivel Básico}
+
+Una \textbf{asíntota} es una línea recta a la que el gráfico de una función se acerca cada vez más, sin llegar a tocarla (o tocándola solo en puntos aislados lejos del comportamiento asintótico). El \textbf{teorema del acotamiento} (o del sándwich) permite calcular el límite de una función complicada "atrapándola" entre dos funciones más simples cuyo límite ya se conoce, cuando ambas se acercan al mismo valor.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El nivel de una batería que se descarga y se acerca a $0\%$ sin llegar nunca a ser negativo, comportándose como si $0$ fuera una asíntota.
+\item La velocidad terminal de un paracaidista, que aumenta cada vez menos hasta acercarse a un valor máximo constante sin sobrepasarlo.
+\item Si sabes que la cantidad de pan horneado siempre está entre la mitad y el doble de la cantidad de harina usada, y ambas cantidades se acercan a un mismo valor, la cantidad de pan también se acerca a ese valor (idea intuitiva del acotamiento).
+\item El precio de un dólar que fluctúa dentro de una banda pero se estabiliza cerca de un valor específico durante un periodo prolongado, comportándose como una asíntota horizontal.
+\item La distancia de un GPS a la ruta real que nunca supera cierto margen de error, y que se acerca a cero a medida que mejora la señal.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+El \textbf{teorema del acotamiento} establece: si $g(x)\leq f(x)\leq h(x)$ para todo $x$ cerca de $a$ (excepto posiblemente en $a$), y $\displaystyle\lim_{x\to a}g(x)=\displaystyle\lim_{x\to a}h(x)=L$, entonces $\displaystyle\lim_{x\to a}f(x)=L$ también. Este teorema es especialmente útil cuando la función original es difícil de evaluar directamente, pero se puede "atrapar" entre dos funciones conocidas. Se distinguen tres tipos de asíntotas: \textbf{vertical} ($x=a$, cuando $\displaystyle\lim_{x\to a^{\pm}}f(x)=\pm\infty$); \textbf{horizontal} ($y=L$, cuando $\displaystyle\lim_{x\to\pm\infty}f(x)=L$); y \textbf{oblicua} (una recta con pendiente distinta de cero, cuando el grado del numerador supera en exactamente uno al del denominador en una función racional).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (-4.3,0) -- (4.3,0) node[right] {$x$};
+\draw[->] (0,-3.3) -- (0,3.3) node[above] {$y$};
+\draw[dashed] (1.5,-3.3) -- (1.5,3.3);
+\draw[dashed] (-4.3,1.5) -- (4.3,1.5);
+\draw[thick,domain=-4:1.2,smooth,variable=\x] plot ({\x},{1.5+3/(\x-1.5)});
+\draw[thick,domain=1.8:4,smooth,variable=\x] plot ({\x},{1.5+3/(\x-1.5)});
+\node at (1.9,-2.8) {$x=1{,}5$};
+\node at (-3.5,1.9) {$y=1{,}5$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Aplicar el teorema del acotamiento a un límite trigonométrico clásico: demostrar que $\displaystyle\lim_{x\to0}x^2\text{sen}\left(\dfrac{1}{x}\right)=0$, usando que $-x^2\leq x^2\text{sen}\left(\dfrac{1}{x}\right)\leq x^2$, y que ambos límites extremos son $0$.
+\item Determinar la asíntota vertical de una función racional: para $f(x)=\dfrac{3}{x-5}$, la asíntota vertical es $x=5$, ya que el denominador se anula ahí.
+\item Determinar la asíntota horizontal de una función racional: para $f(x)=\dfrac{4x-1}{2x+3}$, calcular $\displaystyle\lim_{x\to\infty}f(x)=2$, indicando una asíntota horizontal en $y=2$.
+\item Determinar la asíntota oblicua de una función racional: para $f(x)=\dfrac{x^2+1}{x}$, dividir los polinomios da $f(x)=x+\dfrac{1}{x}$, por lo que la asíntota oblicua es $y=x$ (ya que el término $\frac{1}{x}$ se acerca a cero).
+\item Aplicar el teorema del acotamiento a un modelo de temperatura acotada: si la temperatura de un motor siempre está entre dos funciones conocidas que convergen al mismo valor a medida que pasa el tiempo, se concluye que la temperatura real también converge a ese valor.
+\item Identificar que una función no tiene asíntota horizontal: para $f(x)=x^2-3$, mostrar que $\displaystyle\lim_{x\to\infty}f(x)=+\infty$, por lo que no existe asíntota horizontal (la función crece indefinidamente).
+\item Relacionar el signo de los límites laterales con la posición de la curva respecto a la asíntota vertical: para $f(x)=\dfrac{1}{x-2}$, mostrar que la curva se acerca a $-\infty$ desde la izquierda de $x=2$ y a $+\infty$ desde la derecha, describiendo así su forma alrededor de la asíntota.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las asíntotas no solo describen el comportamiento de una función, sino que condicionan directamente la forma de su gráfico: cerca de una asíntota vertical, la curva se "dispara" hacia $+\infty$ o $-\infty$; cerca de una asíntota horizontal u oblicua, la curva se "aplana" y se acerca a esa recta sin cruzarla necesariamente en el comportamiento de largo plazo (aunque sí puede cruzarla en valores intermedios de $x$, lo cual es un error común asumir que nunca ocurre). El teorema del acotamiento es también la herramienta estándar para demostrar límites trigonométricos fundamentales, como $\displaystyle\lim_{x\to0}\dfrac{\text{sen}(x)}{x}=1$, que a su vez es la base para calcular derivadas de funciones trigonométricas más adelante.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Demostrar mediante el teorema del acotamiento (usando comparación de áreas geométricas en la circunferencia unitaria) que $\displaystyle\lim_{x\to0}\dfrac{\text{sen}(x)}{x}=1$, un resultado fundamental en el análisis de funciones trigonométricas.
+\item Mostrar que una función puede cruzar su asíntota horizontal: para $f(x)=\dfrac{\text{sen}(x)}{x}+2$ (que tiene asíntota horizontal en $y=2$ cuando $x\to\infty$), verificar que la función oscila cruzando el valor $2$ varias veces antes de estabilizarse cerca de él.
+\item Determinar el comportamiento completo de una función racional con los tres tipos de comportamiento asintótico combinados: analizar $f(x)=\dfrac{2x^2-3x+1}{x-4}$, identificando su asíntota vertical en $x=4$ y su asíntota oblicua (obtenida por división de polinomios).
+\item Aplicar el teorema del acotamiento en un contexto de control de calidad: si el error de un sensor siempre está acotado entre dos funciones que convergen a cero a medida que mejora la calibración, se garantiza que el error real también converge a cero.
+\item Analizar el efecto de una asíntota vertical en la validez de un modelo físico: en un modelo de fuerza gravitacional $F(r)=\dfrac{Gm_1m_2}{r^2}$, la asíntota vertical en $r=0$ no representa un fenómeno físico real, sino una limitación del modelo cuando la distancia entre los cuerpos se acerca a cero.
+\item Determinar las asíntotas de una función exponencial trasladada: para $f(x)=3e^{-x}+2$, mostrar que tiene una asíntota horizontal en $y=2$ cuando $x\to+\infty$, pero no tiene asíntota horizontal cuando $x\to-\infty$ (la función crece sin límite).
+\item Construir un contraejemplo que muestre por qué las hipótesis del teorema del acotamiento son necesarias: mostrar que si las funciones acotantes no convergen al mismo límite, no se puede concluir nada sobre el límite de la función atrapada entre ellas.
+\end{enumerate}
+
+\end{document}

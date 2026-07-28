@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Elementos básicos del modelaje: perímetro, área, volumen y área de superficie}
+
+\subsection*{Nivel Básico}
+
+El perímetro es la medida del contorno de una figura plana, es decir, cuánto mides si recorres su borde completo. El área es la medida de la superficie que ocupa una figura plana, es decir, cuánto espacio cubre. El volumen es la medida del espacio que ocupa un cuerpo en tres dimensiones, es decir, cuánto "cabe" dentro de él. El área de superficie de un sólido es la suma de las áreas de todas sus caras o de toda su superficie externa, como si se pudiera "desenvolver" el cuerpo y medir el papel que lo cubre.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Perímetro: la cantidad de reja necesaria para cercar completamente un sitio rectangular corresponde al perímetro del terreno.
+\item Área: la cantidad de cerámica necesaria para cubrir el piso de una cocina corresponde al área de esa habitación.
+\item Volumen: la cantidad de agua que cabe en un tambor cilíndrico de almacenamiento corresponde a su volumen.
+\item Área de superficie: la cantidad de papel de regalo necesaria para envolver completamente una caja de zapatos corresponde al área de superficie de esa caja.
+\item Perímetro versus área: la cantidad de cinta perimetral usada para delimitar una cancha de básquetbol es distinta de la cantidad de pintura necesaria para pintar toda la cancha.
+\item Volumen versus área de superficie: al comprar un refrigerador, la capacidad en litros indica su volumen interior, mientras que la lámina de acero necesaria para fabricarlo depende de su área de superficie.
+\item Contexto de mudanza: al calcular cuántas cajas de mudanza caben en un camión, se está comparando el volumen del camión con el volumen total de las cajas.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Cada magnitud tiene una unidad de medida asociada a su dimensión: el perímetro se mide en unidades de longitud (cm, m, km), el área en unidades de longitud al cuadrado (cm$^2$, m$^2$), y el volumen en unidades de longitud al cubo (cm$^3$, m$^3$, o en litros mediante la equivalencia $1\ \text{L} = 1.000\ \text{cm}^3$). El área de superficie, aunque se calcule sobre un cuerpo tridimensional, se expresa igualmente en unidades cuadradas, porque mide una superficie (bidimensional) y no un volumen. Distinguir correctamente la magnitud que corresponde a un problema es el primer paso para elegir la fórmula adecuada.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar la unidad correcta: al calcular cuánto cuesta cercar un parque de $40$ m de perímetro a \$3.500 el metro lineal, el resultado se obtiene multiplicando en unidades de longitud, no de área.
+\item Determinar la unidad correcta: al calcular cuánto cuesta pavimentar una cancha de $600\ \text{m}^2$ a \$8.000 el metro cuadrado, se trabaja con una magnitud de área.
+\item Convertir unidades de volumen: expresar la capacidad de una piscina de $50\ \text{m}^3$ en litros, usando $1\ \text{m}^3 = 1.000\ \text{L}$, obteniendo $50.000$ litros.
+\item Distinguir área de superficie de área simple: calcular cuánta lona se necesita para forrar completamente (sin tapa superior) un contenedor rectangular corresponde al área de superficie de sus caras, no solo al área de su base.
+\item Analizar una situación con las cuatro magnitudes: en la construcción de una piscina se necesita el perímetro para la reja de seguridad, el área de la base para el revestimiento del fondo, el volumen para calcular el agua necesaria, y el área de superficie interna para calcular la cerámica de las paredes y el fondo.
+\item Comparar dos figuras con el mismo perímetro pero distinta área: un rectángulo de $2\times8$ m tiene el mismo perímetro ($20$ m) que uno de $5\times5$ m, pero áreas distintas ($16\ \text{m}^2$ y $25\ \text{m}^2$ respectivamente).
+\item Comparar dos sólidos con el mismo volumen pero distinta área de superficie: dos envases con el mismo volumen pueden requerir distinta cantidad de material según su forma (uno más alargado y uno más compacto).
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Al modelar situaciones reales, es clave identificar cómo cambian estas magnitudes al escalar las dimensiones de una figura o cuerpo por un factor $k$: el perímetro escala linealmente ($k$ veces), el área escala cuadráticamente ($k^2$ veces), y el volumen (y con él, de forma indirecta, el área de superficie total) escala de forma distinta según la dimensión: el volumen lo hace cúbicamente ($k^3$ veces), mientras que el área de superficie lo hace cuadráticamente ($k^2$ veces), igual que el área simple. Esta diferencia de escalamiento tiene consecuencias prácticas importantes en el diseño y la optimización de modelos, y es una fuente común de errores conceptuales cuando se asume, incorrectamente, que todas las magnitudes escalan de la misma forma.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Analizar el error común de "duplicar el lado duplica el área": mostrar que si el lado de un cuadrado se duplica, el área no se duplica sino que se cuadruplica ($k^2=4$), usando como ejemplo ampliar una fotografía cuadrada al doble de tamaño.
+\item Modelar el efecto de escalar un sólido: si las dimensiones de una maqueta a escala $1:20$ de un edificio se multiplican por $20$ para obtener el edificio real, su volumen real es $20^3=8.000$ veces el volumen de la maqueta, no $20$ veces.
+\item Explicar la relación superficie-volumen en biología (aplicable a problemas de modelaje): a medida que un organismo crece, su volumen (y por tanto su masa) aumenta más rápido que su área de superficie, lo que afecta procesos como la pérdida de calor o el intercambio de oxígeno, y es una de las razones por las que los animales muy grandes tienen proporciones corporales distintas a los pequeños.
+\item Resolver un problema de optimización de material: entre varios diseños de un envase con el mismo volumen, determinar por qué la forma más compacta (más cercana a una esfera o un cubo) suele minimizar el área de superficie y, con ello, el costo de material.
+\item Modelar el costo total de construcción de una piscina considerando las cuatro magnitudes simultáneamente: el costo de la reja perimetral depende del perímetro, el costo del piso exterior depende del área del patio, el costo del agua depende del volumen, y el costo de la cerámica interior depende del área de superficie interna, mostrando que un solo proyecto puede requerir las cuatro magnitudes en simultáneo con fórmulas distintas.
+\item Analizar un caso de escalamiento no uniforme: si solo se aumenta la altura de un cilindro (manteniendo el radio fijo) el volumen escala linealmente con la altura, mientras que si se aumenta el radio (manteniendo la altura fija) el volumen escala cuadráticamente con el radio, mostrando que el escalamiento depende de qué dimensión específica cambia.
+\end{enumerate}
+
+\end{document}

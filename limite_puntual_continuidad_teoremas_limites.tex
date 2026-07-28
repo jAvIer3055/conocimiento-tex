@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Límite puntual, continuidad y teoremas de límites}
+
+\subsection*{Nivel Básico}
+
+El límite puntual de una función en un punto describe hacia qué valor se acerca la función justo alrededor de ese punto. Una función es \textbf{continua} en un punto si su gráfico se puede dibujar sin levantar el lápiz al pasar por ahí, es decir, si no hay saltos, huecos ni interrupciones. Intuitivamente, si el límite de una función en un punto coincide con el valor real de la función en ese punto, la función es continua ahí.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El precio de una bebida en un almacén es continuo respecto al tiempo mientras no cambia la tarifa, sin saltos abruptos.
+\item La altura de un ascensor mientras sube entre dos pisos es continua, ya que no "salta" de un piso a otro instantáneamente.
+\item La tarifa de un estacionamiento que cobra un valor fijo distinto después de cada media hora presenta una discontinuidad (un salto) en esos momentos.
+\item La temperatura de una ciudad a lo largo del día es continua, ya que no cambia de forma abrupta e instantánea de un valor a otro.
+\item El saldo de una tarjeta bip! es discontinuo en el instante exacto de cada recarga, ya que salta de golpe al monto recargado.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Una función $f$ es \textbf{continua en $x=a$} si se cumplen tres condiciones: (1) $f(a)$ está definido; (2) $\displaystyle\lim_{x\to a}f(x)$ existe; y (3) $\displaystyle\lim_{x\to a}f(x)=f(a)$. Si alguna de estas condiciones falla, la función es \textbf{discontinua} en $a$. Existen tres tipos principales de discontinuidad: \textbf{evitable} (el límite existe, pero no coincide con $f(a)$, o $f(a)$ no está definido — se puede "reparar" redefiniendo la función en ese punto); \textbf{de salto} (los límites laterales existen pero son distintos entre sí); e \textbf{infinita} (la función crece o decrece sin límite cerca del punto, asociada a una asíntota vertical).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[->] (-0.5,0) -- (5,0) node[right] {$x$};
+\draw[->] (0,-0.5) -- (0,3.5) node[above] {$y$};
+\draw[thick,domain=0.3:2,smooth,variable=\x] plot ({\x},{0.5*\x+0.5});
+\filldraw[fill=white] (2,1.5) circle (2pt);
+\filldraw (2,2.5) circle (2pt);
+\draw[thick,domain=2:4.5,smooth,variable=\x] plot ({\x},{0.5*\x+0.5});
+\node at (2,-0.4) {$a$};
+\node at (3.3,3.2) {discontinuidad evitable};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Verificar continuidad en un punto con las tres condiciones: para $f(x)=x^2+1$ en $x=2$, $f(2)=5$, $\displaystyle\lim_{x\to2}f(x)=5$, y ambos coinciden, por lo que $f$ es continua en $x=2$.
+\item Identificar una discontinuidad evitable: para $f(x)=\dfrac{x^2-4}{x-2}$ (con $x\neq2$), el límite cuando $x\to2$ es $4$, pero $f(2)$ no está definido, por lo que hay una discontinuidad evitable que se "repara" definiendo $f(2)=4$.
+\item Identificar una discontinuidad de salto: en una tarifa de estacionamiento que cobra \$1.000 hasta 30 minutos y \$2.000 apenas se supera ese tiempo, los límites laterales en el minuto 30 son distintos, generando un salto.
+\item Identificar una discontinuidad infinita: para $f(x)=\dfrac{1}{x-3}$, cuando $x\to3$ la función crece sin límite, generando una discontinuidad infinita asociada a una asíntota vertical en $x=3$.
+\item Reparar una discontinuidad evitable en un contexto de modelado: si un modelo de costo promedio $C(x)=\dfrac{500x}{x}$ no está definido en $x=0$ pero su límite ahí es $500$, se puede redefinir el modelo para incluir ese valor y hacerlo continuo.
+\item Determinar la continuidad de una función por tramos en el punto de empalme: para $f(x)=\begin{cases}2x & x<1\\x+1 & x\geq1\end{cases}$, verificar que ambos tramos dan $2$ en $x=1$, confirmando continuidad ahí.
+\item Analizar la continuidad de una función racional en su dominio: explicar que $f(x)=\dfrac{x+1}{x^2-1}$ es continua en todo su dominio (que excluye $x=1$ y $x=-1$), aunque presente discontinuidades en esos dos puntos excluidos.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+El \textbf{teorema de unicidad del límite} garantiza que, si el límite de una función en un punto existe, es único (no puede acercarse simultáneamente a dos valores distintos). El \textbf{teorema de continuidad de operaciones algebraicas} establece que la suma, resta, producto y cociente (donde el denominador no se anule) de funciones continuas en un punto son también continuas en ese punto, lo cual justifica formalmente por qué basta con evaluar directamente para calcular límites de funciones continuas (el "álgebra de límites" es, en el fondo, una consecuencia de estos teoremas). El \textbf{teorema de continuidad de la composición} establece que si $g$ es continua en $a$ y $f$ es continua en $g(a)$, entonces $f\circ g$ es continua en $a$. Estos teoremas evitan tener que calcular cada límite "desde cero" usando la definición formal.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Aplicar el teorema de continuidad de operaciones para justificar un cálculo directo: para $f(x)=3x^2-5x+2$ (suma y producto de funciones continuas), el teorema garantiza que $f$ es continua en todo $\mathbb{R}$, por lo que $\displaystyle\lim_{x\to4}f(x)=f(4)$ sin necesidad de otro procedimiento.
+\item Aplicar el teorema de continuidad de la composición: para $f(x)=\sqrt{x}$ (continua en $[0,+\infty)$) y $g(x)=x^2+1$ (continua en $\mathbb{R}$, con $g(x)\geq1>0$ siempre), concluir que $(f\circ g)(x)=\sqrt{x^2+1}$ es continua en todo $\mathbb{R}$.
+\item Demostrar que un cociente de funciones continuas puede fallar en un punto específico: aunque $f(x)=x+1$ y $g(x)=x-3$ son continuas en $\mathbb{R}$, el cociente $\dfrac{f(x)}{g(x)}$ solo es continuo en $\mathbb{R}\setminus\{3\}$, ya que $g(3)=0$.
+\item Analizar la continuidad de un modelo de temperatura por tramos usado en un sistema de calefacción automático, verificando en cada punto de cambio de tramo si se cumplen las tres condiciones de continuidad, y detectando posibles saltos que deban corregirse en el diseño del sistema.
+\item Justificar mediante el teorema de unicidad por qué un límite lateral distinto implica que el límite bilateral no existe: si $\displaystyle\lim_{x\to a^-}f(x)=L_1$ y $\displaystyle\lim_{x\to a^+}f(x)=L_2$ con $L_1\neq L_2$, el teorema de unicidad impide que ambos sean simultáneamente "el" límite en $a$, por lo que este no existe.
+\item Aplicar el teorema del valor intermedio (consecuencia de la continuidad) para justificar la existencia de una solución: si una función de ganancia es continua y cambia de signo entre dos niveles de producción, se garantiza que existe al menos un nivel de producción donde la ganancia es exactamente cero (punto de equilibrio).
+\item Analizar la continuidad de una función definida mediante un límite de otra: si $g(x)=\displaystyle\lim_{n\to\infty}f_n(x)$ para una sucesión de funciones continuas $f_n$, discutir por qué esto no garantiza automáticamente que $g$ sea continua, ilustrando con un ejemplo simple de funciones que se acercan gradualmente a una función escalonada.
+\end{enumerate}
+
+\end{document}

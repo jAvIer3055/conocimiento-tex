@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Matrices: operaciones, determinantes e inversa}
+
+\subsection*{Nivel Básico}
+
+Una matriz es una tabla ordenada de números, organizada en filas y columnas. El \textbf{orden} de una matriz indica cuántas filas y columnas tiene (por ejemplo, una matriz de $2\times3$ tiene 2 filas y 3 columnas). Las matrices se pueden sumar (sumando los números en la misma posición) y multiplicar por un número (multiplicando cada elemento por ese número), operaciones muy parecidas a las que ya se conocen con números comunes.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Una tabla con las ventas semanales de tres productos en dos sucursales de una tienda es una matriz de $2\times3$.
+\item Sumar dos matrices que representan las ventas de enero y febrero de una tienda da como resultado una matriz con las ventas totales de ambos meses.
+\item Multiplicar por un escalar: si una matriz de precios se debe actualizar con un alza general del $10\%$, se multiplica toda la matriz por $1{,}1$.
+\item Una matriz de $3\times3$ puede representar las distancias entre tres comunas de una región, organizadas en filas y columnas.
+\item Reconocer el orden de una matriz: una matriz que registra la temperatura de 5 ciudades durante 7 días tiene orden $5\times7$.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+La \textbf{multiplicación de matrices} $A\cdot B$ solo está definida si el número de columnas de $A$ coincide con el número de filas de $B$, y cada elemento del resultado se calcula multiplicando fila por columna y sumando los productos. El \textbf{determinante} es un número asociado a una matriz cuadrada. Para una matriz $2\times2$, $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$. Para una matriz $3\times3$, se puede calcular con la \textbf{regla de Sarrus}: repetir las dos primeras columnas a la derecha, sumar los productos de las diagonales descendentes y restar los productos de las diagonales ascendentes. Una matriz es \textbf{invertible} si y solo si su determinante es distinto de cero.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Multiplicar dos matrices simples: para $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ y $B=\begin{pmatrix}2&0\\1&2\end{pmatrix}$, calcular $A\cdot B=\begin{pmatrix}4&4\\10&8\end{pmatrix}$.
+\item Calcular un determinante $2\times2$: para $A=\begin{pmatrix}3&5\\2&4\end{pmatrix}$, $\det(A)=3(4)-5(2)=2$.
+\item Calcular un determinante $3\times3$ con la regla de Sarrus: para $A=\begin{pmatrix}1&2&3\\0&1&4\\5&6&0\end{pmatrix}$, sumar las diagonales descendentes ($0+40+0$) y restar las ascendentes ($15+24+0$), obteniendo $\det(A)=1$.
+\item Determinar si una matriz es invertible: para $A=\begin{pmatrix}2&4\\1&2\end{pmatrix}$, calcular $\det(A)=4-4=0$, por lo que $A$ no es invertible.
+\item Usar la multiplicación de matrices para calcular el costo total de una producción: si una matriz de cantidades producidas se multiplica por una matriz (o vector) de costos unitarios, el resultado es el costo total por producto.
+\item Calcular el determinante de una matriz diagonal: para $A=\begin{pmatrix}5&0\\0&3\end{pmatrix}$, $\det(A)=15$, mostrando que en una matriz diagonal el determinante es el producto de los elementos de la diagonal.
+\item Verificar que el orden de la multiplicación de matrices importa: para $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ y $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$, calcular $A\cdot B$ y $B\cdot A$ por separado y comprobar que dan resultados distintos.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+La \textbf{matriz inversa} $A^{-1}$ de una matriz cuadrada $A$ (con $\det(A)\neq0$) es la única matriz que cumple $A\cdot A^{-1}=A^{-1}\cdot A=I$ (la matriz identidad). Para una matriz $2\times2$, se calcula directamente como $A^{-1}=\dfrac{1}{\det(A)}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$. Para matrices de orden mayor, se puede calcular mediante la \textbf{matriz adjunta} (transpuesta de la matriz de cofactores) dividida por el determinante, o de forma más práctica mediante \textbf{eliminación de Gauss-Jordan}, aplicando operaciones de fila simultáneamente a $A$ y a la matriz identidad hasta transformar $A$ en $I$. Propiedades importantes del determinante incluyen $\det(A\cdot B)=\det(A)\cdot\det(B)$ y $\det(A^T)=\det(A)$ (la transpuesta tiene el mismo determinante).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular la inversa de una matriz $2\times2$: para $A=\begin{pmatrix}2&1\\1&-1\end{pmatrix}$ con $\det(A)=-3$, $A^{-1}=\dfrac{1}{-3}\begin{pmatrix}-1&-1\\-1&2\end{pmatrix}=\begin{pmatrix}\frac{1}{3}&\frac{1}{3}\\\frac{1}{3}&-\frac{2}{3}\end{pmatrix}$.
+\item Verificar que $A\cdot A^{-1}=I$: multiplicar la matriz original por la inversa calculada en el ejemplo anterior y comprobar que el resultado es la matriz identidad $2\times2$.
+\item Calcular la inversa de una matriz $3\times3$ usando Gauss-Jordan: partir de $[A|I]$ y aplicar operaciones de fila hasta obtener $[I|A^{-1}]$, mostrando el proceso completo paso a paso para una matriz de coeficientes de un sistema de mezclas.
+\item Verificar la propiedad del determinante de un producto: para $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ y $B=\begin{pmatrix}2&0\\1&1\end{pmatrix}$, comprobar que $\det(A\cdot B)=\det(A)\cdot\det(B)=1\times2=2$.
+\item Relacionar el determinante cero con un sistema sin solución única: mostrar que si la matriz de coeficientes de un sistema lineal tiene determinante cero, el sistema no puede resolverse con la regla de Cramer ni con la matriz inversa, y se debe analizar con Gauss si es incompatible o tiene infinitas soluciones.
+\item Aplicar la matriz inversa para resolver un sistema en un contexto de mezclas de fertilizantes: dado un sistema $3\times3$ que describe las proporciones de tres componentes, calcular la matriz inversa de los coeficientes y multiplicarla por el vector de resultados deseados para obtener las cantidades exactas.
+\item Analizar el efecto de una matriz de transformación en gráficos por computador: mostrar cómo multiplicar un vector de coordenadas por una matriz de rotación (usando determinante igual a $1$, lo que preserva áreas) transforma la posición de un punto en una animación 2D, y qué significaría un determinante distinto de $1$ para el escalamiento de la figura.
+\end{enumerate}
+
+\end{document}

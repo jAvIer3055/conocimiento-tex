@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Ecuaciones de la recta en el plano y en el espacio}
+
+\subsection*{Nivel Básico}
+
+Una recta es un conjunto infinito de puntos alineados que se extiende sin fin en dos direcciones. En el plano, una recta se puede describir con una ecuación simple que relaciona sus coordenadas $x$ e $y$. En el espacio, una recta también es un conjunto de puntos alineados, pero como hay tres coordenadas ($x,y,z$), se necesita más información para describirla completamente: no solo un punto, sino también hacia dónde "apunta" la recta.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item La trayectoria de un tren que avanza en línea recta entre dos estaciones se puede describir con la ecuación de una recta en el plano.
+\item El borde de una regla apoyada sobre una hoja de cuaderno representa una recta en el plano.
+\item El cable de un teleférico que sube en línea recta desde la base hasta la cima de un cerro representa una recta en el espacio, ya que también cambia de altura.
+\item La trayectoria de un rayo láser que viaja en línea recta desde un puntero hasta una pared representa una recta en el espacio si se considera su altura además de su posición horizontal.
+\item El borde de una arista de un edificio, visto en un modelo 3D de arquitectura, se representa como una recta en el espacio.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+En el \textbf{plano}, la recta se representa comúnmente en forma pendiente-intercepto $y=mx+n$, en forma punto-pendiente $y-y_1=m(x-x_1)$, o en forma general $Ax+By+C=0$. En el \textbf{espacio}, una recta queda determinada por un punto $P_0(x_0,y_0,z_0)$ y un vector director $\vec{d}=(d_1,d_2,d_3)$ que indica su dirección. Su \textbf{ecuación vectorial} es $(x,y,z) = (x_0,y_0,z_0) + t(d_1,d_2,d_3)$, con $t\in\mathbb{R}$ un parámetro. De ahí se obtienen las \textbf{ecuaciones paramétricas}: $x=x_0+td_1$, $y=y_0+td_2$, $z=z_0+td_3$. Si ningún $d_i$ es cero, se pueden combinar en las \textbf{ecuaciones simétricas}: $\dfrac{x-x_0}{d_1}=\dfrac{y-y_0}{d_2}=\dfrac{z-z_0}{d_3}$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Escribir la ecuación de una recta en el plano dado un punto y una pendiente: una calle que pasa por $(2,5)$ con pendiente $m=3$ tiene ecuación $y-5=3(x-2)$.
+\item Escribir la ecuación vectorial de la trayectoria recta de un dron: si parte del punto $(0,0,10)$ y se mueve en la dirección $\vec{d}=(2,1,-1)$, su ecuación vectorial es $(x,y,z)=(0,0,10)+t(2,1,-1)$.
+\item Obtener las ecuaciones paramétricas a partir de la vectorial: para la recta anterior, $x=2t$, $y=t$, $z=10-t$.
+\item Obtener las ecuaciones simétricas de una recta: si una recta pasa por $(1,2,3)$ con vector director $(2,4,1)$, sus ecuaciones simétricas son $\dfrac{x-1}{2}=\dfrac{y-2}{4}=\dfrac{z-3}{1}$.
+\item Determinar un punto de una recta dado el parámetro: para $(x,y,z)=(1,2,3)+t(2,4,1)$, evaluar en $t=2$ da el punto $(5,10,5)$.
+\item Encontrar el vector director de una recta a partir de dos puntos: si una recta pasa por $A(1,0,2)$ y $B(4,3,1)$, su vector director es $\vec{d}=B-A=(3,3,-1)$.
+\item Comparar la cantidad de información necesaria en cada caso: en el plano basta una pendiente y un punto (dos datos esenciales), mientras que en el espacio se necesita un punto y un vector director de tres componentes, porque hay más grados de libertad direccional.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Dos rectas en el espacio pueden ser \textbf{paralelas} (vectores directores proporcionales), \textbf{secantes} (se cruzan en un punto, vectores directores no proporcionales y las ecuaciones tienen solución común), o \textbf{alabeadas} (no paralelas y sin punto en común, situación que no puede ocurrir en el plano, donde dos rectas no paralelas siempre se cortan). Para determinar si dos rectas en el espacio son secantes o alabeadas, se igualan sus ecuaciones paramétricas y se analiza si el sistema resultante tiene solución. La distancia entre dos rectas paralelas, o entre dos rectas alabeadas, se puede calcular usando proyecciones y el producto vectorial de sus vectores directores.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar si dos rectas en el espacio son paralelas: la recta $L_1$ con vector director $(2,4,-2)$ y la recta $L_2$ con vector director $(1,2,-1)$ son paralelas, pues $(2,4,-2)=2(1,2,-1)$.
+\item Determinar si dos rectas son secantes: verificar si $L_1: (x,y,z)=(0,0,0)+t(1,1,0)$ y $L_2: (x,y,z)=(1,0,0)+s(0,1,0)$ se cruzan, igualando componentes y resolviendo el sistema para encontrar el punto de intersección $(1,1,0)$.
+\item Identificar rectas alabeadas en un contexto de trayectorias de vuelo: mostrar que las trayectorias de dos aviones a distinta altitud, con vectores directores no proporcionales y sin punto de cruce en las tres coordenadas simultáneamente, son alabeadas (no se cruzan ni son paralelas, aunque en una vista superior parezcan cruzarse).
+\item Comparar la representación algebraica de una misma recta en forma paramétrica y en forma simétrica, mostrando cómo eliminar el parámetro $t$ de las ecuaciones paramétricas conduce directamente a la forma simétrica.
+\item Calcular la distancia entre dos rectas paralelas que representan dos cables de un funicular, usando la proyección de un vector que une un punto de cada recta sobre la dirección perpendicular al vector director común.
+\item Explicar por qué en el plano no existen rectas alabeadas: justificar que dos rectas no paralelas en $\mathbb{R}^2$ siempre tienen exactamente un punto en común, a diferencia de $\mathbb{R}^3$, donde la dimensión adicional permite que dos rectas no paralelas "se esquiven" sin cruzarse.
+\item Determinar el ángulo entre dos rectas en el espacio usando sus vectores directores y el producto punto: calcular el ángulo entre las trayectorias de dos drones con vectores directores $(1,0,1)$ y $(0,1,1)$, usando $\cos\theta = \dfrac{\vec{d_1}\cdot\vec{d_2}}{\|\vec{d_1}\|\|\vec{d_2}\|}$.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Resolución de ecuaciones cuadráticas: selección del método adecuado}
+
+\subsection*{Nivel Básico}
+
+Una ecuación cuadrática es una igualdad donde la incógnita aparece elevada al cuadrado, como $x^2-5x+6=0$. Resolverla significa encontrar el o los valores de $x$ que la hacen verdadera. Una forma simple de resolverla es factorizando el lado izquierdo como producto de dos factores e igualando cada uno a cero, ya que si un producto es cero, al menos uno de los factores debe ser cero.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver $x^2-9=0$ factorizando como diferencia de cuadrados: $(x-3)(x+3)=0$, por lo que $x=3$ o $x=-3$.
+\item Resolver $x^2-5x+6=0$ factorizando: $(x-2)(x-3)=0$, por lo que $x=2$ o $x=3$, como calcular las dos dimensiones posibles de un terreno rectangular con área y perímetro dados.
+\item Resolver $x^2-7x=0$ factorizando por factor común: $x(x-7)=0$, por lo que $x=0$ o $x=7$.
+\item Resolver $x^2=25$ usando raíz cuadrada directa: $x=5$ o $x=-5$, como al calcular el lado de una cancha cuadrada de $25\ \text{m}^2$.
+\item Resolver un problema de altura de un objeto lanzado (simplificado): si $h(t)=t^2-4t=0$ describe cuándo un dron regresa al suelo, factorizando $t(t-4)=0$, el dron toca el suelo en $t=0$ y $t=4$ segundos.
+\item Resolver $x^2+4x+4=0$ reconociendo un trinomio cuadrado perfecto: $(x+2)^2=0$, por lo que $x=-2$ es la única solución (raíz doble).
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Toda ecuación cuadrática se puede escribir en la forma general $ax^2+bx+c=0$, con $a\neq0$. Existen tres métodos principales para resolverla: \textbf{factorización} (cuando el trinomio se factoriza fácilmente); \textbf{completar el cuadrado} (transformar la ecuación en $(x+p)^2=q$); y la \textbf{fórmula general}, $x = \dfrac{-b \pm \sqrt{b^2-4ac}}{2a}$, que funciona siempre. El valor $\Delta = b^2-4ac$ se llama discriminante: si $\Delta>0$ hay dos soluciones reales distintas; si $\Delta=0$ hay una solución real (raíz doble); si $\Delta<0$ no hay soluciones reales (las soluciones son complejas).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver usando la fórmula general: $2x^2-3x-5=0$. Con $a=2,b=-3,c=-5$: $\Delta=9+40=49$, luego $x=\dfrac{3\pm7}{4}$, dando $x=\dfrac{5}{2}$ o $x=-1$.
+\item Resolver completando el cuadrado: $x^2+6x+5=0$. Se reescribe como $x^2+6x+9=4$, es decir $(x+3)^2=4$, luego $x+3=\pm2$, dando $x=-1$ o $x=-5$.
+\item Analizar el discriminante sin resolver completamente: en $x^2-4x+4=0$, $\Delta = 16-16=0$, por lo que hay una única solución real ($x=2$).
+\item Determinar que no hay solución real: en $x^2+2x+5=0$, $\Delta = 4-20=-16 < 0$, por lo que no existen soluciones reales.
+\item Aplicar la fórmula general a un problema de trayectoria: la altura de un cohete de juguete sigue $h(t)=-5t^2+20t$; para saber cuándo $h(t)=15$, se resuelve $-5t^2+20t-15=0$, que simplificada es $t^2-4t+3=0$, dando $t=1$ y $t=3$ segundos.
+\item Elegir el método más eficiente según la estructura: para $x^2-121=0$ conviene usar raíz cuadrada directa ($x=\pm11$) en vez de la fórmula general, por ser más rápido.
+\item Aplicar la fórmula general a coeficientes no enteros: resolver $0{,}5x^2-x-4=0$, con $a=0{,}5,b=-1,c=-4$: $\Delta=1+8=9$, luego $x=\dfrac{1\pm3}{1}$, dando $x=4$ o $x=-2$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las relaciones de Vieta establecen que, para $ax^2+bx+c=0$ con raíces $x_1,x_2$, se cumple $x_1+x_2=-\dfrac{b}{a}$ y $x_1 x_2=\dfrac{c}{a}$, lo que permite construir ecuaciones a partir de sus raíces o verificar soluciones sin resolver completamente. Cuando $\Delta<0$, las soluciones son números complejos conjugados de la forma $x=\dfrac{-b}{2a}\pm\dfrac{\sqrt{-\Delta}}{2a}i$. En problemas de optimización, la ecuación cuadrática se relaciona con el vértice de la parábola asociada, $x_v=-\dfrac{b}{2a}$, que entrega el máximo o mínimo del modelo. La elección eficiente del método (factorización rápida, completar cuadrado o fórmula general) depende de reconocer patrones en los coeficientes antes de aplicar el procedimiento más largo.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Aplicar las relaciones de Vieta: sin resolver la ecuación, determinar la suma y el producto de las raíces de $3x^2-12x+5=0$: $x_1+x_2 = \dfrac{12}{3}=4$ y $x_1x_2=\dfrac{5}{3}$.
+\item Construir una ecuación cuadrática a partir de sus raíces: si se busca una ecuación cuyas soluciones sean $x_1=2$ y $x_2=-5$, se usa $x^2-(x_1+x_2)x+x_1x_2=0$, obteniendo $x^2+3x-10=0$.
+\item Resolver una ecuación con soluciones complejas: $x^2+2x+10=0$ tiene $\Delta=4-40=-36$, por lo que $x=\dfrac{-2\pm6i}{2}=-1\pm3i$.
+\item Optimizar el ingreso de un emprendimiento escolar: si el ingreso por venta de pulseras sigue $I(p)=-10p^2+300p$ (con $p$ el precio unitario), el precio óptimo es $p_v=-\dfrac{300}{2(-10)}=15$, maximizando el ingreso.
+\item Elegir estratégicamente el método: para $x^2-2\sqrt{5}x+5=0$, reconocer que corresponde a un trinomio cuadrado perfecto, $(x-\sqrt{5})^2=0$, evitando el uso innecesario de la fórmula general con radicales dentro de radicales.
+\item Analizar una familia de ecuaciones con parámetro: determinar para qué valores de $k$ la ecuación $x^2-4x+k=0$ tiene dos soluciones reales distintas, exigiendo $\Delta=16-4k>0$, es decir $k<4$.
+\item Relacionar el discriminante con la gráfica de la parábola: explicar que si $\Delta>0$ la parábola corta al eje $x$ en dos puntos, si $\Delta=0$ es tangente al eje $x$ en el vértice, y si $\Delta<0$ no toca el eje $x$, usando como ejemplo la trayectoria de un balón de fútbol en distintos lanzamientos.
+\end{enumerate}
+
+\end{document}

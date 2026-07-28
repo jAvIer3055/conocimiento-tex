@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Definición formal de límite (épsilon-delta)}
+
+\subsection*{Nivel Básico}
+
+Decir que una función "se acerca" a un valor cuando $x$ se acerca a otro punto es una idea intuitiva, pero para que sea una definición matemática precisa, se necesita explicar exactamente qué significa "tan cerca como se quiera". La definición formal de límite dice que, sin importar qué tan pequeño sea el margen de error que se exija en la salida, siempre se puede encontrar un margen de tolerancia correspondiente en la entrada que lo garantice.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Una máquina de una fábrica de tornillos debe fabricar piezas con un diámetro de exactamente 5 mm, pero se acepta un margen de error de fabricación: mientras más estricto sea ese margen, más precisa debe ser la máquina.
+\item Un GPS asegura una precisión "tan buena como se necesite" ajustando la calidad de la señal: para exigir menos de 1 metro de error, se requiere una señal más estable que para aceptar 10 metros de error.
+\item Al llenar un vaso con agua hasta una marca exacta, mientras más precisa se quiera la marca, más lento y cuidadoso debe ser el proceso de llenado.
+\item Un termostato mantiene la temperatura de una habitación "cerca" de los 22°C: si se exige mayor precisión (menos variación permitida), el sistema debe reaccionar con ajustes más frecuentes y pequeños.
+\item Al estacionar un auto "cerca" del borde de la vereda, mientras más exacta se quiera la distancia, más cuidado y control se necesita al maniobrar.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+La definición formal establece: $\displaystyle\lim_{x\to a}f(x)=L$ si para todo $\varepsilon>0$ (el margen de error permitido en la salida) existe un $\delta>0$ (el margen de tolerancia en la entrada) tal que, siempre que $0<|x-a|<\delta$, se cumple $|f(x)-L|<\varepsilon$. En palabras: no importa cuán pequeño se elija $\varepsilon$, siempre se puede encontrar un $\delta$ que garantice que, si $x$ está lo bastante cerca de $a$ (pero no exactamente en $a$), entonces $f(x)$ estará tan cerca de $L$ como se pidió. Para funciones lineales, encontrar $\delta$ en función de $\varepsilon$ es directo, ya que la relación entre la distancia de entrada y de salida es proporcional.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-0.3,0) -- (5.3,0) node[right] {$x$};
+\draw[->] (0,-0.3) -- (0,4.3) node[above] {$y$};
+\draw[domain=0.3:4.8,smooth,variable=\x,thick] plot ({\x},{0.6*\x+0.5});
+\draw[dashed] (2.5,0) -- (2.5,2);
+\draw[dashed] (0,2) -- (2.5,2);
+\draw[dashed] (1.7,0) -- (1.7,1.52);
+\draw[dashed] (3.3,0) -- (3.3,2.48);
+\draw[dashed] (0,1.52) -- (5.3,1.52);
+\draw[dashed] (0,2.48) -- (5.3,2.48);
+\node at (2.5,-0.3) {$a$};
+\node[left] at (0,2) {$L$};
+\node at (1.7,-0.3) {$a-\delta$};
+\node at (3.3,-0.3) {$a+\delta$};
+\node[left] at (0,1.52) {$L-\varepsilon$};
+\node[left] at (0,2.48) {$L+\varepsilon$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Encontrar $\delta$ para un $\varepsilon$ dado en una función lineal: para $f(x)=2x+1$, $\displaystyle\lim_{x\to3}f(x)=7$; dado $\varepsilon=0{,}1$, se busca $\delta$ tal que $|2x+1-7|<0{,}1$, es decir $|2(x-3)|<0{,}1$, lo que da $\delta=0{,}05$.
+\item Encontrar una fórmula general de $\delta$ en términos de $\varepsilon$: para $f(x)=2x+1$ en general, de $|2(x-3)|<\varepsilon$ se obtiene $|x-3|<\dfrac{\varepsilon}{2}$, por lo que $\delta=\dfrac{\varepsilon}{2}$ funciona para cualquier $\varepsilon>0$.
+\item Verificar la definición con un valor numérico concreto: comprobar que si $|x-3|<0{,}05$ (es decir, $x\in(2{,}95,3{,}05)$), entonces $f(x)=2x+1$ está efectivamente en $(6{,}9,7{,}1)$, dentro del margen de $\varepsilon=0{,}1$ alrededor de $L=7$.
+\item Encontrar $\delta$ para una función afín distinta: para $f(x)=-3x+4$, $\displaystyle\lim_{x\to2}f(x)=-2$; despejar de $|-3(x-2)|<\varepsilon$ da $\delta=\dfrac{\varepsilon}{3}$.
+\item Interpretar el rol de $\varepsilon$ y $\delta$ en un contexto de control de calidad: si $\varepsilon$ representa la tolerancia máxima aceptable en el diámetro de una pieza fabricada, $\delta$ representa qué tan preciso debe ser el ajuste de la máquina (la variable de entrada) para garantizar esa tolerancia en la salida.
+\item Mostrar que un $\delta$ más pequeño también es válido: si $\delta=0{,}05$ funciona para cierto $\varepsilon$, verificar que cualquier $\delta'<0{,}05$ también cumple la definición, ilustrando que $\delta$ no es único, solo se necesita que exista alguno.
+\item Aplicar la definición a una función con pendiente negativa en un modelo de temperatura: para $T(t)=-2t+30$ (temperatura que baja con el tiempo), determinar el $\delta$ necesario para garantizar que la temperatura esté dentro de $0{,}5°C$ del valor esperado en un instante dado.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Para funciones no lineales, encontrar $\delta$ en función de $\varepsilon$ requiere manipular algebraicamente la desigualdad $|f(x)-L|<\varepsilon$, a menudo acotando primero una parte de la expresión con un valor fijo (restringiendo $\delta$ a ser, por ejemplo, menor o igual a $1$) para simplificar el análisis. La definición formal también permite demostrar rigurosamente por qué ciertos límites \textbf{no existen}: si para algún $\varepsilon_0>0$ específico no existe ningún $\delta>0$ que garantice la condición requerida (por ejemplo, porque la función oscila o tiene un salto), se concluye formalmente que el límite no existe. Las propiedades del álgebra de límites (suma, producto, cociente) y el teorema del acotamiento, presentados antes de forma intuitiva u operativa, se pueden demostrar formalmente a partir de esta definición mediante manipulaciones cuidadosas de desigualdades.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Demostrar un límite cuadrático usando la definición formal: para $f(x)=x^2$, demostrar que $\displaystyle\lim_{x\to3}x^2=9$, acotando primero $|x+3|$ suponiendo $\delta\leq1$ (lo que implica $x\in(2,4)$, y por lo tanto $|x+3|<7$), y luego eligiendo $\delta=\min\left(1,\dfrac{\varepsilon}{7}\right)$.
+\item Demostrar formalmente que un límite no existe usando la definición: para $f(x)=\dfrac{|x|}{x}$ en $x=0$, mostrar que para $\varepsilon_0=1$ no existe ningún $\delta>0$ que garantice $|f(x)-L|<1$ simultáneamente para valores de $x$ a ambos lados de $0$, sin importar qué candidato a límite $L$ se proponga.
+\item Demostrar la propiedad de la suma del álgebra de límites usando épsilon-delta: si $\displaystyle\lim_{x\to a}f(x)=L$ y $\displaystyle\lim_{x\to a}g(x)=M$, demostrar que $\displaystyle\lim_{x\to a}[f(x)+g(x)]=L+M$, usando $\dfrac{\varepsilon}{2}$ para cada función y combinando ambos $\delta$ con el mínimo entre ellos.
+\item Demostrar un límite de una función racional simple usando la definición formal: para $f(x)=\dfrac{1}{x}$, demostrar que $\displaystyle\lim_{x\to2}\dfrac{1}{x}=\dfrac{1}{2}$, acotando el denominador suponiendo $\delta\leq1$ y manipulando la desigualdad resultante.
+\item Aplicar la definición formal para justificar rigurosamente el teorema del acotamiento: mostrar cómo, si $g(x)\leq f(x)\leq h(x)$ y ambas funciones extremas satisfacen la definición épsilon-delta para el mismo límite $L$, se deduce que $f(x)$ también la satisface.
+\item Analizar la definición formal de límite lateral: adaptar la definición épsilon-delta para $\displaystyle\lim_{x\to a^+}f(x)=L$, restringiendo la condición a $a<x<a+\delta$ en vez de $0<|x-a|<\delta$, y aplicarla a una función con una discontinuidad de salto conocida.
+\item Reflexionar sobre la utilidad práctica de la definición formal frente al cálculo operativo: explicar por qué, aunque en la práctica se usan reglas de álgebra de límites y factorización para calcular límites rápidamente, la definición épsilon-delta es la que garantiza que esas reglas sean matemáticamente válidas y no solo "funcionen por casualidad".
+\end{enumerate}
+
+\end{document}

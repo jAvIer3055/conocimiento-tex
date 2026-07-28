@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Regla de tres simple}
+
+\subsection*{Nivel Básico}
+
+La regla de tres simple sirve para encontrar un valor desconocido cuando se conoce la relación entre dos cantidades y se tiene un tercer dato relacionado con una de ellas. Se usa mucho para calcular precios, tiempos, cantidades de ingredientes o distancias. Se plantea como una comparación entre dos situaciones: "si tanto cuesta o dura esto, ¿cuánto cuesta o dura aquello?".
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Si $3$ empanadas cuestan \$4.500, ¿cuánto cuestan $5$ empanadas? $\dfrac{4.500}{3}\times 5 = 7.500$ pesos.
+\item Si con $2$ litros de bencina un auto recorre $24$ km, ¿cuántos km recorre con $5$ litros? $\dfrac{24}{2}\times 5 = 60$ km.
+\item Una receta para $4$ personas usa $200$ g de arroz. ¿Cuánto arroz se necesita para $6$ personas? $\dfrac{200}{4}\times 6 = 300$ g.
+\item Si $1$ GB de datos móviles cuesta \$500, ¿cuánto cuestan $3{,}5$ GB? $500\times 3{,}5 = 1.750$ pesos.
+\item Un bus recorre $90$ km en $1$ hora. ¿Cuántos km recorre en $2{,}5$ horas manteniendo la misma velocidad? $90\times 2{,}5 = 225$ km.
+\item Si $10$ stickers de WhatsApp ocupan $2$ MB, ¿cuántos MB ocupan $25$ stickers? $\dfrac{2}{10}\times 25 = 5$ MB.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+La regla de tres simple relaciona dos magnitudes $A$ y $B$ mediante una proporción $\dfrac{a_1}{b_1} = \dfrac{a_2}{b_2}$, de donde se despeja el valor desconocido $x$. Existen dos tipos: \textbf{directa}, cuando ambas magnitudes aumentan o disminuyen en la misma proporción ($a_1 b_2 = a_2 b_1$, o bien $x = \dfrac{a_2 \times b_1}{a_1}$); e \textbf{inversa}, cuando al aumentar una magnitud la otra disminuye proporcionalmente ($a_1 b_1 = a_2 b_2$, o bien $x = \dfrac{a_1 \times b_1}{a_2}$). Es clave identificar primero si la relación entre las magnitudes es directa o inversa antes de plantear la ecuación.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item (Directa) Un influencer gana \$120.000 por cada $10.000$ vistas en un video patrocinado. ¿Cuánto gana con $35.000$ vistas? $x = \dfrac{35.000\times 120.000}{10.000} = 420.000$ pesos.
+\item (Inversa) Si $4$ trabajadores terminan una pega de jardinería en $6$ horas, ¿cuánto tiempo tardarían $8$ trabajadores al mismo ritmo? $x = \dfrac{4\times 6}{8} = 3$ horas.
+\item (Directa) Un auto gasta $7$ litros cada $100$ km. ¿Cuántos litros gasta en un viaje de $350$ km? $x = \dfrac{350\times 7}{100} = 24{,}5$ litros.
+\item (Inversa) A mayor velocidad, menor tiempo de viaje: si a $80$ km/h un trayecto toma $3$ horas, ¿cuánto toma a $120$ km/h? $x = \dfrac{80\times 3}{120} = 2$ horas.
+\item (Directa) Una impresora 3D imprime $15$ g de filamento en $20$ minutos. ¿Cuántos minutos toma imprimir una pieza de $54$ g? $x = \dfrac{54\times 20}{15} = 72$ minutos.
+\item (Inversa) Un estanque se llena en $5$ horas con $2$ llaves abiertas. ¿En cuánto tiempo se llena con $5$ llaves iguales? $x = \dfrac{2\times 5}{5} = 2$ horas.
+\item Identificar el tipo de relación antes de calcular: al comprar más entradas para un concierto, el costo total sube (directa), pero si más personas se reparten el costo total de un arriendo de bus, cada una paga menos (inversa).
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+La regla de tres simple es un caso particular de proporcionalidad entre dos variables. En la proporcionalidad directa, $\dfrac{A}{B} = k$ (constante), lo que gráficamente corresponde a una recta que pasa por el origen con pendiente $k$. En la proporcionalidad inversa, $A \times B = k$, lo que corresponde a una hipérbola. Formalmente, si $y = kx$ (directa) o $y = \dfrac{k}{x}$ (inversa), la regla de tres simple consiste en determinar $k$ con el primer par de datos y evaluarlo en el segundo. Es fundamental distinguir estos casos de relaciones no proporcionales, donde una simple regla de tres lleva a errores, como situaciones con costos fijos, rendimientos decrecientes o relaciones cuadráticas.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar la constante de proporcionalidad $k$ en el consumo eléctrico: si $3$ horas de un notebook consumen $0{,}15$ kWh, entonces $k = \dfrac{0{,}15}{3} = 0{,}05$ kWh/hora, y se puede predecir el consumo para cualquier cantidad de horas con $y = 0{,}05x$.
+\item Reconocer un caso donde la regla de tres simple falla: un plan de internet cuesta \$15.000 por $20$ GB más un cargo fijo de \$5.000. No es correcto decir que $40$ GB cuestan \$30.000, porque el cargo fijo rompe la proporcionalidad directa; el modelo real es $y = 5.000 + 500x$ (con $x$ en GB).
+\item Aplicar proporcionalidad inversa a la ley de Boyle (física-química): a temperatura constante, $P_1 V_1 = P_2 V_2$. Si un gas ocupa $2$ L a $1$ atm, ¿qué volumen ocupará a $4$ atm? $V_2 = \dfrac{1\times 2}{4} = 0{,}5$ L.
+\item Comparar escalas de mapas (proporcionalidad directa): en un mapa con escala $1:50.000$, una distancia de $3{,}2$ cm representa $3{,}2 \times 50.000 = 160.000$ cm $= 1{,}6$ km en la realidad.
+\item Detectar una relación cuadrática disfrazada de regla de tres: el área de un panel solar cuadrado no es directamente proporcional a su lado, sino a su lado al cuadrado. Si un panel de lado $1$ m genera $1$ kWh, uno de lado $2$ m no genera $2$ kWh sino $4$ kWh (área $=$ lado$^2$), un error común al aplicar regla de tres simple donde corresponde una relación cuadrática.
+\item Modelar rendimiento decreciente: contratar $2$ programadores termina un proyecto en $10$ días, pero contratar $20$ no lo termina en $1$ día, porque la coordinación y la comunicación introducen ineficiencias (ley de Brooks), invalidando la proporcionalidad inversa pura para valores extremos.
+\item Verificar consistencia dimensional al plantear la proporción: al comparar velocidad de descarga de internet, asegurarse de que las unidades sean equivalentes (Mbps versus MB/s) antes de aplicar $x = \dfrac{a_2\times b_1}{a_1}$, ya que $1$ MB/s $= 8$ Mbps, y omitir esta conversión genera un error de factor $8$.
+\end{enumerate}
+
+\end{document}

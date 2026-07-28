@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Operaciones con expresiones racionales: suma, resta, multiplicación y división}
+
+\subsection*{Nivel Básico}
+
+Una expresión racional es una fracción donde el numerador y/o el denominador son expresiones algebraicas, como $\dfrac{x+2}{x-3}$. Se operan de forma parecida a las fracciones numéricas: para sumar o restar se necesita un denominador común, y para multiplicar o dividir se trabaja directamente con numeradores y denominadores. Un cuidado especial es que el denominador nunca puede ser igual a cero.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Reconocer una expresión racional: el costo promedio por persona de arrendar una cabaña en Pucón se modela como $\dfrac{80.000}{x}$, donde $x$ es el número de personas.
+\item Suma con igual denominador: sumar $\dfrac{3}{x} + \dfrac{2}{x} = \dfrac{5}{x}$.
+\item Multiplicación simple: multiplicar $\dfrac{2}{x}\times\dfrac{x}{5} = \dfrac{2x}{5x} = \dfrac{2}{5}$ (simplificando, con $x\neq0$).
+\item División simple: dividir $\dfrac{4}{x}\div\dfrac{2}{x} = \dfrac{4}{x}\times\dfrac{x}{2} = 2$.
+\item Identificar una restricción: en $\dfrac{5}{x-2}$, el valor $x=2$ no está permitido porque el denominador se anularía.
+\item Simplificar una expresión racional factorizando: simplificar $\dfrac{2x}{4x^2} = \dfrac{1}{2x}$ (con $x\neq0$), como al repartir un presupuesto de campaña escolar entre distintas cantidades de estudiantes.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Para sumar o restar expresiones racionales con distinto denominador, se calcula el mínimo común múltiplo (m.c.m.) de los denominadores, se amplifica cada fracción y se suman o restan los numeradores: $\dfrac{a}{b} \pm \dfrac{c}{d} = \dfrac{ad \pm bc}{bd}$ (o usando el m.c.m. si los denominadores comparten factores). Para multiplicar, se multiplican numeradores entre sí y denominadores entre sí: $\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{ac}{bd}$. Para dividir, se multiplica por el recíproco: $\dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{a}{b}\cdot\dfrac{d}{c}$. Antes de operar, conviene factorizar numeradores y denominadores para simplificar y para determinar correctamente las restricciones del dominio (valores que anulan algún denominador).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Sumar con distinto denominador: calcular $\dfrac{3}{x} + \dfrac{2}{x+1}$. El común denominador es $x(x+1)$: $\dfrac{3(x+1)+2x}{x(x+1)} = \dfrac{5x+3}{x(x+1)}$, con restricciones $x\neq0$ y $x\neq-1$.
+\item Restar expresiones racionales: calcular $\dfrac{5}{x-2} - \dfrac{3}{x+2} = \dfrac{5(x+2)-3(x-2)}{(x-2)(x+2)} = \dfrac{2x+16}{x^2-4}$.
+\item Multiplicar y simplificar factorizando: calcular $\dfrac{x^2-9}{x} \times \dfrac{2}{x+3} = \dfrac{(x-3)(x+3)}{x}\times\dfrac{2}{x+3} = \dfrac{2(x-3)}{x}$.
+\item Dividir expresiones racionales con factorización: calcular $\dfrac{x^2-4}{x+1} \div \dfrac{x-2}{x+1} = \dfrac{(x-2)(x+2)}{x+1}\times\dfrac{x+1}{x-2} = x+2$.
+\item Determinar restricciones del dominio antes de simplificar: en $\dfrac{x^2-1}{(x-1)(x+3)}$, aunque se simplifique a $\dfrac{x+1}{x+3}$, sigue existiendo la restricción $x\neq1$ además de $x\neq-3$.
+\item Modelar un problema de rendimiento con expresiones racionales: si un trabajador hace un jardín en $x$ horas y otro en $x+2$ horas, el trabajo combinado por hora es $\dfrac{1}{x}+\dfrac{1}{x+2} = \dfrac{2x+2}{x(x+2)}$.
+\item Simplificar una tarifa combinada de transporte: si la tarifa de un viaje compartido es $\dfrac{C}{n} + \dfrac{p}{n}$ (costo base más peaje repartido entre $n$ personas), se simplifica a $\dfrac{C+p}{n}$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las fracciones complejas (fracciones dentro de fracciones) se resuelven simplificando primero numerador y denominador por separado, o multiplicando todo por el m.c.m. de los denominadores internos. En problemas aplicados, es fundamental determinar el dominio de la expresión racional resultante antes de simplificar, ya que la simplificación algebraica puede "ocultar" restricciones que siguen siendo válidas para la expresión original. Las operaciones con expresiones racionales se usan además para resolver ecuaciones racionales, donde se debe verificar que las soluciones obtenidas no sean valores excluidos del dominio (soluciones extrañas).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Simplificar una fracción compleja: simplificar $\dfrac{\dfrac{1}{x}+\dfrac{1}{y}}{\dfrac{1}{x}-\dfrac{1}{y}}$ multiplicando numerador y denominador por $xy$: se obtiene $\dfrac{y+x}{y-x}$.
+\item Resolver una ecuación racional aplicada a velocidades de descarga de internet: $\dfrac{1}{x} + \dfrac{1}{x+3} = \dfrac{1}{2}$ (dos conexiones que juntas tardan 2 horas en descargar un archivo), llevando a una ecuación cuadrática tras multiplicar por el m.c.m.
+\item Detectar una solución extraña: al resolver $\dfrac{x}{x-1} = \dfrac{1}{x-1}+1$, se obtiene algebraicamente $x=1$, pero ese valor no es válido pues anula los denominadores originales, por lo que la ecuación no tiene solución.
+\item Simplificar una fracción compleja con expresiones factorizables: simplificar $\dfrac{\dfrac{x^2-1}{x}}{\dfrac{x+1}{x^2}}$, transformando la división en multiplicación por el recíproco: $\dfrac{(x-1)(x+1)}{x}\times\dfrac{x^2}{x+1} = x(x-1)$.
+\item Modelar y simplificar el costo marginal promedio en microeconomía escolar: si el costo total de producir $x$ poleras es $C(x)=500x+20.000$, el costo promedio por polera es $\dfrac{C(x)}{x} = 500 + \dfrac{20.000}{x}$, y se analiza su comportamiento cuando $x$ crece.
+\item Combinar suma, resta y multiplicación en una sola expresión: simplificar $\left(\dfrac{1}{x-2}-\dfrac{1}{x+2}\right)\times\dfrac{x^2-4}{4}$, obteniendo $\dfrac{4}{x^2-4}\times\dfrac{x^2-4}{4}=1$ (con las restricciones $x\neq2$ y $x\neq-2$).
+\item Analizar el comportamiento de una expresión racional cuando el denominador se aproxima a cero: en $\dfrac{100}{x-5}$, describir por qué el valor de la expresión crece indefinidamente en magnitud cuando $x$ se acerca a $5$, relacionando esto con la restricción del dominio y el comportamiento asintótico.
+\end{enumerate}
+
+\end{document}

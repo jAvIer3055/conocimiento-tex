@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Principio de inducción matemática}
+
+\subsection*{Nivel Básico}
+
+La inducción matemática es un método para demostrar que una propiedad se cumple para todos los números naturales, sin tener que comprobarla uno por uno (lo cual sería imposible, ya que son infinitos). Funciona como una fila de fichas de dominó: si se demuestra que la primera ficha cae, y que cada ficha al caer hace caer a la siguiente, entonces se puede concluir que todas las fichas caerán. En matemáticas esto significa: primero se comprueba que la propiedad es verdadera para el primer caso (por ejemplo, $n=1$), y luego se demuestra que si es verdadera para un caso cualquiera, también lo es para el siguiente.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Analogía del dominó: si empujas la primera ficha de una larga fila y cada ficha está lo bastante cerca de la siguiente, todas caerán, sin importar cuántas fichas haya.
+\item Efecto contagio en redes sociales: si el primer usuario comparte una publicación, y cada usuario que la ve la comparte con al menos otro, la publicación eventualmente llega a todos.
+\item Escalera infinita: si sabes subir el primer escalón y sabes que, parado en cualquier escalón, puedes subir al siguiente, puedes llegar a cualquier escalón de la escalera.
+\item Suma de los primeros números naturales: comprobar para $n=1$ que $1 = \frac{1\cdot 2}{2}$, y luego confiar en que la fórmula $\frac{n(n+1)}{2}$ funciona para todo $n$ siguiendo el mismo patrón de "paso a paso".
+\item Torneo de eliminación: si el primer partido se juega según las reglas, y cada partido jugado garantiza que el siguiente también se juegue según las mismas reglas, todos los partidos del torneo cumplirán las reglas.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Formalmente, el principio de inducción matemática establece que, para demostrar que una propiedad $P(n)$ es verdadera para todo $n \in \mathbb{N}$ (o para todo $n \geq n_0$), basta con probar dos cosas: (1) \textbf{Caso base}: $P(n_0)$ es verdadera; (2) \textbf{Paso inductivo}: para todo $k \geq n_0$, si $P(k)$ es verdadera (hipótesis inductiva), entonces $P(k+1)$ también es verdadera. Si ambas condiciones se cumplen, se concluye que $P(n)$ es verdadera para todo $n \geq n_0$. Este principio es equivalente al principio de buen orden de $\mathbb{N}$ (todo subconjunto no vacío de $\mathbb{N}$ tiene un elemento mínimo).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Demostrar que $1+2+\cdots+n = \dfrac{n(n+1)}{2}$ para todo $n \geq 1$. Caso base $n=1$: $1 = \frac{1\cdot 2}{2}$, cierto. Paso inductivo: suponiendo $1+\cdots+k = \frac{k(k+1)}{2}$, se suma $(k+1)$ a ambos lados y se obtiene $\frac{k(k+1)}{2}+(k+1) = \frac{(k+1)(k+2)}{2}$, que es la fórmula para $k+1$.
+\item Demostrar que $2^n > n$ para todo $n \geq 1$. Caso base: $2^1=2>1$. Paso inductivo: si $2^k > k$, entonces $2^{k+1} = 2\cdot 2^k > 2k \geq k+1$ (para $k\geq 1$).
+\item Demostrar que $n^3 - n$ es divisible por 3 para todo $n \geq 1$. Caso base: $1^3-1=0$, divisible por 3. Paso inductivo: $(k+1)^3-(k+1) = k^3-k+3k^2+3k$, y como $k^3-k$ es divisible por 3 por hipótesis, y $3k^2+3k$ también lo es, la suma lo es.
+\item Demostrar la suma de los primeros $n$ números impares: $1+3+5+\cdots+(2n-1) = n^2$. Caso base $n=1$: $1=1^2$. Paso inductivo: sumando $(2k+1)$ a $k^2$ se obtiene $(k+1)^2$.
+\item Demostrar que el número de "me gusta" acumulados si cada día se duplican desde 1 sigue la fórmula $2^n - 1$ tras $n$ días de crecimiento acumulado, verificando el caso base y el paso inductivo con la misma estructura de suma geométrica.
+\item Demostrar la desigualdad de Bernoulli para exponente entero: $(1+x)^n \geq 1+nx$ para $x > -1$ y $n \geq 1$, usando el paso inductivo $(1+x)^{k+1} = (1+x)(1+x)^k \geq (1+x)(1+kx)$ y expandiendo.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Existen variantes del principio de inducción. La \textbf{inducción fuerte} (o completa) permite suponer que $P(m)$ es verdadera para todo $m$ con $n_0 \leq m \leq k$, no solo para $m=k$, y a partir de eso demostrar $P(k+1)$; es especialmente útil cuando una propiedad depende de más de un término anterior, como en sucesiones recursivas. La inducción fuerte es lógicamente equivalente a la inducción simple y al principio de buen orden, y se puede demostrar que cualquiera de los tres implica a los otros dos. También existe la inducción con más de un caso base (para propiedades que dependen de los dos términos anteriores, como Fibonacci) y la inducción estructural, usada en definiciones recursivas más generales (árboles, expresiones lógicas, etc.).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Usar inducción fuerte para demostrar el teorema fundamental de la aritmética (todo entero $n \geq 2$ se puede escribir como producto de primos): si $n$ es primo, ya está factorizado; si no, $n=ab$ con $2 \leq a,b < n$, y por hipótesis fuerte tanto $a$ como $b$ se descomponen en primos.
+\item Demostrar una propiedad de la sucesión de Fibonacci ($F_1=1, F_2=1, F_{n}=F_{n-1}+F_{n-2}$) que requiere dos casos base: probar que $F_n < 2^n$ para todo $n\geq 1$, verificando $F_1$ y $F_2$ como casos base y usando la hipótesis fuerte sobre $F_{k-1}$ y $F_{k-2}$.
+\item Demostrar la fórmula cerrada de Binet para Fibonacci usando inducción fuerte con dos casos base y la relación de recurrencia, apoyándose en las raíces de $x^2=x+1$.
+\item Probar la equivalencia entre inducción simple y el principio de buen orden: suponiendo que existe un $n$ para el cual $P(n)$ es falsa, el conjunto de esos $n$ tiene un mínimo por buen orden; se llega a contradicción mostrando que ese mínimo no puede existir si se cumplen caso base y paso inductivo.
+\item Aplicar inducción estructural a expresiones lógicas bien formadas: demostrar que toda fórmula proposicional construida a partir de variables y los conectivos $\land,\lor,\neg$ tiene igual número de paréntesis izquierdos y derechos, por inducción sobre la construcción de la fórmula (variable atómica como caso base, y cada conectivo aplicado a subfórmulas ya válidas como paso inductivo).
+\item Analizar un caso donde la inducción falla por error en el paso inductivo: la "demostración" de que todos los caballos son del mismo color falla porque el paso de $k$ a $k+1$ no es válido para $k=1$ (no hay superposición entre los subconjuntos de caballos comparados), ilustrando la importancia de verificar rigurosamente el paso inductivo en todos los casos.
+\item Usar inducción fuerte para justificar el algoritmo de Euclides (cálculo del máximo común divisor): demostrar que el algoritmo termina y es correcto suponiendo que funciona para todos los pares con residuo menor al par original.
+\end{enumerate}
+
+\end{document}

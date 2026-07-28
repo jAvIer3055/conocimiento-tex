@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Clasificación de sistemas lineales según el rango de la matriz}
+
+\subsection*{Nivel Básico}
+
+El \textbf{rango} de una matriz indica, de forma simple, cuántas ecuaciones realmente "aportan información nueva" dentro de un sistema, descartando aquellas que son combinación de otras o que son contradictorias entre sí. Conocer el rango permite anticipar, sin resolver todo el sistema, si este tendrá una única solución, infinitas soluciones, o ninguna solución.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Si dos encuestas preguntan exactamente lo mismo con distintas palabras, en la práctica solo aportan una condición útil, no dos.
+\item Si un sistema de dos ecuaciones para calcular precios de dos productos en realidad describe la misma relación repetida dos veces, no alcanza para determinar ambos precios por separado.
+\item Si tres restricciones de un problema de mezclas son realmente independientes entre sí, se puede esperar una solución única para las tres cantidades buscadas.
+\item Reconocer que un sistema con más ecuaciones "repetidas" que información nueva puede tener infinitas soluciones posibles, no una sola.
+\item Reconocer que un sistema con condiciones que se contradicen entre sí (como pedir que un número sea mayor y menor que otro al mismo tiempo) no tiene solución.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+El \textbf{rango} de una matriz $A$, denotado $\text{rg}(A)$, es el número de filas (o columnas) linealmente independientes, y se calcula llevando la matriz a su forma escalonada mediante eliminación gaussiana y contando las filas no nulas resultantes. Para un sistema $A\vec{x}=\vec{b}$ con $n$ incógnitas, el \textbf{teorema de Rouché-Frobenius} (o Rouché-Capelli) establece la clasificación completa comparando el rango de la matriz de coeficientes $A$ con el rango de la matriz ampliada $[A|\vec{b}]$:
+\begin{itemize}[leftmargin=2.3cm]
+\item Si $\text{rg}(A)=\text{rg}([A|\vec{b}])=n$: sistema \textbf{compatible determinado} (solución única).
+\item Si $\text{rg}(A)=\text{rg}([A|\vec{b}])<n$: sistema \textbf{compatible indeterminado} (infinitas soluciones).
+\item Si $\text{rg}(A)\neq\text{rg}([A|\vec{b}])$: sistema \textbf{incompatible} (sin solución).
+\end{itemize}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular el rango de una matriz mediante escalonamiento: para $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$, la segunda fila es múltiplo de la primera, por lo que al escalonar queda una fila nula, y $\text{rg}(A)=1$.
+\item Clasificar un sistema compatible determinado: para $\begin{cases}x+y=5\\x-y=1\end{cases}$, verificar que $\text{rg}(A)=\text{rg}([A|\vec{b}])=2=n$, por lo que el sistema tiene solución única.
+\item Clasificar un sistema compatible indeterminado: para $\begin{cases}x+y=5\\2x+2y=10\end{cases}$, verificar que $\text{rg}(A)=\text{rg}([A|\vec{b}])=1<2$, por lo que el sistema tiene infinitas soluciones (la segunda ecuación es múltiplo de la primera).
+\item Clasificar un sistema incompatible: para $\begin{cases}x+y=5\\2x+2y=8\end{cases}$, verificar que $\text{rg}(A)=1$ pero $\text{rg}([A|\vec{b}])=2$, por lo que el sistema no tiene solución (las rectas son paralelas y distintas).
+\item Clasificar un sistema $3\times3$ mediante escalonamiento: para un sistema de mezclas con tres ingredientes, escalonar la matriz ampliada y contar filas no nulas en $A$ y en $[A|\vec{b}]$ para determinar el tipo de solución antes de resolverlo completamente.
+\item Interpretar geométricamente un sistema $2\times2$ compatible indeterminado: reconocer que ambas ecuaciones representan la misma recta, por lo que cualquier punto de esa recta es solución.
+\item Interpretar geométricamente un sistema $2\times2$ incompatible: reconocer que ambas ecuaciones representan rectas paralelas que nunca se cruzan, por lo que no existe punto en común.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Cuando un sistema es compatible indeterminado, el número de \textbf{variables libres} (parámetros necesarios para describir todas las soluciones) es exactamente $n-\text{rg}(A)$. Para sistemas con un \textbf{parámetro} en los coeficientes, se debe calcular el rango en función de ese parámetro (a menudo relacionado con cuándo el determinante de una submatriz se anula), determinando para qué valores el sistema es compatible determinado, indeterminado o incompatible. En un sistema cuadrado ($n$ ecuaciones y $n$ incógnitas), $\text{rg}(A)=n$ equivale exactamente a $\det(A)\neq0$, conectando el criterio del rango con el criterio del determinante usado en la regla de Cramer y la matriz inversa.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar el número de variables libres en un sistema compatible indeterminado: para un sistema $3\times3$ con $\text{rg}(A)=2$, hay $3-2=1$ variable libre, por lo que la solución se puede parametrizar con un solo parámetro.
+\item Parametrizar la solución de un sistema compatible indeterminado: para un sistema reducido a $x+y-z=4$ (después de escalonar y detectar $\text{rg}(A)=1$ con dos incógnitas dependientes), expresar la solución en términos de un parámetro libre $t$: $x=4-y+t$, $y=y$, $z=t$.
+\item Analizar un sistema con un parámetro $k$ en los coeficientes: para $\begin{cases}x+y=3\\kx+2y=6\end{cases}$, determinar que el sistema es compatible determinado si $k\neq2$, compatible indeterminado si $k=2$ y el sistema resulta consistente, o incompatible si $k=2$ y resulta inconsistente.
+\item Relacionar el rango con el determinante en un sistema cuadrado: para un sistema $3\times3$ con matriz de coeficientes $A$, verificar que $\det(A)\neq0$ garantiza $\text{rg}(A)=3$, y por lo tanto solución única, sin necesidad de escalonar completamente.
+\item Clasificar un sistema $3\times3$ con parámetro que afecta el rango: analizar $\begin{cases}x+y+z=1\\x+2y+3z=4\\2x+3y+(k+4)z=5\end{cases}$, determinando para qué valores de $k$ el rango de la matriz de coeficientes disminuye, cambiando el tipo de solución del sistema.
+\item Interpretar geométricamente un sistema $3\times3$ compatible indeterminado con una variable libre: reconocer que los tres planos se cortan en una recta común, en vez de en un único punto, consistente con tener exactamente un parámetro libre en la solución.
+\item Aplicar la clasificación por rango a un sistema sobredeterminado (más ecuaciones que incógnitas): analizar un sistema de 4 ecuaciones con 2 incógnitas proveniente de mediciones repetidas en un experimento, determinando si las ecuaciones adicionales son consistentes con las dos primeras (compatible) o generan una contradicción (incompatible), típico en el ajuste de datos experimentales.
+\end{enumerate}
+
+\end{document}

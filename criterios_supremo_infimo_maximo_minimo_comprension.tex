@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Criterios para determinar supremo, ínfimo, máximo o mínimo de conjuntos por comprensión}
+
+\subsection*{Nivel Básico}
+
+Un conjunto por comprensión se describe mediante una condición que deben cumplir sus elementos, como $A=\{x\in\mathbb{R}: 2\leq x<9\}$, en vez de listar cada uno de ellos. Para encontrar el máximo, mínimo, supremo o ínfimo de este tipo de conjuntos, primero hay que entender qué forma tiene el conjunto (un intervalo, una unión de intervalos, etc.) y si sus extremos están incluidos o no según la condición dada.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar los extremos de $A=\{x\in\mathbb{R}: 3\leq x\leq10\}$: el mínimo es $3$ y el máximo es $10$, ambos incluidos por los símbolos $\leq$.
+\item Determinar los extremos de $A=\{x\in\mathbb{R}: 3<x<10\}$: el ínfimo es $3$ y el supremo es $10$, pero ninguno pertenece al conjunto por la desigualdad estricta, así que no hay mínimo ni máximo.
+\item Interpretar un conjunto de precios posibles: si un producto se vende entre \$5.000 y \$8.000 (ambos precios posibles), el conjunto de precios tiene mínimo \$5.000 y máximo \$8.000.
+\item Interpretar un conjunto de horarios de atención: si una tienda abre desde las 10:00 (inclusive) hasta antes de las 22:00 (sin llegar a esa hora), el conjunto de horas de atención tiene mínimo a las 10:00 pero no tiene máximo, solo supremo a las 22:00.
+\item Reconocer un conjunto sin cota superior: el conjunto $A=\{x\in\mathbb{R}: x\geq5\}$ no tiene supremo ni máximo, porque se extiende indefinidamente hacia arriba.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+El criterio general para analizar un conjunto por comprensión es: (1) identificar la condición que define al conjunto y traducirla, si es necesario, a una desigualdad más simple mediante manipulación algebraica; (2) determinar si el conjunto está acotado superior e inferiormente; (3) identificar los valores extremos candidatos a partir de la condición; (4) verificar si esos valores pertenecen al conjunto (lo que determina si son máximo/mínimo) o si solo son cotas óptimas no alcanzadas (supremo/ínfimo). Cuando la condición del conjunto involucra una expresión algebraica más compleja que una simple desigualdad (como una ecuación cuadrática o racional), primero se debe resolver esa condición para expresar el conjunto como un intervalo o unión de intervalos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar los extremos de $A=\{x\in\mathbb{R}: x^2\leq9\}$: resolviendo la inecuación se obtiene $A=[-3,3]$, con mínimo $-3$ y máximo $3$.
+\item Determinar los extremos de $A=\{x\in\mathbb{R}: x^2<9\}$: resolviendo se obtiene $A=(-3,3)$, con ínfimo $-3$ y supremo $3$, sin máximo ni mínimo.
+\item Determinar los extremos de un conjunto definido por una condición lineal disfrazada: $A=\{x\in\mathbb{R}: 2x+1\leq11\}$ se simplifica primero a $x\leq5$, un conjunto sin mínimo pero con supremo (que no es máximo, pues no está acotado inferiormente) — de hecho, este conjunto no tiene ínfimo ni mínimo, solo cota superior alcanzada en $x=5$ (máximo).
+\item Determinar los extremos de un conjunto racional: $A=\left\{x\in\mathbb{R}: \dfrac{1}{x}>0\right\}$ corresponde a $A=(0,+\infty)$, con ínfimo $0$ (no alcanzado, por lo tanto sin mínimo) y sin supremo ni máximo, ya que no está acotado superiormente.
+\item Determinar los extremos de un conjunto con valor absoluto: $A=\{x\in\mathbb{R}: |x-4|\leq2\}$ se traduce a $2\leq x\leq6$, con mínimo $2$ y máximo $6$.
+\item Determinar los extremos de una unión de conjuntos: $A=\{x\in\mathbb{R}: x\leq1\}\cup\{x\in\mathbb{R}: x\geq5\}$ no está acotado ni superior ni inferiormente, por lo que no tiene supremo ni ínfimo en el sentido usual.
+\item Determinar los extremos de un conjunto discreto por comprensión: $A=\{n\in\mathbb{N}: n\leq20\}$ tiene mínimo $1$ y máximo $20$, siendo un conjunto finito donde todos los extremos existen y se alcanzan.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Para conjuntos por comprensión más complejos, como aquellos definidos mediante sucesiones o expresiones que dependen de una variable entera $n$, es necesario analizar el comportamiento de la expresión a medida que $n$ crece o decrece, para determinar si el conjunto se "acerca" a un valor límite sin alcanzarlo (revelando un supremo o ínfimo sin máximo o mínimo), o si alcanza un valor extremo en algún término específico. Cuando el conjunto está definido por la intersección de varias condiciones, es necesario resolver el sistema de restricciones completo antes de identificar sus extremos. La demostración rigurosa de que un valor candidato es efectivamente el supremo o ínfimo de un conjunto complejo requiere aplicar la caracterización $\varepsilon$ vista en el nivel avanzado del supremo, adaptada a la expresión específica del conjunto.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Determinar los extremos de $A=\left\{\dfrac{n}{n+1}:n\in\mathbb{N}\right\}=\left\{\dfrac{1}{2},\dfrac{2}{3},\dfrac{3}{4},\dots\right\}$: el mínimo es $\dfrac{1}{2}$ (alcanzado en $n=1$), y el supremo es $1$, pero no hay máximo, ya que la expresión se acerca a $1$ sin alcanzarlo para ningún $n$ finito.
+\item Determinar los extremos de $A=\left\{(-1)^n+\dfrac{1}{n}:n\in\mathbb{N}\right\}$: analizando por separado los términos con $n$ par (que se acercan a $1$ desde arriba) y con $n$ impar (que se acercan a $-1$ desde abajo), se concluye que el supremo es $\dfrac{3}{2}$ (alcanzado en $n=2$, siendo también máximo) y el ínfimo es $-1$ (no alcanzado, sin mínimo).
+\item Determinar los extremos de un conjunto definido por la intersección de dos condiciones: $A=\{x\in\mathbb{R}: x^2<16\} \cap \{x\in\mathbb{R}: x\geq-1\}$, resolviendo primero cada condición por separado ($-4<x<4$ y $x\geq-1$) y luego intersectando, obteniendo $A=[-1,4)$, con mínimo $-1$ y supremo $4$ sin máximo.
+\item Demostrar formalmente, usando la caracterización $\varepsilon$, que el ínfimo de $\left\{\dfrac{1}{n}:n\in\mathbb{N}\right\}$ es $0$: verificar que $0$ es cota inferior, y que para cualquier $\varepsilon>0$ existe un $n$ tal que $\dfrac{1}{n}<0+\varepsilon$, tomando $n>\dfrac{1}{\varepsilon}$.
+\item Determinar los extremos de un conjunto definido por una condición racional más compleja: $A=\left\{x\in\mathbb{R}: \dfrac{x-1}{x+2}<1\right\}$, resolviendo primero la inecuación racional (obteniendo, por ejemplo, $x>-2$) y luego analizando que este conjunto no tiene supremo ni máximo, pero sí ínfimo $-2$ sin mínimo.
+\item Analizar un conjunto definido por comprensión con una condición trigonométrica: $A=\{\text{sen}(\theta): \theta\in\mathbb{R}\}$, reconociendo que corresponde al intervalo $[-1,1]$ debido al comportamiento acotado y periódico de la función seno, con máximo $1$ y mínimo $-1$, ambos alcanzados.
+\item Determinar los extremos de un conjunto asociado a un modelo económico de rendimientos decrecientes: $A=\left\{100-\dfrac{100}{n}: n\in\mathbb{N}\right\}$, mostrando que el mínimo es $0$ (en $n=1$) y el supremo es $100$, sin máximo, interpretando el resultado como un rendimiento que mejora indefinidamente pero nunca alcanza el ideal teórico del $100\%$.
+\end{enumerate}
+
+\end{document}

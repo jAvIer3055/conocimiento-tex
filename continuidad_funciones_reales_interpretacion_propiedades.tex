@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Continuidad de funciones reales: interpretación y propiedades}
+
+\subsection*{Nivel Básico}
+
+Una función es continua en un punto si su gráfico no presenta saltos, huecos ni interrupciones ahí: se puede dibujar sin levantar el lápiz al pasar por ese punto. Analizar la continuidad de una función permite entender si un fenómeno modelado por esa función cambia de forma gradual, o si presenta cambios abruptos en ciertos puntos específicos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El nivel del agua en un estanque que se llena de forma constante es continuo, sin saltos repentinos.
+\item El precio de un producto que sube abruptamente apenas se agota el stock disponible presenta una discontinuidad en ese instante.
+\item La temperatura de una plancha eléctrica mientras se calienta es continua, sin cambios instantáneos de un valor a otro.
+\item El cobro de una app de transporte que cambia bruscamente al activarse una tarifa de "hora punta" presenta una discontinuidad en ese momento.
+\item Interpretar que un modelo continuo de crecimiento poblacional es razonable para períodos largos, pero puede no capturar eventos puntuales abruptos (como una migración masiva repentina).
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Formalmente, $f$ es continua en $x=a$ si $f(a)$ está definido, $\displaystyle\lim_{x\to a}f(x)$ existe, y ambos valores coinciden. Al analizar la continuidad de una función que modela un fenómeno real, interpretar el resultado significa traducir la conclusión matemática al contexto: si una función de costo es continua en el rango de producción relevante, se puede confiar en que pequeños cambios en la cantidad producida generan pequeños cambios en el costo, sin saltos inesperados. Las funciones continuas cumplen propiedades algebraicas útiles: la suma, resta, producto y cociente (donde el denominador no se anule) de funciones continuas son también continuas, y la composición de funciones continuas es continua.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Interpretar la continuidad de un modelo de tarifa eléctrica: si la función de costo es continua en todo el rango de consumo mensual, un pequeño aumento en el consumo nunca genera un salto brusco e inesperado en la boleta.
+\item Interpretar una discontinuidad detectada en un modelo de inventario: si la función de costo de almacenamiento presenta una discontinuidad al superar cierta capacidad (por ejemplo, por arriendo de bodega adicional), esto indica un cambio estructural en el problema, no un error del modelo.
+\item Verificar la continuidad de una suma de funciones: si $f(x)=3x+2$ y $g(x)=x^2$ son continuas en $\mathbb{R}$ (por separado), concluir directamente que $f(x)+g(x)$ también es continua, sin verificar cada punto por separado.
+\item Interpretar la continuidad de una función compuesta en un modelo de conversión de unidades: si la conversión de temperatura y luego de unidades de energía se modelan como una composición de funciones continuas, el resultado final también es continuo respecto a la temperatura inicial.
+\item Analizar la continuidad de un modelo de velocidad de un ascensor: interpretar que la velocidad debe ser continua para garantizar un viaje sin sacudidas bruscas, y que una discontinuidad indicaría un problema mecánico o de diseño.
+\item Interpretar la falta de continuidad en un modelo de ingresos por tramos de impuesto: reconocer que, aunque la tasa marginal cambia en los límites de cada tramo, el ingreso neto disponible sigue siendo continuo si el diseño del impuesto está bien construido (a diferencia de un mal diseño que generaría saltos).
+\item Verificar la continuidad de un cociente de funciones en su dominio: para $h(x)=\dfrac{x+1}{x-3}$, concluir que es continua en todo su dominio ($\mathbb{R}\setminus\{3\}$), interpretando que el modelo es confiable excepto en las cercanías de $x=3$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las funciones continuas en un intervalo cerrado $[a,b]$ cumplen propiedades particularmente fuertes. El \textbf{teorema de Bolzano} (caso particular del teorema del valor intermedio) establece que si $f$ es continua en $[a,b]$ y $f(a)$ y $f(b)$ tienen signos opuestos, entonces existe al menos un punto $c\in(a,b)$ tal que $f(c)=0$; esto garantiza la existencia de una solución sin necesidad de encontrarla explícitamente, y es la base teórica de métodos numéricos como bisección. El \textbf{teorema de Weierstrass} (o del valor extremo) garantiza que toda función continua en un intervalo cerrado y acotado alcanza un valor máximo y un valor mínimo dentro de ese intervalo. Interpretar correctamente estos teoremas implica reconocer que sus hipótesis (continuidad e intervalo cerrado y acotado) son condiciones necesarias: sin ellas, las conclusiones pueden fallar.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Aplicar el teorema de Bolzano para garantizar una solución sin resolver la ecuación: para $f(x)=x^3-x-2$, verificar que $f(1)=-2$ y $f(2)=4$ tienen signos opuestos, concluyendo que existe una raíz entre $1$ y $2$, sin necesidad de encontrarla exactamente.
+\item Interpretar el teorema de Bolzano en un contexto de equilibrio de mercado: si la función de exceso de demanda es continua y cambia de signo entre dos precios, se garantiza la existencia de un precio de equilibrio entre ellos.
+\item Aplicar el teorema de Weierstrass para justificar la existencia de un máximo: en un problema de optimización de producción restringido a un intervalo cerrado de cantidades posibles, garantizar que existe una cantidad óptima que maximiza la ganancia, sin necesidad de calcularla aún.
+\item Analizar un caso donde falla la conclusión de Weierstrass por no cumplirse las hipótesis: mostrar que $f(x)=\dfrac{1}{x}$ en el intervalo abierto $(0,1)$ no alcanza un máximo (crece sin límite cerca de $0$), justamente porque el intervalo no es cerrado.
+\item Interpretar los resultados de un análisis de continuidad para justificar el uso de un método numérico: explicar por qué el método de bisección solo puede aplicarse con garantía de éxito si la función es continua en el intervalo considerado y cambia de signo en los extremos.
+\item Analizar un caso donde falla Bolzano por discontinuidad: mostrar que una función con una discontinuidad de salto puede cambiar de signo entre dos puntos sin necesariamente pasar por cero, ilustrando por qué la hipótesis de continuidad es indispensable.
+\item Interpretar la existencia de extremos absolutos en un modelo de temperatura durante un día completo (intervalo cerrado de 24 horas): aplicar Weierstrass para justificar que existe una temperatura máxima y una mínima garantizadas ese día, sin necesidad de monitorear cada instante.
+\end{enumerate}
+
+\end{document}

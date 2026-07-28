@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Área y volumen de sólidos: cubo, cilindro, esfera, paralelepípedo y cono}
+
+\subsection*{Nivel Básico}
+
+El volumen de un sólido mide cuánto espacio ocupa o cuánto puede contener, mientras que su área de superficie mide cuánto material se necesita para cubrirlo completamente por fuera. Cada tipo de sólido tiene una forma característica: el cubo tiene seis caras cuadradas iguales; el paralelepípedo (como una caja rectangular) tiene seis caras rectangulares; el cilindro tiene dos bases circulares y una superficie lateral curva; el cono tiene una base circular y termina en una punta; y la esfera es completamente curva, como una pelota.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Volumen de un cubo: un dado de juego de mesa de $2$ cm de arista ocupa un volumen de $2\times2\times2=8\ \text{cm}^3$.
+\item Volumen de un paralelepípedo: una caja de zapatos de $30\times20\times12$ cm tiene un volumen de $30\times20\times12=7.200\ \text{cm}^3$.
+\item Volumen de un cilindro: un tarro de bebida de $4$ cm de radio y $12$ cm de altura contiene aproximadamente $\pi(4)^2(12)\approx603\ \text{cm}^3$.
+\item Volumen de un cono: un cono de helado de $3$ cm de radio y $10$ cm de altura tiene un volumen de $\dfrac{1}{3}\pi(3)^2(10)\approx94{,}2\ \text{cm}^3$.
+\item Volumen de una esfera: una pelota de básquetbol de $12$ cm de radio tiene un volumen de $\dfrac{4}{3}\pi(12)^3\approx7.238\ \text{cm}^3$.
+\item Área de superficie de un cubo: la cantidad de cartón necesaria para armar una caja cúbica de $10$ cm de arista corresponde a $6\times10^2=600\ \text{cm}^2$.
+\item Área de superficie de un cilindro: la cantidad de lata necesaria para fabricar un tarro de conservas corresponde a la suma de sus dos tapas circulares más su superficie lateral curva.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Las fórmulas de volumen y área de superficie total para cada sólido son:
+\begin{itemize}[leftmargin=2cm]
+\item Cubo de arista $a$: $V=a^3$, $A=6a^2$.
+\item Paralelepípedo de aristas $a,b,c$: $V=a\cdot b\cdot c$, $A=2(ab+ac+bc)$.
+\item Cilindro de radio $r$ y altura $h$: $V=\pi r^2 h$, $A=2\pi r^2+2\pi rh$.
+\item Cono de radio $r$, altura $h$ y generatriz $g=\sqrt{r^2+h^2}$: $V=\dfrac{1}{3}\pi r^2 h$, $A=\pi r^2+\pi rg$.
+\item Esfera de radio $r$: $V=\dfrac{4}{3}\pi r^3$, $A=4\pi r^2$.
+\end{itemize}
+La generatriz del cono corresponde a la distancia desde el borde de la base hasta la punta, y se calcula con el teorema de Pitágoras a partir del radio y la altura.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular el área de superficie de un paralelepípedo: una bodega escolar en forma de contenedor de $4\times3\times2{,}5$ m requiere $A=2(4\times3+4\times2{,}5+3\times2{,}5)=2(12+10+7{,}5)=59\ \text{m}^2$ de revestimiento.
+\item Calcular la generatriz de un cono: un sombrero de fiesta cónico con radio $6$ cm y altura $8$ cm tiene generatriz $g=\sqrt{6^2+8^2}=10$ cm.
+\item Calcular el área de superficie de un cono usando la generatriz calculada: $A=\pi(6)^2+\pi(6)(10)=\pi(36+60)=96\pi\approx301{,}6\ \text{cm}^2$.
+\item Calcular el volumen de agua en un estanque cilíndrico de riego de $1{,}5$ m de radio y $3$ m de altura: $V=\pi(1{,}5)^2(3)\approx21{,}2\ \text{m}^3$.
+\item Calcular el área de superficie de una esfera para determinar la cantidad de pintura necesaria en una cúpula esférica de observatorio de $5$ m de radio: $A=4\pi(5)^2\approx314{,}2\ \text{m}^2$.
+\item Comparar el volumen de dos envases con la misma altura pero distinto radio: un envase cilíndrico de radio $3$ cm tiene menos volumen que uno de radio $5$ cm con la misma altura, ya que el volumen depende del cuadrado del radio.
+\item Calcular el volumen de un silo agrícola en forma de cilindro con techo cónico: sumar el volumen del cuerpo cilíndrico ($\pi r^2 h_{\text{cil}}$) más el volumen del cono superior ($\frac{1}{3}\pi r^2 h_{\text{cono}}$).
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Existen relaciones notables entre estos sólidos cuando comparten el mismo radio y una altura relacionada: un cono y un cilindro con igual radio $r$ e igual altura $h$ cumplen que el volumen del cono es exactamente un tercio del volumen del cilindro. Además, una esfera de radio $r$ inscrita en un cilindro de radio $r$ y altura $2r$ tiene un volumen igual a dos tercios del volumen de ese cilindro. Estas relaciones permiten resolver problemas de sólidos compuestos o truncados, y de optimización, donde se busca minimizar el área de superficie (y por tanto el material usado) para un volumen fijo, o maximizar el volumen contenido para un área de superficie fija.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Verificar la relación cono-cilindro: para $r=3$ cm y $h=9$ cm, el volumen del cilindro es $\pi(3)^2(9)=81\pi$ y el del cono es $\frac{1}{3}\pi(3)^2(9)=27\pi$, exactamente un tercio.
+\item Verificar la relación esfera-cilindro circunscrito: para $r=4$ cm, el cilindro de radio $4$ y altura $8$ tiene volumen $\pi(4)^2(8)=128\pi$, y la esfera de radio $4$ tiene volumen $\frac{4}{3}\pi(4)^3=\frac{256}{3}\pi$, que corresponde a dos tercios de $128\pi$.
+\item Calcular el volumen de un cono truncado (tronco de cono) usado para modelar un vaso de bebida: $V=\dfrac{\pi h}{3}(R^2+Rr+r^2)$, donde $R$ y $r$ son los radios de las bases mayor y menor, y $h$ la altura.
+\item Resolver un problema de optimización de material: determinar, para un tarro cilíndrico de volumen fijo $V=355\ \text{cm}^3$ (una lata de bebida estándar), las dimensiones de radio y altura que minimizan el área de superficie total, derivando $A(r)=2\pi r^2+\dfrac{2V}{r}$ respecto a $r$.
+\item Calcular el volumen de un sólido compuesto: un depósito de gas formado por un cilindro con dos semiesferas en los extremos (una cápsula), sumando el volumen del cilindro central y el volumen de una esfera completa (las dos semiesferas juntas).
+\item Analizar cómo cambia la razón entre área de superficie y volumen al variar el tamaño de una esfera: mostrar que $\dfrac{A}{V}=\dfrac{4\pi r^2}{\frac{4}{3}\pi r^3}=\dfrac{3}{r}$ disminuye a medida que $r$ aumenta, relevante para el diseño de tanques de almacenamiento a gran escala.
+\item Determinar las dimensiones óptimas de un paralelepípedo (caja) sin tapa que maximice el volumen dado un área de material fija, planteando la función de volumen en términos de una sola variable tras aplicar la restricción de área.
+\end{enumerate}
+
+\end{document}

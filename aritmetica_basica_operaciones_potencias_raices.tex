@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Operaciones aritméticas básicas: suma, resta, multiplicación, división, potencias y raíces}
+
+\subsection*{Nivel Básico}
+
+Las operaciones aritméticas básicas permiten combinar cantidades para resolver problemas cotidianos. La suma junta cantidades, la resta encuentra la diferencia entre ellas, la multiplicación repite una cantidad varias veces, y la división reparte una cantidad en partes iguales. La potencia es una multiplicación repetida de un mismo número (por ejemplo, $3^4 = 3\times3\times3\times3$), y la raíz es la operación inversa de la potencia: busca qué número, elevado a cierto exponente, da el resultado dado.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Suma: en el supermercado compras pan (\$1.200), leche (\$1.500) y huevos (\$2.800). El total es $1.200+1.500+2.800 = 5.500$ pesos.
+\item Resta: tenías \$20.000 y gastaste \$13.450 en una entrada al cine con amigos. Te quedan $20.000-13.450 = 6.550$ pesos.
+\item Multiplicación: si el pasaje de la Red cuesta \$800 y lo usas $4$ veces al día durante $5$ días, gastas $800\times 4\times 5 = 16.000$ pesos.
+\item División: repartes $36$ completos entre $9$ amigos en un asado, a cada uno le tocan $36 \div 9 = 4$ completos.
+\item Potencia: la memoria de un pendrive es de $2^{34}$ bytes aproximadamente ($16$ GB), donde el exponente indica cuántas veces se duplica la unidad base.
+\item Raíz cuadrada: para hacer un macetero cuadrado de $81\ \text{cm}^2$ de área, cada lado debe medir $\sqrt{81}=9$ cm.
+\item Combinación de operaciones: compras $3$ pizzas a \$8.990 cada una y pagas con un billete de \$30.000. El vuelto es $30.000 - (3\times 8.990) = 30.000-26.970 = 3.030$ pesos.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Formalmente, las operaciones se rigen por la jerarquía u orden de las operaciones: primero paréntesis, luego potencias y raíces, después multiplicaciones y divisiones (de izquierda a derecha), y finalmente sumas y restas (de izquierda a derecha). La potenciación se define como $a^n = \underbrace{a \times a \times \cdots \times a}_{n \text{ veces}}$ para $n \in \mathbb{N}$, con $a^0=1$ (para $a\neq0$) y $a^{-n} = \dfrac{1}{a^n}$. La radicación se define como $\sqrt[n]{a}=b \iff b^n=a$, y se relaciona con la potenciación mediante exponentes racionales: $\sqrt[n]{a} = a^{1/n}$. Se cumplen propiedades como $a^m \cdot a^n = a^{m+n}$, $(a^m)^n = a^{mn}$ y $\sqrt[n]{a}\cdot\sqrt[n]{b} = \sqrt[n]{ab}$.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Aplicar jerarquía de operaciones: calcular $5 + 3 \times (2^3 - 4) \div 2$. Primero la potencia: $2^3=8$; luego el paréntesis: $8-4=4$; luego $3\times4=12$; luego $12\div2=6$; finalmente $5+6=11$.
+\item Aplicar exponente negativo: al calcular la intensidad de una señal wifi que decae, $2^{-3} = \dfrac{1}{2^3} = \dfrac{1}{8}$.
+\item Aplicar la propiedad $a^m\cdot a^n=a^{m+n}$: simplificar $10^3 \times 10^5$ (usado en notación científica para cifras grandes) $= 10^{8}$.
+\item Calcular una raíz cúbica: el volumen de un contenedor cúbico usado para transporte marítimo es $27\ \text{m}^3$, por lo que su arista mide $\sqrt[3]{27}=3$ m.
+\item Convertir raíz a exponente racional: escribir $\sqrt[4]{16}$ como $16^{1/4}=2$.
+\item Aplicar $(a^m)^n = a^{mn}$: simplificar $(2^2)^3 = 2^6 = 64$, comparándolo con calcular $2^2$ y luego elevarlo a $3$.
+\item Resolver un problema con signos y potencias: calcular $(-3)^2 - (-3)^3$. Como $(-3)^2=9$ y $(-3)^3=-27$, el resultado es $9-(-27)=36$.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Las propiedades de potencias y raíces se extienden a exponentes racionales y reales, siempre que la base lo permita (por ejemplo, raíces de índice par de números negativos no están definidas en $\mathbb{R}$). La racionalización consiste en eliminar raíces del denominador de una fracción, multiplicando por una expresión conveniente. Las propiedades generales son: $a^{m/n} = \sqrt[n]{a^m} = (\sqrt[n]{a})^m$; $\dfrac{a^m}{a^n}=a^{m-n}$; $\sqrt[n]{\dfrac{a}{b}} = \dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}$ (con $b\neq0$); y $(ab)^n = a^n b^n$. Estas leyes deben aplicarse con cuidado cuando la base es negativa y el índice de la raíz es par, o cuando se combinan exponentes fraccionarios con signos negativos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Racionalizar un denominador: simplificar $\dfrac{5}{\sqrt{3}}$ multiplicando por $\dfrac{\sqrt{3}}{\sqrt{3}}$, obteniendo $\dfrac{5\sqrt{3}}{3}$.
+\item Analizar por qué $\sqrt{-4}$ no está definida en $\mathbb{R}$, mientras que $\sqrt[3]{-8}=-2$ sí lo está, debido a la paridad del índice de la raíz.
+\item Simplificar una expresión con exponentes fraccionarios usada en modelos de crecimiento poblacional: $\left(\dfrac{P_0 \cdot r^{3/2}}{r^{1/2}}\right) = P_0 \cdot r$, aplicando $\dfrac{a^m}{a^n}=a^{m-n}$.
+\item Resolver una ecuación con radicales: encontrar $x$ tal que $\sqrt{x+5}=3$, elevando al cuadrado ambos lados: $x+5=9$, por lo que $x=4$, verificando que no se genere una solución extraña.
+\item Simplificar una expresión combinando leyes de potencias en notación científica: calcular la energía liberada aproximada usando $(3\times10^{8})^2 \times 2\times10^{-3}$, aplicando $(ab)^n=a^nb^n$ y las propiedades de exponentes: $9\times10^{16}\times2\times10^{-3}=1{,}8\times10^{14}$.
+\item Determinar el dominio de una expresión con raíz de índice par: para que $\sqrt{2x-6}$ esté definida en $\mathbb{R}$, se requiere $2x-6\geq0$, es decir $x\geq3$.
+\item Calcular una potencia con exponente racional negativo aplicada al desgaste porcentual de una batería: $100 \times 2^{-1/2} \approx 70{,}7$, mostrando cómo un exponente fraccionario negativo produce una raíz en el denominador.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Axiomas y propiedades de orden de los números reales}
+
+\subsection*{Nivel Básico}
+
+Los números reales se pueden ordenar de menor a mayor, y esta idea de orden sigue reglas fijas que siempre se cumplen, sin importar qué números se comparen. Por ejemplo, si un número es menor que otro, y ese segundo es menor que un tercero, entonces el primero también es menor que el tercero. Estas reglas básicas permiten comparar cantidades de forma confiable en cualquier contexto: precios, temperaturas, distancias, tiempos, etc.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Si el pasaje del Transantiago cuesta menos que un Uber, y el Uber cuesta menos que un taxi, entonces el pasaje del Transantiago cuesta menos que el taxi (transitividad).
+\item Si tienes menos dinero que tu amigo, y ambos reciben el mismo bono, sigues teniendo menos dinero que él (compatibilidad con la suma).
+\item Comparar dos alturas: si un edificio mide menos que otro, esa relación no cambia si a ambos se les agrega el mismo número de pisos.
+\item Si multiplicas dos cantidades de tiempo de espera por el mismo factor positivo (como duplicar ambas), el orden entre ellas se mantiene igual.
+\item Verificar la tricotomía comparando notas: entre un $5{,}5$ y un $6{,}0$, se cumple exactamente una relación: son distintas y una es menor que la otra.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Los axiomas de orden en $\mathbb{R}$ son: \textbf{tricotomía} (para $a,b\in\mathbb{R}$, se cumple exactamente una de $a<b$, $a=b$, $a>b$); \textbf{transitividad} (si $a<b$ y $b<c$, entonces $a<c$); \textbf{compatibilidad con la suma} (si $a<b$, entonces $a+c<b+c$ para todo $c\in\mathbb{R}$); y \textbf{compatibilidad con la multiplicación por positivos} (si $a<b$ y $c>0$, entonces $ac<bc$). A partir de estos axiomas se derivan propiedades como: si $a<b$ y $c<0$, entonces $ac>bc$ (el orden se invierte); y $a^2\geq0$ para todo $a\in\mathbb{R}$. Estas propiedades justifican los pasos que se realizan al resolver desigualdades algebraicas.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Aplicar compatibilidad con la suma para resolver: en $x-5<10$, sumar $5$ a ambos lados usando el axioma de compatibilidad con la suma da $x<15$.
+\item Aplicar compatibilidad con producto por negativo: en $-2x<8$, dividir por $-2$ (multiplicar por $-\frac{1}{2}$) invierte la desigualdad, dando $x>-4$.
+\item Demostrar que $a^2\geq0$ para cualquier $a$: si $a\geq0$, el producto de dos no negativos es no negativo; si $a<0$, el producto de dos negativos es positivo, así que en ambos casos $a^2\geq0$.
+\item Usar transitividad en una cadena de comparaciones de precios: si el precio del pan subió menos que el de la carne, y el de la carne subió menos que el del salmón, se concluye que el pan subió menos que el salmón, sin necesidad de comparar directamente pan y salmón.
+\item Justificar por qué no se puede "dividir por una variable" sin conocer su signo: en $\dfrac{6}{x}<3$, no se puede simplemente multiplicar por $x$ sin saber si $x$ es positivo o negativo, ya que el axioma de compatibilidad exige conocer el signo del factor.
+\item Aplicar los axiomas para comparar tasas de interés: si el banco A ofrece una tasa menor que el banco B, y a ambas se les suma el mismo cargo administrativo fijo, el banco A sigue siendo más conveniente.
+\item Demostrar la propiedad "si $0<a<b$ entonces $a^2<b^2$" usando los axiomas de orden, multiplicando la desigualdad $a<b$ primero por $a$ y luego por $b$, ambos positivos.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Los axiomas de orden, junto con los axiomas de cuerpo (suma y producto), hacen de $\mathbb{R}$ un \textbf{cuerpo ordenado}. A diferencia de $\mathbb{Q}$, $\mathbb{R}$ además cumple el \textbf{axioma del supremo} (o de completitud): todo subconjunto no vacío de $\mathbb{R}$ acotado superiormente tiene una menor cota superior en $\mathbb{R}$. Este axioma adicional es lo que distingue estructuralmente a $\mathbb{R}$ de $\mathbb{Q}$, y permite demostrar resultados que no se cumplen en los racionales, como la existencia de $\sqrt{2}$ dentro del mismo conjunto ordenado. Los axiomas de orden también son la base para demostrar rigurosamente desigualdades clásicas, como la desigualdad entre la media aritmética y la media geométrica para dos números no negativos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Demostrar la desigualdad AM-GM para dos números: probar que $\dfrac{a+b}{2}\geq\sqrt{ab}$ para $a,b\geq0$, partiendo de que $(\sqrt{a}-\sqrt{b})^2\geq0$ (consecuencia del axioma $a^2\geq0$) y desarrollando.
+\item Explicar por qué $\mathbb{Q}$ no cumple el axioma del supremo: mostrar que el conjunto $\{x\in\mathbb{Q}: x^2<2\}$ está acotado superiormente en $\mathbb{Q}$, pero no tiene una menor cota superior dentro de $\mathbb{Q}$ (ya que $\sqrt{2}\notin\mathbb{Q}$), a diferencia de en $\mathbb{R}$.
+\item Demostrar la propiedad "si $a<b$ entonces $-b<-a$" usando exclusivamente los axiomas de orden, multiplicando ambos lados de $a<b$ por $-1$.
+\item Usar los axiomas de orden para demostrar la desigualdad triangular $|a+b|\leq|a|+|b|$, analizando los casos según los signos de $a$ y $b$ y aplicando la compatibilidad del orden con la suma en cada caso.
+\item Aplicar el orden en un argumento de optimización económica: demostrar, usando los axiomas de orden, que si el costo marginal de producir una unidad adicional siempre es menor que el ingreso marginal, la ganancia total sigue aumentando con cada unidad producida.
+\item Demostrar que entre dos reales distintos siempre existe un racional (densidad de $\mathbb{Q}$ en $\mathbb{R}$), utilizando los axiomas de orden junto con la propiedad arquimediana de los reales.
+\item Analizar la consistencia lógica de los axiomas con un contraejemplo hipotético: mostrar por qué un "orden" que no cumpliera la compatibilidad con la multiplicación por positivos permitiría conclusiones absurdas, como que duplicar dos cantidades positivas invierta su relación de orden.
+\end{enumerate}
+
+\end{document}

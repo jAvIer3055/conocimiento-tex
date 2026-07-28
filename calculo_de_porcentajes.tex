@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Cálculo de porcentajes}
+
+\subsection*{Nivel Básico}
+
+Un porcentaje indica cuántas partes de $100$ corresponden a una cantidad. El símbolo $\%$ se lee "por ciento". Por ejemplo, $20\%$ significa $20$ de cada $100$. Para calcular el porcentaje de una cantidad, se multiplica esa cantidad por el porcentaje expresado como fracción o decimal (por ejemplo, $20\% = \frac{20}{100} = 0{,}2$).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Una polera cuesta \$10.000 y tiene un $30\%$ de descuento en Cyber Monday. El descuento es $10.000 \times 0{,}3 = 3.000$ pesos, así que pagas \$7.000.
+\item En tu curso de $40$ estudiantes, el $25\%$ falta un día de paro. Eso equivale a $40 \times 0{,}25 = 10$ estudiantes ausentes.
+\item Un plan de celular cobra $19\%$ de IVA sobre \$8.000. El IVA es $8.000 \times 0{,}19 = 1.520$ pesos.
+\item Tu batería del celular está al $45\%$ y sube a $80\%$ después de cargarlo. Subió $80\% - 45\% = 35$ puntos porcentuales.
+\item Un video de YouTube tiene $2.000$ "me gusta" de $2.500$ reacciones totales. El porcentaje de "me gusta" es $\dfrac{2.000}{2.500}\times 100 = 80\%$.
+\item En una encuesta de Instagram a $150$ seguidores, el $60\%$ prefiere música urbana. Eso son $150 \times 0{,}6 = 90$ personas.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Dado un valor base $B$ y un porcentaje $p\%$, la cantidad que representa es $\dfrac{p}{100}\times B$. El porcentaje de variación entre un valor inicial $V_i$ y uno final $V_f$ se calcula como $\dfrac{V_f - V_i}{V_i}\times 100\%$, siendo positivo si hay aumento y negativo si hay disminución. Para encontrar el valor base a partir de una parte y su porcentaje, se despeja $B = \dfrac{\text{parte}\times 100}{p}$. Es importante distinguir entre variación porcentual y variación en puntos porcentuales cuando se comparan dos porcentajes entre sí.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item El sueldo mínimo sube de \$460.000 a \$500.000. El porcentaje de aumento es $\dfrac{500.000-460.000}{460.000}\times 100 \approx 8{,}7\%$.
+\item Si el $15\%$ de una cuenta de luz corresponde a \$4.500, el total de la cuenta es $B = \dfrac{4.500\times 100}{15} = 30.000$ pesos.
+\item Una app de delivery cobra $12\%$ de comisión sobre un pedido de \$18.500: la comisión es $18.500\times 0{,}12 = 2.220$ pesos, y el vendedor recibe $18.500 - 2.220 = 16.280$ pesos.
+\item El precio del cobre sube de US\$3{,}80 a US\$4{,}10 la libra. La variación porcentual es $\dfrac{4{,}10-3{,}80}{3{,}80}\times 100 \approx 7{,}9\%$.
+\item La aprobación de una medida pasa de $35\%$ a $42\%$ en una encuesta: aumentó $7$ puntos porcentuales, pero en términos relativos aumentó $\dfrac{42-35}{35}\times 100 = 20\%$.
+\item Calcular un aumento sucesivo: un producto sube $10\%$ y luego otro $10\%$ sobre el nuevo precio. Si el precio inicial es \$1.000, tras el primer aumento queda en \$1.100, y tras el segundo en $1.100\times 1{,}1 = 1.210$ pesos (un $21\%$ total, no $20\%$).
+\item Calcular un descuento seguido de un recargo: un producto de \$20.000 baja $20\%$ ($16.000$) y luego sube $20\%$ sobre ese nuevo valor: $16.000\times 1{,}2 = 19.200$, quedando bajo el precio original.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+El cálculo porcentual se generaliza mediante factores multiplicativos: aplicar un aumento de $p\%$ equivale a multiplicar por $\left(1+\dfrac{p}{100}\right)$, y un descuento de $p\%$ equivale a multiplicar por $\left(1-\dfrac{p}{100}\right)$. Para variaciones sucesivas, los factores se multiplican entre sí, no se suman los porcentajes, salvo aproximaciones para valores pequeños. En interés compuesto, el valor final tras $n$ periodos con tasa $r$ por periodo es $V_f = V_i(1+r)^n$, distinto del interés simple $V_f = V_i(1+rn)$. El porcentaje también se relaciona con la noción de proporción y con la tasa de crecimiento en modelos exponenciales.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Un depósito a plazo de \$500.000 con interés compuesto mensual de $0{,}5\%$ durante $12$ meses: $V_f = 500.000(1{,}005)^{12} \approx 531.056$ pesos.
+\item Comparar interés simple versus compuesto en un crédito de \$1.000.000 a $2\%$ mensual por $6$ meses: simple da $1.000.000(1+0{,}02\times 6)=1.120.000$; compuesto da $1.000.000(1{,}02)^6\approx 1.126.162$, mostrando que el compuesto siempre iguala o supera al simple.
+\item Determinar el factor multiplicativo equivalente a tres descuentos sucesivos de $10\%$, $5\%$ y $15\%$: el factor total es $0{,}9\times 0{,}95\times 0{,}85 \approx 0{,}727$, es decir, un descuento efectivo de $27{,}3\%$, no $30\%$.
+\item Calcular la tasa de crecimiento poblacional necesaria para que una comuna duplique su población en $20$ años, usando $2 = (1+r)^{20}$, lo que da $r = 2^{1/20}-1 \approx 3{,}53\%$ anual.
+\item Analizar el IPC (Índice de Precios al Consumidor): si la inflación acumulada en $3$ meses es $0{,}3\%$, $0{,}5\%$ y $0{,}2\%$, la inflación acumulada total no es la suma directa sino $(1{,}003)(1{,}005)(1{,}002)-1 \approx 1{,}0\%$.
+\item Resolver un problema inverso: después de aplicar un aumento del $25\%$, un producto cuesta \$15.000. El precio original es $B = \dfrac{15.000}{1{,}25} = 12.000$ pesos (no $15.000\times 0{,}75$, error común).
+\item Modelar el desgaste de la batería de un notebook: si pierde $2\%$ de su capacidad máxima cada mes de forma compuesta, calcular la capacidad restante tras $24$ meses: $100\%\times(0{,}98)^{24}\approx 61{,}0\%$ de la capacidad original.
+\end{enumerate}
+
+\end{document}

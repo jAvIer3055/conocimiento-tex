@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Interpretación de los cálculos obtenidos al calcular derivadas}
+
+\subsection*{Nivel Básico}
+
+Calcular una derivada es solo la mitad del trabajo: la otra mitad es entender qué significa ese número en el contexto del problema. El valor de una derivada en un punto indica qué tan rápido cambia la función justo ahí, y su signo indica si la cantidad está aumentando o disminuyendo en ese instante.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Si la derivada de la posición de un auto en cierto instante es $80$, esto significa que el auto va a $80$ km/h en ese momento exacto.
+\item Si la derivada del saldo de una cuenta de ahorro es positiva, el saldo está aumentando en ese instante.
+\item Si la derivada de la temperatura de una bebida es negativa, la bebida se está enfriando en ese momento.
+\item Si la derivada del número de contagios de una enfermedad es cercana a cero, el brote se está estabilizando (ni creciendo ni disminuyendo con fuerza) en ese instante.
+\item Interpretar que una derivada muy grande en magnitud indica un cambio muy rápido, mientras que una derivada cercana a cero indica que la cantidad casi no está cambiando en ese momento.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Al interpretar una derivada, es fundamental considerar sus \textbf{unidades}: si $f(t)$ se mide en metros y $t$ en segundos, $f'(t)$ se mide en metros por segundo. En economía, la derivada de una función de costo o ingreso se llama \textbf{costo marginal} o \textbf{ingreso marginal}, e indica aproximadamente cuánto cambia el costo o ingreso al producir una unidad adicional. Es importante distinguir entre la \textbf{tasa de cambio promedio} en un intervalo (la pendiente de la recta secante) y la \textbf{tasa de cambio instantánea} en un punto (la derivada), ya que ambas pueden dar información muy distinta sobre el mismo fenómeno.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Interpretar unidades en un problema de producción: si $C(x)$ se mide en pesos y $x$ en unidades producidas, $C'(x)$ se mide en pesos por unidad, y representa el costo marginal aproximado de producir una unidad más.
+\item Interpretar el costo marginal en un contexto de manufactura: si $C'(50)=1.200$, esto significa que producir la unidad número 51 cuesta aproximadamente \$1.200 adicionales.
+\item Interpretar el ingreso marginal para tomar una decisión de producción: si el ingreso marginal es mayor que el costo marginal en cierto nivel de producción, aumentar la producción sigue siendo rentable en ese punto.
+\item Comparar tasa de cambio promedio e instantánea en un viaje: la velocidad promedio de un viaje de 2 horas cubriendo 120 km es $60$ km/h, pero la velocidad instantánea (derivada) en un momento específico puede ser mayor o menor, dependiendo del tramo.
+\item Interpretar una derivada negativa en un contexto de inventario: si $I'(t)=-15$ (unidades por día), el inventario está disminuyendo a razón de $15$ unidades diarias en ese instante.
+\item Interpretar la magnitud de una derivada en un contexto de crecimiento poblacional: comparar $P'(t)=200$ personas/año en una ciudad pequeña versus una ciudad grande, señalando que el mismo valor puede representar un crecimiento relativo muy distinto según el tamaño de la población base.
+\item Interpretar una derivada igual a cero en un contexto de altura máxima: si $h'(t_0)=0$ para la altura de un proyectil, esto significa que en $t_0$ el proyectil está momentáneamente en su punto más alto (velocidad vertical nula).
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Interpretar correctamente una derivada también implica reconocer sus limitaciones: la derivada describe el comportamiento \textbf{instantáneo}, por lo que un valor aislado no necesariamente predice el comportamiento a largo plazo del fenómeno. Las \textbf{derivadas de orden superior} tienen interpretaciones propias: la segunda derivada de la posición es la \textbf{aceleración}, y la tercera derivada (menos común) se interpreta como la tasa de cambio de la aceleración (a veces llamada \textbf{jerk} en ingeniería, relevante para el confort en el diseño de ascensores o vehículos). El análisis de \textbf{sensibilidad}, que estudia cuánto cambia una salida ante pequeños cambios en una entrada, se basa directamente en la interpretación de la derivada como una razón de cambio.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Interpretar la segunda derivada como aceleración: si $s(t)$ es la posición de un ascensor y $s''(t)=-2\ \text{m/s}^2$, esto indica que el ascensor está desacelerando a razón de $2$ m/s² en ese instante.
+\item Interpretar la tercera derivada en el diseño de un ascensor: un valor de "jerk" (tasa de cambio de la aceleración) muy alto se traduce en una sensación incómoda para los pasajeros, aunque la velocidad y aceleración individualmente parezcan razonables.
+\item Realizar un análisis de sensibilidad usando la derivada: si el costo de un puente depende del ancho $x$ según $C(x)$, y $C'(20)=50.000$, esto indica que un pequeño error de diseño de $1$ metro en el ancho, cerca de $x=20$, podría cambiar el costo en aproximadamente \$50.000.
+\item Reconocer la limitación de extrapolar un valor instantáneo: si la derivada del precio de una acción en un instante específico es fuertemente positiva, esto no garantiza que el precio seguirá subiendo con la misma fuerza en las próximas horas.
+\item Interpretar la derivada de una función de utilidad en economía (utilidad marginal): si la utilidad marginal de consumir una unidad adicional de un bien es decreciente, esto refleja el principio económico de utilidad marginal decreciente.
+\item Interpretar la derivada en un modelo de propagación de enfermedades: si la derivada del número de contagiados es positiva pero decreciente (la segunda derivada es negativa), esto indica que la enfermedad sigue propagándose, pero cada vez más lento, señal de que el brote se acerca a su punto de inflexión.
+\item Interpretar la derivada parcial de forma intuitiva en un modelo con más de una variable: al analizar cómo cambia la producción de una fábrica según dos factores (horas de trabajo y cantidad de materia prima), interpretar por separado cuánto cambiaría la producción si solo uno de los factores aumentara ligeramente, manteniendo el otro fijo.
+\end{enumerate}
+
+\end{document}

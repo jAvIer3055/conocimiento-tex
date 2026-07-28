@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Derivación implícita}
+
+\subsection*{Nivel Básico}
+
+Una función \textbf{explícita} tiene $y$ despejada en términos de $x$, como $y=x^2+3$. Una relación \textbf{implícita} conecta $x$ e $y$ mediante una ecuación sin que $y$ esté despejada, como $x^2+y^2=25$ (una circunferencia). Aunque no esté despejada, $y$ igual "depende" de $x$ a lo largo de la curva, y se puede calcular su derivada sin necesidad de despejarla primero.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Reconocer una ecuación implícita: $x^2+y^2=100$ describe una circunferencia, pero no dice directamente "$y$ es igual a...".
+\item Reconocer que una misma curva implícita puede despejarse en más de una función explícita: de $x^2+y^2=25$ se obtienen $y=\sqrt{25-x^2}$ (la mitad superior) e $y=-\sqrt{25-x^2}$ (la mitad inferior).
+\item Reconocer una situación cotidiana con variables relacionadas implícitamente: el volumen de un globo y su radio están relacionados por $V=\dfrac{4}{3}\pi r^3$, y cuando el globo se infla, ambos cambian juntos con el tiempo sin necesidad de despejar uno como función explícita del tiempo.
+\item Reconocer que la ecuación de una elipse, $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$, relaciona $x$ e $y$ de forma implícita.
+\item Identificar que en muchas situaciones reales (como la relación entre precio y demanda) es más natural trabajar con una ecuación implícita que despejar una variable en función de la otra.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+Para derivar una ecuación implícita respecto a $x$, se deriva \textbf{cada término de ambos lados de la ecuación}, tratando a $y$ como una función de $x$ y aplicando la regla de la cadena cada vez que aparece $y$: la derivada de $y^2$ respecto a $x$ es $2y\dfrac{dy}{dx}$ (no simplemente $2y$). Después de derivar toda la ecuación, se despeja $\dfrac{dy}{dx}$ algebraicamente. Este procedimiento permite encontrar la pendiente de la recta tangente a una curva incluso cuando esa curva no representa una función (como una circunferencia completa).
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Derivar implícitamente una circunferencia: para $x^2+y^2=25$, derivar ambos lados da $2x+2y\dfrac{dy}{dx}=0$, despejando $\dfrac{dy}{dx}=-\dfrac{x}{y}$.
+\item Calcular la pendiente de la recta tangente en un punto específico: para la circunferencia anterior, en el punto $(3,4)$, la pendiente es $-\dfrac{3}{4}$.
+\item Derivar implícitamente una ecuación con un producto de $x$ e $y$: para $xy=12$, aplicar la regla del producto: $y+x\dfrac{dy}{dx}=0$, despejando $\dfrac{dy}{dx}=-\dfrac{y}{x}$.
+\item Derivar implícitamente una elipse: para $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$, derivar da $\dfrac{2x}{16}+\dfrac{2y}{9}\dfrac{dy}{dx}=0$, despejando $\dfrac{dy}{dx}=-\dfrac{9x}{16y}$.
+\item Derivar implícitamente una ecuación con términos mixtos: para $x^2+xy+y^2=7$, aplicar la regla del producto al término $xy$ y derivar el resto: $2x+y+x\dfrac{dy}{dx}+2y\dfrac{dy}{dx}=0$, despejando $\dfrac{dy}{dx}$.
+\item Comparar el resultado de derivación implícita con el de derivar la forma explícita: para $x^2+y^2=25$ con $y=\sqrt{25-x^2}$, verificar que derivar explícitamente da el mismo resultado que derivar implícitamente y luego sustituir $y$.
+\item Encontrar la ecuación de la recta tangente a una curva implícita en un punto dado: para $xy=12$ en el punto $(3,4)$, calcular la pendiente $-\dfrac{4}{3}$ y usar la forma punto-pendiente para escribir la ecuación de la tangente.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+La derivación implícita es la base técnica de los problemas de \textbf{razones relacionadas}: cuando dos o más cantidades varían con el tiempo y están conectadas por una ecuación, se deriva la ecuación respecto al tiempo $t$ (en vez de respecto a $x$), tratando cada variable como función de $t$ y aplicando la regla de la cadena. Esto permite encontrar cómo se relacionan las velocidades de cambio de las distintas cantidades, incluso sin conocer sus fórmulas explícitas en función del tiempo. La derivación implícita también permite encontrar la recta tangente a curvas cónicas (elipses, hipérbolas, parábolas no orientadas como funciones estándar) sin necesidad de separarlas en dos funciones explícitas.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver un problema de razones relacionadas con un charco circular: si el área $A=\pi r^2$ y el radio crece a razón de $\dfrac{dr}{dt}=2$ cm/s, derivar respecto al tiempo da $\dfrac{dA}{dt}=2\pi r\dfrac{dr}{dt}$, y evaluar en $r=30$ para obtener la velocidad de crecimiento del área.
+\item Resolver el clásico problema de la escalera resbalando: si $x^2+y^2=169$ (escalera de 13 m apoyada en una pared) y la base se aleja a $\dfrac{dx}{dt}=1$ m/s, derivar implícitamente respecto al tiempo para encontrar $\dfrac{dy}{dt}$ cuando $x=5$.
+\item Resolver un problema de razones relacionadas con un cono de arena: si el volumen $V=\dfrac{1}{3}\pi r^2h$ de un cono de arena que se forma al verterla mantiene una proporción fija entre $r$ y $h$, derivar implícitamente respecto al tiempo para relacionar la tasa de crecimiento del volumen con la del radio.
+\item Encontrar la recta tangente a una hipérbola en un punto específico: para $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$ en el punto $(5,\frac{16}{3})$, derivar implícitamente para obtener $\dfrac{dy}{dx}$ y luego construir la ecuación de la tangente en ese punto.
+\item Resolver un problema de razones relacionadas con dos barcos: si dos barcos se alejan de un mismo punto en direcciones perpendiculares con velocidades conocidas, relacionar la distancia entre ellos usando el teorema de Pitágoras y derivar implícitamente respecto al tiempo para encontrar la rapidez a la que aumenta esa distancia.
+\item Resolver un problema de razones relacionadas en un contexto de llenado de un estanque cónico invertido: relacionar el volumen, la altura y el radio del agua (que cambian juntos manteniendo la proporción geométrica del cono) y derivar implícitamente respecto al tiempo para encontrar la velocidad a la que sube el nivel del agua.
+\item Analizar un caso donde la derivación implícita revela una tangente vertical: para $x=y^2$ en el punto $(0,0)$, mostrar que derivar implícitamente da $\dfrac{dy}{dx}=\dfrac{1}{2y}$, que no está definida en $y=0$, indicando que la recta tangente en ese punto es vertical.
+\end{enumerate}
+
+\end{document}

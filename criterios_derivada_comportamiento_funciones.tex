@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\begin{document}
+
+\section*{Criterios de la primera y segunda derivada: comportamiento de funciones}
+
+\subsection*{Nivel Básico}
+
+La derivada de una función se puede usar como herramienta para describir cómo se comporta esa función: dónde sube, dónde baja, dónde alcanza un punto más alto o más bajo que sus alrededores, y qué tan "curvada" está su gráfico. Esto permite entender la forma general de una función sin tener que calcular muchísimos puntos.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item La altura de un cohete de juguete sube, alcanza un punto máximo, y luego baja: ese punto máximo es donde la velocidad (derivada) es momentáneamente cero.
+\item Las ganancias de un negocio pueden subir hasta cierto nivel de producción y luego empezar a bajar, señalando un punto óptimo de producción.
+\item La temperatura de un horno sube rápido al principio y luego se estabiliza cerca de la temperatura programada, cambiando su "curvatura" en el proceso.
+\item El precio de una acción puede tener varios sube y baja durante el día, cada cambio de dirección asociado a un punto donde la tendencia se revierte.
+\item La velocidad de un auto que frena gradualmente disminuye de forma cada vez menos brusca, cambiando la forma de la curva de velocidad.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+El \textbf{criterio de la primera derivada} establece: si $f'(x)>0$ en un intervalo, $f$ es creciente ahí; si $f'(x)<0$, es decreciente. Un \textbf{punto crítico} es un valor $x=c$ donde $f'(c)=0$ o no existe. Si $f'$ cambia de positiva a negativa en $c$, hay un \textbf{máximo local}; si cambia de negativa a positiva, hay un \textbf{mínimo local}; si no cambia de signo, no hay extremo ahí. El \textbf{criterio de la segunda derivada} ofrece un atajo: si $f'(c)=0$ y $f''(c)>0$, hay un mínimo local en $c$; si $f''(c)<0$, hay un máximo local; si $f''(c)=0$, el criterio no concluye nada y se debe usar el criterio de la primera derivada.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (-0.3,0) -- (6.3,0) node[right] {$x$};
+\draw[->] (0,-0.3) -- (0,3.8) node[above] {$y$};
+\draw[domain=0.3:5.8,smooth,variable=\x,thick] plot ({\x},{0.15*(\x-3)*(\x-3)*(\x-3)-0.3*(\x-3)+2});
+\filldraw (1.9,{0.15*(-1.1)*(-1.1)*(-1.1)-0.3*(-1.1)+2}) circle (1.5pt);
+\filldraw (4.1,{0.15*(1.1)*(1.1)*(1.1)-0.3*(1.1)+2}) circle (1.5pt);
+\node[above] at (1.9,2.6) {máximo local};
+\node[below] at (4.1,1.4) {mínimo local};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Aplicar el criterio de la primera derivada: para $f(x)=x^2-4x$, calcular $f'(x)=2x-4$, punto crítico en $x=2$; para $x<2$, $f'<0$ (decreciente), y para $x>2$, $f'>0$ (creciente), por lo que $x=2$ es un mínimo local.
+\item Aplicar el criterio de la segunda derivada al mismo ejemplo: $f''(x)=2>0$ para todo $x$, confirmando que $x=2$ es un mínimo local (más rápido que analizar el cambio de signo).
+\item Determinar los intervalos de crecimiento y decrecimiento de una función cúbica: para $f(x)=x^3-3x$, calcular $f'(x)=3x^2-3$, con puntos críticos en $x=\pm1$; analizar el signo de $f'$ en los tres intervalos resultantes.
+\item Aplicar el criterio de la segunda derivada para clasificar ambos puntos críticos del ejemplo anterior: $f''(x)=6x$; en $x=-1$, $f''(-1)=-6<0$ (máximo local); en $x=1$, $f''(1)=6>0$ (mínimo local).
+\item Determinar la concavidad de una función usando la segunda derivada: para $f(x)=x^3$, $f''(x)=6x$; la función es cóncava hacia abajo para $x<0$ y cóncava hacia arriba para $x>0$.
+\item Identificar un punto de inflexión: para $f(x)=x^3$, el punto $x=0$ es un punto de inflexión, ya que ahí la concavidad cambia de signo (aunque $f'(0)=0$ también, no es un extremo, pues $f'$ no cambia de signo ahí).
+\item Aplicar los criterios a un problema de producción óptima: para una función de ganancia $G(x)=-2x^2+80x-300$, calcular $G'(x)=-4x+80=0$ da $x=20$, y $G''(x)=-4<0$, confirmando que $x=20$ unidades maximiza la ganancia.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+El criterio de la segunda derivada \textbf{falla} (no concluye nada) cuando $f''(c)=0$; en esos casos, es obligatorio recurrir al criterio de la primera derivada, ya que $c$ podría ser un máximo, un mínimo, o ni siquiera un extremo (como ocurre en un punto de inflexión con tangente horizontal). El análisis completo del comportamiento de una función —dominio, interceptos, asíntotas, intervalos de crecimiento/decrecimiento, extremos locales, concavidad y puntos de inflexión— permite trazar un \textbf{bosquejo cualitativo} preciso de su gráfico sin necesidad de graficar cientos de puntos, y es la base para resolver problemas de \textbf{optimización} con restricciones, donde se debe primero construir la función a optimizar y luego aplicar estos criterios.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Mostrar un caso donde el criterio de la segunda derivada falla: para $f(x)=x^4$, en $x=0$ se tiene $f'(0)=0$ y $f''(0)=0$; el criterio de la segunda derivada no concluye, pero el criterio de la primera derivada (que $f'$ cambia de negativa a positiva) confirma que es un mínimo local.
+\item Mostrar un caso donde $f''(c)=0$ pero no hay extremo: para $f(x)=x^3$, en $x=0$ se tiene $f'(0)=0$ y $f''(0)=0$; el criterio de la primera derivada muestra que $f'$ no cambia de signo (es positiva a ambos lados), confirmando que no hay extremo, solo un punto de inflexión con tangente horizontal.
+\item Realizar un bosquejo completo de una función racional combinando todos los criterios: para $f(x)=\dfrac{x^2}{x-1}$, determinar dominio, asíntotas, puntos críticos mediante $f'(x)$, y concavidad mediante $f''(x)$, integrando toda la información en una descripción coherente del gráfico.
+\item Resolver un problema de optimización con restricción: diseñar una lata cilíndrica de volumen fijo $V=500\ \text{cm}^3$ que minimice el área de superficie, planteando $A(r)$ en función de una sola variable usando la restricción de volumen, y aplicando los criterios de la derivada para encontrar el radio óptimo.
+\item Resolver un problema de optimización geométrica: encontrar las dimensiones de un rectángulo de perímetro fijo que maximice su área, planteando la función de área en una variable y aplicando el criterio de la segunda derivada para confirmar que se trata de un máximo.
+\item Analizar un problema de optimización económica con función cúbica: para una función de ingreso más compleja que un modelo cuadrático simple, encontrar todos los puntos críticos, clasificarlos, y determinar cuál corresponde al máximo global dentro del dominio relevante del problema (no solo un máximo local).
+\item Combinar el análisis de comportamiento con el contexto físico de un problema: al analizar la trayectoria de un dron modelada por una función con varios puntos críticos, interpretar cuáles corresponden a máximos de altura reales y cuáles deben descartarse por no pertenecer al dominio físico válido del problema (por ejemplo, tiempos negativos).
+\end{enumerate}
+
+\end{document}

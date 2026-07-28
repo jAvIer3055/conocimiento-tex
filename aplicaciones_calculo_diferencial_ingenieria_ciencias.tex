@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Aplicaciones del cálculo diferencial a la ingeniería y las ciencias}
+
+\subsection*{Nivel Básico}
+
+El cálculo diferencial no es solo una herramienta abstracta: se usa constantemente en ingeniería y ciencias para entender cómo cambian las cosas, optimizar diseños, y modelar fenómenos naturales. Cualquier situación donde algo "cambia con el tiempo" o "depende de una variable que se puede ajustar" es candidata a analizarse con derivadas.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Un ingeniero civil usa derivadas para calcular la pendiente máxima permitida en el diseño de una carretera de montaña.
+\item Un biólogo usa derivadas para determinar la tasa de crecimiento de una población de peces en un criadero.
+\item Un ingeniero eléctrico usa derivadas para analizar cómo cambia la corriente en un circuito con el tiempo.
+\item Un economista usa derivadas para determinar el nivel de producción que maximiza las ganancias de una empresa.
+\item Un físico usa derivadas para calcular la velocidad y aceleración de un objeto en movimiento a partir de su posición.
+\end{enumerate}
+
+\subsection*{Nivel Medio}
+
+En física, la derivada de la posición respecto al tiempo es la \textbf{velocidad}, y la derivada de la velocidad es la \textbf{aceleración}. En ingeniería, las derivadas se usan para \textbf{optimizar diseños} (minimizar material, maximizar resistencia, minimizar costos) sujetos a restricciones físicas. En economía, el \textbf{costo marginal} y el \textbf{ingreso marginal} (derivadas de las funciones de costo e ingreso) permiten determinar el nivel de producción más rentable. En biología, la derivada de una función de crecimiento poblacional indica la velocidad de crecimiento en un instante, información clave para modelar la dinámica de poblaciones o la propagación de enfermedades.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Calcular la velocidad y aceleración de un objeto en caída libre: si $h(t)=100-5t^2$ (altura en metros), calcular $v(t)=h'(t)=-10t$ y $a(t)=v'(t)=-10$ (aceleración constante de gravedad simplificada).
+\item Optimizar el diseño de un canal de regadío rectangular: minimizar el perímetro mojado (para reducir pérdidas por fricción) para un área transversal fija, aplicando derivadas a la función de perímetro en términos de una sola variable.
+\item Calcular el nivel de producción óptimo en una fábrica textil: dado $C(x)$ (costo) e $I(x)$ (ingreso), encontrar $x$ tal que $C'(x)=I'(x)$ (costo marginal igual a ingreso marginal), el punto de máxima ganancia.
+\item Modelar la tasa de crecimiento de una colonia de bacterias en un cultivo de laboratorio, calculando $P'(t)$ a partir de un modelo exponencial $P(t)=P_0e^{kt}$ para predecir la velocidad de crecimiento en un instante específico.
+\item Calcular la corriente en un circuito RC a partir de la carga del capacitor, usando que la corriente es la derivada de la carga respecto al tiempo, $I(t)=Q'(t)$.
+\item Determinar la dosis óptima de un medicamento minimizando efectos secundarios sujetos a una concentración mínima efectiva, usando derivadas de una función que modela la concentración en sangre a lo largo del tiempo.
+\item Analizar la eficiencia de un panel solar en función del ángulo de inclinación, usando derivadas para encontrar el ángulo que maximiza la energía captada en un momento específico del día.
+\end{enumerate}
+
+\subsection*{Nivel Avanzado}
+
+Muchos problemas de ingeniería y ciencias combinan varias herramientas del cálculo diferencial simultáneamente: \textbf{razones relacionadas} (cuando dos o más cantidades cambian con el tiempo y están relacionadas por una ecuación, se deriva implícitamente respecto al tiempo para encontrar cómo se relacionan sus tasas de cambio); \textbf{optimización con restricciones múltiples}; y el análisis de \textbf{estabilidad} de sistemas dinámicos, donde el signo de la derivada cerca de un punto de equilibrio determina si el sistema tiende a volver a ese equilibrio o a alejarse de él. Estas aplicaciones muestran que el cálculo diferencial no es una colección de técnicas aisladas, sino un lenguaje común para modelar cambio en disciplinas muy distintas.
+
+\textbf{Ejemplos:}
+
+\begin{enumerate}[label=Ejemplo \arabic*:, leftmargin=2.2cm]
+\item Resolver un problema de razones relacionadas en ingeniería hidráulica: si el radio de un charco circular que se forma por una fuga de agua crece a razón de $2$ cm/s, calcular a qué velocidad crece el área del charco cuando el radio es de $30$ cm, derivando implícitamente $A=\pi r^2$ respecto al tiempo.
+\item Resolver un problema de razones relacionadas con una escalera resbalando: si la base de una escalera se aleja de una pared a cierta velocidad, calcular a qué velocidad baja la parte superior de la escalera en un instante específico, usando el teorema de Pitágoras y derivación implícita respecto al tiempo.
+\item Analizar la estabilidad de un modelo de temperatura de un reactor químico: determinar si pequeñas desviaciones respecto a una temperatura de equilibrio tienden a corregirse o a amplificarse, analizando el signo de la derivada del modelo cerca de ese punto de equilibrio.
+\item Optimizar el diseño de una viga estructural minimizando su deflexión sujeta a restricciones de material y carga máxima, combinando varias variables de diseño relacionadas mediante ecuaciones físicas y derivando respecto a la variable de interés.
+\item Modelar la propagación de una señal de radio y su atenuación usando la derivada de una función exponencial decreciente, relacionando la tasa de pérdida de señal con la distancia a la antena transmisora.
+\item Analizar el punto de máxima eficiencia de un motor a partir de una curva de rendimiento experimental, aplicando los criterios de la derivada para encontrar el régimen de revoluciones óptimo, y discutiendo las limitaciones del modelo fuera del rango de datos medidos.
+\item Modelar la dinámica de una epidemia con un sistema de ecuaciones diferenciales simplificado (tipo SIR), interpretando el signo de las derivadas de cada compartimento (susceptibles, infectados, recuperados) para determinar si el brote está creciendo, estabilizándose o remitiendo en un momento dado.
+\end{enumerate}
+
+\end{document}
